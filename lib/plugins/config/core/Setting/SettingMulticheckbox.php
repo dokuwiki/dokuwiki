@@ -140,7 +140,7 @@ class SettingMulticheckbox extends SettingString
     {
 
         // handle other
-        $other = array_filter(array_map('trim', explode(',', $input['other'] ?? '')));
+        $other = array_filter(array_map(trim(...), explode(',', $input['other'] ?? '')));
         unset($input['other']);
 
         $array = array_unique(array_merge($input, $other));
