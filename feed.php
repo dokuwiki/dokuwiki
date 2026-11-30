@@ -18,12 +18,13 @@ use dokuwiki\ChangeLog\PageChangeLog;
 use dokuwiki\Extension\AuthPlugin;
 use dokuwiki\Extension\Event;
 use dokuwiki\Search\FulltextSearch;
+use dokuwiki\Session;
 
 if (!defined('DOKU_INC')) define('DOKU_INC', __DIR__ . '/');
 require_once(DOKU_INC . 'inc/init.php');
 
 //close session
-session_write_close();
+Session::getInstance()->close();
 
 //feed disabled?
 if (!actionOK('rss')) {
