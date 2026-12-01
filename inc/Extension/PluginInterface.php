@@ -2,6 +2,8 @@
 
 namespace dokuwiki\Extension;
 
+use dokuwiki\Session;
+
 /**
  * DokuWiki Plugin Interface
  *
@@ -41,6 +43,13 @@ interface PluginInterface
      * @return string  plugin name
      */
     public function getPluginName();
+
+    /**
+     * Access to the session data of this plugin
+     *
+     * @return Session an object whose keys are the keys of the plugin
+     */
+    public function getSession();
 
     /**
      * The component part of the plugin inferred from the class name

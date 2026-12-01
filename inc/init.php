@@ -5,6 +5,7 @@
  */
 
 use dokuwiki\Ip;
+use dokuwiki\Session;
 use dokuwiki\Extension\PluginController;
 use dokuwiki\ErrorHandler;
 use dokuwiki\Input\Input;
@@ -189,23 +190,12 @@ if (
 }
 
 // init session
-if (!headers_sent() && !defined('NOSESSION')) {
-    if (!defined('DOKU_SESSION_NAME'))     define('DOKU_SESSION_NAME', "DokuWiki");
-    if (!defined('DOKU_SESSION_LIFETIME')) define('DOKU_SESSION_LIFETIME', 0);
-    if (!defined('DOKU_SESSION_PATH')) {
-        $cookieDir = empty($conf['cookiedir']) ? DOKU_REL : $conf['cookiedir'];
-        define('DOKU_SESSION_PATH', $cookieDir);
-    }
-    if (!defined('DOKU_SESSION_DOMAIN'))   define('DOKU_SESSION_DOMAIN', '');
+if (!headers_sent() && !defined('NOSESSION')) Session::getInstance()->open();
 
-    // start the session
-    init_session();
-
-    // load left over messages
-    if (isset($_SESSION[DOKU_COOKIE]['msg'])) {
-        $MSG = $_SESSION[DOKU_COOKIE]['msg'];
-        unset($_SESSION[DOKU_COOKIE]['msg']);
-    }
+// load left over messages
+if (Session::getInstance()->has('msg')) {
+    $MSG = Session::getInstance()->get('msg');
+    Session::getInstance()->set('msg', null);
 }
 
 
@@ -251,36 +241,6 @@ Mailer::configInit();
 
 $nil = null;
 Event::createAndTrigger('DOKUWIKI_INIT_DONE', $nil, null, false);
-
-/**
- * Initializes the session
- *
- * Makes sure the passed session cookie is valid, invalid ones are ignored an a new session ID is issued
- *
- * @link http://stackoverflow.com/a/33024310/172068
- * @link http://php.net/manual/en/session.configuration.php#ini.session.sid-length
- */
-function init_session()
-{
-    global $conf;
-    session_name(DOKU_SESSION_NAME);
-    session_set_cookie_params([
-        'lifetime' => DOKU_SESSION_LIFETIME,
-        'path' => DOKU_SESSION_PATH,
-        'domain' => DOKU_SESSION_DOMAIN,
-        'secure' => ($conf['securecookie'] && Ip::isSsl()),
-        'httponly' => true,
-        'samesite' => 'Lax',
-    ]);
-
-    // make sure the session cookie contains a valid session ID
-    if (isset($_COOKIE[DOKU_SESSION_NAME]) && !preg_match('/^[-,a-zA-Z0-9]{22,256}$/', $_COOKIE[DOKU_SESSION_NAME])) {
-        unset($_COOKIE[DOKU_SESSION_NAME]);
-    }
-
-    session_start();
-}
-
 
 /**
  * Checks paths from config file

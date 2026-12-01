@@ -9,12 +9,13 @@
 
 use dokuwiki\Utf8\Clean;
 use dokuwiki\Ajax;
+use dokuwiki\Session;
 
 if (!defined('DOKU_INC')) define('DOKU_INC', __DIR__ . '/../../');
 require_once(DOKU_INC . 'inc/init.php');
 
 //close session
-session_write_close();
+Session::getInstance()->close();
 
 // default header, ajax call may overwrite it later
 header('Content-Type: text/html; charset=utf-8');

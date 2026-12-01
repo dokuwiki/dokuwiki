@@ -11,6 +11,7 @@
 
 use dokuwiki\ChangeLog\PageChangeLog;
 use dokuwiki\Extension\Event;
+use dokuwiki\Session;
 
 // update message version - always use a string to avoid localized floats!
 $updateVersion = "58";
@@ -125,7 +126,7 @@ $tmp = []; // No event data
 Event::createAndTrigger('DOKUWIKI_STARTED', $tmp);
 
 //close session
-session_write_close();
+Session::getInstance()->close();
 
 //do the work (picks up what to do from global env)
 act_dispatch();

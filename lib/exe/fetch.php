@@ -9,11 +9,12 @@
 
 use dokuwiki\Input\Input;
 use dokuwiki\Extension\Event;
+use dokuwiki\Session;
 
 if (!defined('DOKU_INC')) define('DOKU_INC', __DIR__ . '/../../');
 if (!defined('DOKU_DISABLE_GZIP_OUTPUT')) define('DOKU_DISABLE_GZIP_OUTPUT', 1);
 require_once(DOKU_INC . 'inc/init.php');
-session_write_close(); //close session
+Session::getInstance()->close();
 
 require_once(DOKU_INC . 'inc/fetch.functions.php');
 
