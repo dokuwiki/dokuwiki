@@ -60,15 +60,9 @@ $SUM = $INPUT->post->str('summary');
 
 //parse DATE_AT
 if ($DATE_AT) {
-    $date_parse = strtotime($DATE_AT);
-    if ($date_parse) {
-        $DATE_AT = $date_parse;
-    } else { // check for UNIX Timestamp
-        $date_parse = @date('Ymd', (int) $DATE_AT);
-        if (!$date_parse || $date_parse === '19700101') {
-            msg(sprintf($lang['unable_to_parse_date'], hsc($DATE_AT)));
-            $DATE_AT = null;
-        }
+    $DATE_AT = strtotime($DATE_AT) ?: (int) $DATE_AT ?: null;
+    if (!$DATE_AT) {
+        msg(sprintf($lang['unable_to_parse_date'], hsc($INPUT->str('at'))));
     }
 }
 
