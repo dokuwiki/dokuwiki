@@ -58,9 +58,7 @@ class admin_plugin_usermanager extends AdminPlugin
         }
 
         // attempt to retrieve any import failures from the session
-        if (!empty($_SESSION['import_failures'])) {
-            $this->import_failures = $_SESSION['import_failures'];
-        }
+        $this->import_failures = $this->getSession()->get('import_failures', []);
     }
 
     /**
@@ -1125,9 +1123,7 @@ class admin_plugin_usermanager extends AdminPlugin
 
         // save import failures into the session
         if (!headers_sent()) {
-            session_start();
-            $_SESSION['import_failures'] = $this->import_failures;
-            session_write_close();
+            $this->getSession()->set('import_failures', $this->import_failures);
         }
         return true;
     }

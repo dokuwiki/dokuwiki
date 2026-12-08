@@ -1,6 +1,7 @@
 <?php
 
 use dokuwiki\Extension\Event;
+use dokuwiki\Session;
 
 if (!defined('DOKU_INC')) define('DOKU_INC', __DIR__ . '/../../');
 define('DOKU_MEDIAMANAGER', 1);
@@ -46,7 +47,7 @@ $fullscreen ??= false;
 
 $tmp = [];
 Event::createAndTrigger('MEDIAMANAGER_STARTED', $tmp);
-session_write_close();  //close session
+Session::getInstance()->close();
 
 // do not display the manager if user does not have read access
 if ($AUTH < AUTH_READ && !$fullscreen) {
