@@ -37,6 +37,18 @@ div.no {
     display: none;
 }
 
+/* trace of visited pages */
+dw-breadcrumbs ul,
+dw-breadcrumbs li {
+    display: inline;
+    margin: 0;
+    padding: 0;
+}
+dw-breadcrumbs li::before {
+    content: var(--breadcrumbs-sep, '•');
+    margin: 0 .25em;
+}
+
 /* image alignment */
 .medialeft {
     float: left;
