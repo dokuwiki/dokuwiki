@@ -511,7 +511,7 @@ function auth_decrypt($ciphertext, $secret)
  *
  * @author  Andreas Gohr <andi@splitbrain.org>
  *
- * @param bool $keepbc - when true, the breadcrumb data is not cleared
+ * @param bool $keepbc has no effect
  */
 function auth_logoff($keepbc = false)
 {
@@ -531,8 +531,6 @@ function auth_logoff($keepbc = false)
         unset($_SESSION[DOKU_COOKIE]['auth']['pass']);
     if (isset($_SESSION[DOKU_COOKIE]['auth']['info']))
         unset($_SESSION[DOKU_COOKIE]['auth']['info']);
-    if (!$keepbc && isset($_SESSION[DOKU_COOKIE]['bc']))
-        unset($_SESSION[DOKU_COOKIE]['bc']);
     $INPUT->server->remove('REMOTE_USER');
     $USERINFO = null; //FIXME
 

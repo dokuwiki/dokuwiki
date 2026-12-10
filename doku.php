@@ -115,9 +115,6 @@ if (
     http_status(404);
 }
 
-//prepare breadcrumbs (initialize a static var)
-if ($conf['breadcrumbs']) breadcrumbs();
-
 // check upstream
 checkUpdateMessages();
 

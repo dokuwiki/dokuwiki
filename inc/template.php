@@ -783,9 +783,11 @@ function tpl_searchform($ajax = true, $autocomplete = true)
 /**
  * Print the breadcrumbs trace
  *
- * @param string $sep Separator between entries
+ * The output is a custom element. A script fills it in the browser with the recently visited pages.
+ *
+ * @param string|null $sep Separator between entries, tags are stripped
  * @param bool $return return or print
- * @return bool|string
+ * @return bool|string the HTML when $return is set, false when the trace is disabled
  *
  * @author Andreas Gohr <andi@splitbrain.org>
  */
@@ -793,6 +795,10 @@ function tpl_breadcrumbs($sep = null, $return = false)
 {
     global $lang;
     global $conf;
+    global $ID;
+    global $ACT;
+    global $INFO;
+    global $INPUT;
 
     //check if enabled
     if (!$conf['breadcrumbs']) return false;
@@ -800,26 +806,32 @@ function tpl_breadcrumbs($sep = null, $return = false)
     //set default
     if (is_null($sep)) $sep = '•';
 
-    $out = '';
+    $sep = html_entity_decode(strip_tags($sep), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    // a line break would end the CSS string
+    $sep = preg_replace('/[\x00-\x1f]+/', ' ', $sep);
 
-    $crumbs = breadcrumbs(); //setup crumb trace
+    $attrs = [
+        'max' => $conf['breadcrumbs'],
+        'label' => $lang['breadcrumb'],
+        'user' => $INPUT->server->str('REMOTE_USER'),
+        'style' => "--breadcrumbs-sep: '" . addcslashes($sep, "\\'") . "'",
+    ];
 
-    $crumbs_sep = ' <span class="bcsep">' . $sep . '</span> ';
-
-    //render crumbs, highlight the last one
-    $out .= '<span class="bchead">' . $lang['breadcrumb'] . '</span>';
-    $last = count($crumbs);
-    $i = 0;
-    foreach ($crumbs as $id => $name) {
-        $i++;
-        $out .= $crumbs_sep;
-        if ($i == $last) $out .= '<span class="curid">';
-        $out .= '<bdi>' . tpl_link(wl($id), hsc($name), 'class="breadcrumbs" title="' . $id . '"', true) . '</bdi>';
-        if ($i == $last) $out .= '</span>';
+    // the script adds the page to the trace only when the page attributes are set
+    if ($ACT == 'show' && $INFO['perm'] >= AUTH_READ && !isHiddenPage($ID) && file_exists(wikiFN($ID))) {
+        $title = noNSorNS($ID);
+        if (useHeading('navigation')) {
+            $title = p_get_first_heading($ID, METADATA_RENDER_USING_SIMPLE_CACHE) ?: $title;
+        }
+        $attrs['page-id'] = $ID;
+        $attrs['page-title'] = $title;
+        $attrs['page-url'] = wl($ID, '', false, '&');
     }
+
+    $out = '<dw-breadcrumbs ' . buildAttributes($attrs) . '></dw-breadcrumbs>';
     if ($return) return $out;
     echo $out;
-    return (bool)$out;
+    return true;
 }
 
 /**
