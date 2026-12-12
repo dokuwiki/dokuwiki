@@ -33,6 +33,7 @@ class ActionTest extends \DokuWikiTest
 
             array('Revert', AUTH_EDIT, array('exists' => true, 'ismanager' => false)),
             array('Revert', AUTH_EDIT, array('exists' => true, 'ismanager' => true)),
+            array('Revert', AUTH_CREATE, array('exists' => false, 'ismanager' => false)),
 
             array('Admin', AUTH_READ, array('exists' => true, 'ismanager' => false)), // let in, check later again
             array('Admin', AUTH_READ, array('exists' => true, 'ismanager' => true)), // let in, check later again
@@ -80,7 +81,9 @@ class ActionTest extends \DokuWikiTest
     public function testMinimumPermissions($name, $expected, $info)
     {
         global $INFO;
+        global $ID;
         $INFO = $info;
+        $ID = $info['exists'] ? 'wiki:syntax' : 'nonexisting';
 
         $classname = 'dokuwiki\\Action\\' . $name;
         /** @var \dokuwiki\Action\AbstractAction $class */
