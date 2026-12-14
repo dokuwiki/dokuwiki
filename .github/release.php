@@ -11,20 +11,8 @@ class Release extends splitbrain\phpcli\CLI
 {
     const TYPES = ['stable', 'hotfix', 'rc'];
 
-    // base URL to fetch raw files from the stable branch
-    protected $BASERAW = 'https://raw.githubusercontent.com/dokuwiki/dokuwiki/stable/';
-
-    /** @inheritdoc */
-    public function __construct($autocatch = true)
-    {
-        parent::__construct($autocatch);
-
-        // when running on a clone, use the correct base URL
-        $repo = getenv('GITHUB_REPOSITORY');
-        if ($repo) {
-            $this->BASERAW = 'https://raw.githubusercontent.com/' . $repo . '/stable/';
-        }
-    }
+    // the last release lives on this branch
+    protected const STABLE = 'origin/stable';
 
 
     protected function setup(\splitbrain\phpcli\Options $options)
@@ -73,7 +61,7 @@ class Release extends splitbrain\phpcli\CLI
      */
     protected function prepareNewEnvironment(\splitbrain\phpcli\Options $options)
     {
-        $current = $this->getUpstreamVersion();
+        $current = $this->getStableVersion();
 
         // continue if we want to create a new release
         $next = [
@@ -85,6 +73,9 @@ class Release extends splitbrain\phpcli\CLI
         if (!$next['type']) $next['type'] = 'stable';
         if (!$next['date']) $next['date'] = date('Y-m-d');
         if (!$next['codename']) $next['codename'] = $current['codename'];
+        if (!$current['type'] && ($next['type'] === 'hotfix' || !$next['codename'])) {
+            throw new \splitbrain\phpcli\Exception('The first release must be stable or rc and needs a codename');
+        }
         $next['codename'] = ucwords(strtolower($next['codename']));
 
         if (!in_array($next['type'], self::TYPES)) {
@@ -150,18 +141,28 @@ class Release extends splitbrain\phpcli\CLI
     }
 
     /**
-     * Get current version info from stable branch
+     * Get current version info from the stable branch (empty before the first release)
      *
      * @return string[]
      * @throws Exception
      */
-    protected function getUpstreamVersion()
+    protected function getStableVersion()
     {
+        exec('git rev-parse -q --verify ' . self::STABLE . ' 2>/dev/null', $out, $rc);
+        if ($rc !== 0) {
+            $doku = file_get_contents('doku.php');
+            preg_match('/\$updateVersion = "(\d+(\.\d+)?)";/', $doku, $m);
+            return [
+                'type' => '', 'date' => '0000-00-00', 'hotfix' => '', 'codename' => '',
+                'update' => floatval($m[1] ?? 0),
+            ];
+        }
+
         // basic version info
-        $versioninfo = \dokuwiki\Info::parseVersionString(trim(file_get_contents($this->BASERAW . 'VERSION')));
+        $versioninfo = \dokuwiki\Info::parseVersionString(trim(shell_exec('git show ' . self::STABLE . ':VERSION')));
 
         // update version grepped from the doku.php file
-        $doku = file_get_contents($this->BASERAW . 'doku.php');
+        $doku = shell_exec('git show ' . self::STABLE . ':doku.php');
         if (!preg_match('/\$updateVersion = "(\d+(\.\d+)?)";/', $doku, $m)) {
             throw new \Exception('Could not find $updateVersion in doku.php');
         }

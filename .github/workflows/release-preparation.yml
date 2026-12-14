@@ -1,7 +1,6 @@
-# This workflow is triggered manually and prepares a new release by creating a pull request
-# All needed info is provided by the user in the workflow_dispatch dialog
-#
-# When the pull request is merged, the release-build workflow will be triggered automatically
+# Manual: prepares a release commit (VERSION, $updateVersion, data/deleted.files) for the stable branch.
+# Creates a pull request to stable; the first release (no stable branch yet) is pushed directly.
+# A push to stable triggers release-build.yml.
 
 name: "Release: Preparation 🚀"
 on:
@@ -23,15 +22,20 @@ on:
         description: 'The version date YYYY-MM-DD, empty for today'
         required: false
 
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
 jobs:
   create:
-    name: Prepare Pull Request
+    name: Prepare Release
     runs-on: ubuntu-latest
     steps:
-      - name: Fail if branch is not master
-        if: github.ref != 'refs/heads/master'
+      - name: Fail if branch is not main
+        if: github.ref != 'refs/heads/main'
         run: |
-          echo "::error::This workflow should only be triggered on master"
+          echo "::error::This workflow should only be triggered on main"
           exit 1
 
       - name: Checkout
@@ -59,20 +63,42 @@ jobs:
             exit 1
           fi
 
+      - name: Update data/deleted.files
+        run: .github/deleted-files.sh
+
       - name: Create merge commit with version info
         run: |
-          git merge -s ours origin/stable
+          if git rev-parse -q --verify origin/stable; then
+            git merge -s ours origin/stable
+            echo "first=" >> $GITHUB_ENV
+          else
+            git commit --allow-empty -m tmp
+            echo "first=1" >> $GITHUB_ENV
+          fi
           echo '${{ env.next_raw }}' > VERSION
           git add VERSION
           sed -i 's/\$updateVersion = "[^"]*";/\$updateVersion = "${{ env.next_update }}";/' doku.php
-          git add doku.php
+          git add doku.php data/deleted.files
           git commit --amend -m 'Release preparations for ${{ env.next_raw }}'
           git log -1
-          git log origin/stable..master --oneline
+
+      # a push made with GITHUB_TOKEN does not trigger workflows, so start the build explicitly
+      - name: Push the first release directly to stable
+        if: env.first
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push origin HEAD:refs/heads/stable
+          gh workflow run release-build.yml --ref stable
+
+      - name: Push release branch
+        if: ${{ !env.first }}
+        run: |
           git checkout -B auto-${{ env.next_version }}
           git push --set-upstream origin auto-${{ env.next_version }}
 
       - name: Create pull request
+        if: ${{ !env.first }}
         uses: repo-sync/pull-request@v2
         with:
           source_branch: auto-${{ env.next_version }}
@@ -88,17 +114,6 @@ jobs:
             * ${{ env.current_raw }} -> ${{ env.next_raw }}
             * Update Version ${{ env.current_update }} -> ${{ env.next_update }}
 
-            Before merging this PR, make sure that:
-
-            - [ ] All tests pass on the `master` branch (tests are not executed on PRs created in workflows)
-            - [ ] If this is a new stable release, make sure you merged `stable` into `old-stable` first
-            - [ ] Check that a meaningful [changelog](https://www.dokuwiki.org/changes) exists
-
-            After merging, the release workflow will be triggered automatically.
-
-            After this is done, you need to do the following things manually:
-
-            - [ ] Update the [version symlinks](https://download.dokuwiki.org/admin/)
-            - [ ] Update the update message system
-            - [ ] Announce the release on the mailing list, forum, IRC, social media, etc.
+            Before merging, make sure that the full CI run (nightly or manual) passes on `main`.
+            After merging, the release workflow tags, builds and publishes the release.
 

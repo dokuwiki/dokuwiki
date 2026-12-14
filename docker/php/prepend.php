@@ -14,4 +14,4 @@ if (defined('DOKU_TMP_DATA')) return;
 // (including its separate-process children, which run code from stdin)
 if (PHP_SAPI === 'cli' && !preg_match('#(^|/)bin/[^/]+\.php$#', $_SERVER['argv'][0] ?? '')) return;
 
-define('DOKU_TMP_DATA', '/var/www/dokuwiki/data/');
+define('DOKU_TMP_DATA', getenv('DOKUWIKI_DATA') ?: '/var/www/dokuwiki/data/');

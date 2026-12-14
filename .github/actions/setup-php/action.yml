@@ -1,0 +1,27 @@
+name: Setup PHP like docker/php
+description: setup-php with the extensions and php.ini of the Docker image (docker/php)
+inputs:
+  php-version:
+    description: PHP version, e.g. 8.4
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: ext
+      shell: bash
+      run: echo "list=$(paste -sd, docker/php/extensions)" >> "$GITHUB_OUTPUT"
+    - uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ inputs.php-version }}
+        extensions: ${{ steps.ext.outputs.list }}
+        coverage: none
+    - name: Append docker/php/php.ini to the loaded php.ini
+      shell: bash
+      run: |
+        ini="$(php -r 'echo php_ini_loaded_file();')"
+        if [ "$RUNNER_OS" = Windows ]; then
+          cat docker/php/php.ini >> "$(cygpath -u "$ini")"
+        else
+          sudo tee -a "$ini" < docker/php/php.ini > /dev/null
+        fi
+        php -r 'echo "pcre.jit=", ini_get("pcre.jit"), PHP_EOL;'

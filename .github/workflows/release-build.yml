@@ -1,12 +1,15 @@
-# This workflow creates a new tag, builds the release archives and uploads them to GitHub and our server
-# It is triggered by pushing to the stable branch, either manually or by merging a PR created by the
-# release-preparation workflow
+# Push to stable (see release-preparation.yml): tags the release and publishes
+# the tgz/zip archives as a GitHub release.
 
 name: "Release: Tag, Build & Deploy"
 on:
   push:
     branches:
       - stable
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
 
@@ -31,8 +34,8 @@ jobs:
       - name: Create tag
         uses: actions/github-script@v9
         with:
-          # a privileged token is needed here to create the (protected) tag
-          github-token: ${{ secrets.RELEASE_TOKEN }}
+          # RELEASE_TOKEN is only needed when release-* tags are protected
+          github-token: ${{ secrets.RELEASE_TOKEN || github.token }}
           script: |
             const {current_version} = process.env;
             github.rest.git.createRef({
@@ -70,7 +73,6 @@ jobs:
           done
 
       - name: Release to Github
-        id: release
         uses: softprops/action-gh-release@v3
         with:
           name: DokuWiki ${{ env.current_raw }} [${{ env.current_update }}]
@@ -78,28 +80,3 @@ jobs:
           files: |
             dokuwiki-${{ env.current_file }}.tgz
             dokuwiki-${{ env.current_file }}.zip
-    outputs:
-      version: ${{ env.current_version }}
-      file: ${{ env.current_file }}
-      url: ${{ fromJSON(steps.release.outputs.assets)[0].browser_download_url }}
-
-  deploy:
-    name: Deploy Release
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download
-        run: |
-          wget ${{ needs.build.outputs.url }} -O dokuwiki-${{ needs.build.outputs.file }}.tgz
-
-      - name: Setup SSH Key
-        uses: shimataro/ssh-key-action@v2
-        with:
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          # generate with ssh-keyscan -H <server>
-          known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
-
-      - name: Deploy to Server
-        run: |
-          scp "dokuwiki-${{ needs.build.outputs.file }}.tgz" ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:htdocs/src/dokuwiki/
-          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd htdocs/src/dokuwiki/ && tar -xzvf dokuwiki-${{ needs.build.outputs.file }}.tgz"

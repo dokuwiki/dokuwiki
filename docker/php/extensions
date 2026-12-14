@@ -1,0 +1,10 @@
+mbstring
+intl
+gd
+bz2
+zip
+ldap
+pdo_mysql
+pdo_pgsql
+pdo_sqlite
+opcache

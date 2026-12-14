@@ -1,0 +1,117 @@
+# Push to main: code style + PHPUnit on PHP 8.4 (the Docker default).
+# Nightly and manual: PHPUnit on 8.3-8.6 (8.6 may fail), PHPUnit on Windows (8.4) + Playwright E2E.
+# PHP extensions and ini come from docker/php, same as the local Docker image.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - run: composer -d _test install --no-interaction --no-progress --prefer-dist
+      - run: composer -d _test check
+
+  phpunit:
+    name: PHPUnit ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.php == '8.6' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ${{ fromJSON(github.event_name == 'push' && '["8.4"]' || '["8.3","8.4","8.5","8.6"]') }}
+    services:
+      mysql:
+        image: mysql:5.7
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: yes
+        ports: ['3306:3306']
+      postgres:
+        image: postgres:latest
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+      squid:
+        image: ubuntu/squid
+        ports: ['3128:3128']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-php
+        with:
+          php-version: ${{ matrix.php }}
+      - name: Install
+        run: |
+          echo "::add-matcher::${{ runner.tool_cache }}/php.json"
+          echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
+          composer -d _test install --no-interaction --no-progress --prefer-dist
+          for f in mysql pgsql proxy; do cp _test/$f.conf.php.dist _test/$f.conf.php; done
+      - run: composer -d _test test
+
+  phpunit-windows:
+    name: PHPUnit 8.4 Windows
+    if: github.event_name != 'push'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-php
+        with:
+          php-version: '8.4'
+      - name: Install
+        shell: bash
+        run: composer -d _test install --no-interaction --no-progress --prefer-dist
+      - run: composer -d _test test
+
+  e2e:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-php
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Start wiki with test fixtures
+        # same seeding as the wiki-e2e service in docker-compose.yml
+        run: |
+          cp -a _test/conf/. conf/
+          rm -rf data && cp -a _test/data data
+          mkdir -p data/{attic,cache,index,locks,log,media,media_attic,media_meta,meta,pages,tmp}
+          DOKUWIKI_DATA=$PWD/data/ PHP_CLI_SERVER_WORKERS=4 \
+            php -d auto_prepend_file=$PWD/docker/php/prepend.php \
+            -S 127.0.0.1:8080 -t . docker/php/router.php > server.log 2>&1 &
+          curl -fsS --retry 10 --retry-connrefused -o /dev/null http://127.0.0.1:8080/doku.php
+      - name: Playwright
+        working-directory: tests/e2e
+        env:
+          BASE_URL: http://127.0.0.1:8080
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright
+          path: |
+            tests/e2e/test-results/
+            tests/e2e/playwright-report/
+            server.log
