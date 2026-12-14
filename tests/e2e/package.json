@@ -1,0 +1,11 @@
+{
+  "name": "dokuwiki-e2e",
+  "private": true,
+  "description": "Black-box acceptance tests for DokuWiki, run in the e2e Docker Compose profile",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

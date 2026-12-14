@@ -1,0 +1,52 @@
+#!/bin/sh
+# Prepares data/ and conf/ and then runs the command as the owner of data/,
+# so that files the wiki writes into the bind-mounted tree belong to the host
+# user (on WSL that is often root, which is fine too).
+set -e
+
+DW=/var/www/dokuwiki
+TEST_CONF=/seed/test-conf    # _test/conf
+# shipped defaults, the same list DokuWikiTest::setupConfDir() copies
+DEFAULT_CONF="acronyms.conf dokuwiki.php entities.conf interwiki.conf license.php manifest.json
+    mediameta.php mime.conf plugins.php plugins.required.php scheme.conf smileys.conf wordblock.conf"
+
+# E2E mode: data/ and conf/ are empty tmpfs mounts, fill them like the
+# PHPUnit bootstrap does: conf defaults + _test/conf, data from _test/data.
+if [ "${DOKUWIKI_SEED:-0}" = 1 ]; then
+    for f in $DEFAULT_CONF; do cp /seed/conf/$f "$DW/conf/"; done
+    cp -a "$TEST_CONF/." "$DW/conf/"
+    cp -a /seed/data/. "$DW/data/"
+fi
+
+owner_uid=$(stat -c %u "$DW/data")
+owner_gid=$(stat -c %g "$DW/data")
+
+as_owner() {
+    if [ "$(id -u)" = 0 ] && [ "$owner_uid" != 0 ]; then
+        setpriv --reuid="$owner_uid" --regid="$owner_gid" --clear-groups "$@"
+    else
+        "$@"
+    fi
+}
+
+# Directories DokuWiki expects but git does not keep.
+for d in attic cache index locks log media media_attic media_meta meta pages tmp; do
+    [ -d "$DW/data/$d" ] || as_owner mkdir -p "$DW/data/$d"
+done
+
+# Dev setup: without conf/local.php take local.php, users and ACL from the
+# test fixtures in _test/conf (superuser testuser / testpass).
+# Set DOKUWIKI_AUTOSETUP=0 to run install.php instead.
+if [ "${DOKUWIKI_AUTOSETUP:-1}" = 1 ] && [ -d "$TEST_CONF" ] && [ ! -e "$DW/conf/local.php" ]; then
+    for f in local.php users.auth.php acl.auth.php; do
+        if [ ! -e "$DW/conf/$f" ]; then
+            as_owner cp "$TEST_CONF/$f" "$DW/conf/$f"
+            echo "dokuwiki-entrypoint: created conf/$f from _test/conf"
+        fi
+    done
+fi
+
+if [ "$(id -u)" = 0 ] && [ "$owner_uid" != 0 ]; then
+    exec setpriv --reuid="$owner_uid" --regid="$owner_gid" --clear-groups "$@"
+fi
+exec "$@"

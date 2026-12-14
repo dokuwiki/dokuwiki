@@ -1,0 +1,67 @@
+# Development with Docker
+
+You only need Docker with Compose v2 on the host.
+
+## Dev wiki
+
+```sh
+docker compose up -d                       # http://localhost:8080, testuser / testpass
+docker compose logs -f php                 # logs, PHP errors
+docker compose exec php php bin/indexer.php   # CLI tools from bin/
+docker compose down
+```
+
+- Sources and `data/` are mounted from the repo. The server runs as the owner of `data/`.
+- If `conf/local.php` is missing, it is copied together with the users and ACL from `_test/conf`.
+  Existing files are never overwritten. Use `DOKUWIKI_AUTOSETUP=0` to go through `install.php` instead.
+- `docker/php/router.php` stands in for `.htaccess` and returns 404 for `data/`, `conf/`, `inc/`, `bin/`, `vendor/` and dotfiles.
+
+**Caveat:** `_test/conf/local.php` sets `savedir` to `DOKU_TMP_DATA`. In the container,
+`docker/php/prepend.php` defines that constant (but not for PHPUnit). Outside Docker such a
+`conf/local.php` does not work, so use your own there.
+
+## PHPUnit
+
+```sh
+docker compose exec php composer -d _test install                     # once
+docker compose exec php composer -d _test test                        # everything (~2.5 min)
+docker compose exec php composer -d _test test -- --filter media_upload_test
+docker compose exec php composer -d _test test -- tests/Remote/ApiCoreTest.php   # path from _test/, *Test.php only
+docker compose exec php composer -d _test test -- --testsuite "Plugin Tests"
+docker compose exec php composer -d _test test -- --coverage-html coverage       # -> _test/coverage/
+docker compose exec php composer -d _test check                       # phpcs (autofix: rector + phpcbf)
+```
+
+The `authpdo` MySQL/PostgreSQL tests are skipped (no database). `general_html_test` is skipped when the W3C validator rate-limits.
+
+## E2E (Playwright, `tests/e2e/specs/`)
+
+```sh
+docker compose --profile e2e run --rm e2e                      # all
+docker compose --profile e2e run --rm e2e -g "start page"      # by test title
+docker compose --profile e2e run --rm e2e specs/smoke.spec.ts  # one file
+docker compose --profile e2e down                              # throw away wiki-e2e
+docker compose --profile e2e run --rm --no-deps -p 9323:9323 --entrypoint npx e2e \
+    playwright show-report --host 0.0.0.0                      # report + traces on :9323
+```
+
+- Tests run against `wiki-e2e`. Its `data/` and `conf/` are in tmpfs and get filled like the PHPUnit
+  bootstrap fills them (conf defaults + `_test/conf`, `_test/data`). Data lasts until `down`, so use unique page names.
+- When a test fails, its trace, screenshot and video land in `tests/e2e/test-results/`.
+- Keep the `@playwright/test` version in `package.json` equal to the image tag in `docker-compose.yml`.
+
+## PHP version, Xdebug, Mail
+
+```sh
+PHP_VERSION=8.5 docker compose up -d --build        # default 8.4, supported 8.3+
+XDEBUG_MODE=debug docker compose up -d              # Xdebug, trigger XDEBUG_TRIGGER=1
+docker compose exec -e XDEBUG_MODE=debug -e XDEBUG_TRIGGER=1 php composer -d _test test -- --filter ...
+docker compose --profile mail up -d                 # Mailpit on http://localhost:8025
+```
+
+- PhpStorm: add a server named `dokuwiki` (localhost:8080), map the project root to
+  `/var/www/dokuwiki` and listen on port 9003. Xdebug connects to `XDEBUG_CLIENT_HOST`
+  (default `host.docker.internal`).
+- On new PHP releases the build skips Xdebug and pcov if they don't compile (8.6 as of December 2026).
+- Set variables in the shell or in `.env`: `PHP_VERSION`, `DOKUWIKI_PORT` (8080), `MAILPIT_PORT` (8025),
+  `XDEBUG_MODE`, `XDEBUG_CLIENT_HOST`, `DOKUWIKI_AUTOSETUP`.

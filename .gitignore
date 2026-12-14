@@ -100,3 +100,9 @@ phpunit.phar
 *.phpunit.result.cache
 _test/data/
 _test/.rector-cache/
+
+# Docker / local environment
+/.env
+/docker-compose.override.yml
+/compose.override.yaml
+_test/coverage/

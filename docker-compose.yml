@@ -1,0 +1,80 @@
+# DokuWiki development environment. Usage and settings: DEVELOPMENT.md
+
+name: dokuwiki
+
+x-php: &php
+  build:
+    context: docker/php
+    args:
+      PHP_VERSION: ${PHP_VERSION:-8.4}
+  image: dokuwiki-dev-php:${PHP_VERSION:-8.4}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/doku.php"]
+    interval: 60s
+    timeout: 5s
+    retries: 3
+    start_period: 30s
+    start_interval: 1s
+
+services:
+  php:
+    <<: *php
+    ports:
+      - "${DOKUWIKI_PORT:-8080}:8080"
+    environment:
+      MAIL_HOST: mailpit
+      DOKUWIKI_AUTOSETUP: ${DOKUWIKI_AUTOSETUP:-1}
+      XDEBUG_MODE: ${XDEBUG_MODE:-off}
+      XDEBUG_CLIENT_HOST: ${XDEBUG_CLIENT_HOST:-host.docker.internal}
+      PHP_IDE_CONFIG: serverName=dokuwiki
+    volumes:
+      - .:/var/www/dokuwiki
+      - ./_test/conf:/seed/test-conf:ro
+      - composer:/composer
+
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles: [mail]
+    ports:
+      - "${MAILPIT_PORT:-8025}:8025"
+
+  # Throwaway wiki for the E2E tests: data/ and conf/ live in tmpfs and are
+  # filled on every start the same way the PHPUnit bootstrap does it:
+  # conf/ defaults + _test/conf, data from _test/data.
+  wiki-e2e:
+    <<: *php
+    profiles: [e2e]
+    environment:
+      DOKUWIKI_SEED: "1"
+      MAIL_HOST: mailpit
+    volumes:
+      - .:/var/www/dokuwiki
+      - ./conf:/seed/conf:ro
+      - ./_test/conf:/seed/test-conf:ro
+      - ./_test/data:/seed/data:ro
+    tmpfs:
+      - /var/www/dokuwiki/data
+      - /var/www/dokuwiki/conf
+
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
+    profiles: [e2e]
+    depends_on:
+      wiki-e2e:
+        condition: service_healthy
+    working_dir: /e2e
+    ipc: host
+    environment:
+      BASE_URL: http://wiki-e2e:8080
+      CI: ${CI:-}
+    volumes:
+      - ./tests/e2e:/e2e
+      - e2e-node-modules:/e2e/node_modules
+    entrypoint: ["sh", "-c", "npm ci --no-audit --no-fund --loglevel=error && npx playwright test \"$$@\"", "--"]
+    command: []
+
+volumes:
+  composer:
+  e2e-node-modules:
