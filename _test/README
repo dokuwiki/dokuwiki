@@ -1,4 +1,4 @@
-====== DokuWiki Test Suite and Develpoment Tools ======
+====== DokuWiki Test Suite and Development Tools ======
 
 This directory contains the test suite for DokuWiki as well as configuration for various code quality tools.
 
@@ -63,7 +63,7 @@ To learn more about PHP CodeSniffer visit https://www.dokuwiki.org/devel:rector
 
 PHP 9 may drop 32bit support. Security updates for 8.4 end on 2028-12-31. See https://wiki.php.net/rfc/drop_32bit_support and https://www.php.net/supported-versions.php
 
-In the meantime, 32-bit containers (''--platform linux/386'') can provide testing for 64bit hosts. NB. The more approprate ''php:8.3.26RC1-zts-alpine3.21'' does not have `bcmath` need by `bitmask64On32` (../inc/Ip32.php); `wpstaging/php:8.3-32bit` is one container that does include the library.
+In the meantime, 32-bit containers (''--platform linux/386'') can provide testing for 64bit hosts. NB. The more appropriate ''php:8.3.26RC1-zts-alpine3.21'' does not have `bcmath` need by `bitmask64On32` (../inc/Ip32.php); `wpstaging/php:8.3-32bit` is one container that does include the library.
 
 After local ''composer install''
 
