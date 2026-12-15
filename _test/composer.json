@@ -12,7 +12,8 @@
     "require-dev": {
         "rector/rector": "^2.3",
         "squizlabs/php_codesniffer": "^3.7",
-        "phpunit/phpunit": "^9.0"
+        "phpunit/phpunit": "^9.0",
+        "phpstan/phpstan": "^2.4"
     },
     "scripts": {
         "test": [
@@ -24,6 +25,9 @@
         ],
         "check": [
             "phpcs --standard=./phpcs_MigrationAdjustments.xml"
+        ],
+        "phpstan": [
+            "phpstan analyse --memory-limit=2G"
         ]
     }
 }

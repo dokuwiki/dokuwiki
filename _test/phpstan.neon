@@ -1,0 +1,22 @@
+includes:
+    - phpstan-baseline.php
+
+parameters:
+    level: 9
+    reportUnmatchedIgnoredErrors: true
+    paths:
+        - ../inc
+        - ../lib
+        - ../bin
+        - ../doku.php
+        - ../feed.php
+        - ../index.php
+        - ../install.php
+    excludePaths:
+        analyseAndScan:
+            - ../lib/plugins/*/_test/*
+            - ../lib/tpl/*/_test/*
+        analyse:
+            - ../lib/plugins/authad/adLDAP/*   # bundled third-party library, scanned only
+    bootstrapFiles:
+        - phpstan-bootstrap.php

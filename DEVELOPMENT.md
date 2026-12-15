@@ -30,6 +30,7 @@ docker compose exec php composer -d _test test -- tests/Remote/ApiCoreTest.php  
 docker compose exec php composer -d _test test -- --testsuite "Plugin Tests"
 docker compose exec php composer -d _test test -- --coverage-html coverage       # -> _test/coverage/
 docker compose exec php composer -d _test check                       # phpcs (autofix: rector + phpcbf)
+docker compose exec php composer -d _test phpstan                     # PHPStan, config _test/phpstan.neon + baseline
 ```
 
 The `authpdo` MySQL/PostgreSQL tests are skipped (no database). `general_html_test` is skipped when the W3C validator rate-limits.

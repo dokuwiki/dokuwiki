@@ -1,4 +1,5 @@
-# Push to main: code style + PHPUnit on PHP 8.4 (the Docker default).
+# Push to main: code style, PHPStan and PHPUnit on PHP 8.4 (the Docker default).
+# Manual: also code style and PHPStan.
 # Nightly and manual: PHPUnit on 8.3-8.6 (8.6 may fail), PHPUnit on Windows (8.4) + Playwright E2E.
 # PHP extensions and ini come from docker/php, same as the local Docker image.
 name: CI
@@ -19,7 +20,8 @@ permissions:
 
 jobs:
   lint:
-    if: github.event_name == 'push'
+    name: Code style and PHPStan
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -27,7 +29,10 @@ jobs:
         with:
           php-version: '8.4'
       - run: composer -d _test install --no-interaction --no-progress --prefer-dist
-      - run: composer -d _test check
+      - name: PHP CodeSniffer
+        run: composer -d _test check
+      - name: PHPStan
+        run: composer -d _test phpstan
 
   phpunit:
     name: PHPUnit ${{ matrix.php }}
