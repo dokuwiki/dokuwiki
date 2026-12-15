@@ -9,3 +9,5 @@ if (!defined('DOKU_E_LEVEL')) define('DOKU_E_LEVEL', E_ALL ^ E_NOTICE);
 require_once DOKU_INC . 'vendor/autoload.php';
 require_once DOKU_UNITTEST . 'vendor/autoload.php';
 require_once DOKU_INC . 'inc/load.php';
+// test base classes, so that the DokuWiki autoloader can load plugin test classes at analysis time
+foreach (['DokuWikiTest', 'TestRequest', 'TestResponse', 'TestUtils'] as $class) require_once DOKU_UNITTEST . "core/$class.php";

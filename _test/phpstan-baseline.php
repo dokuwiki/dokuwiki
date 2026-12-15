@@ -25556,7 +25556,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/rector/DokuWikiPtlnRector.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property PhpParser\\\\Node\\\\Arg\\|PhpParser\\\\Node\\\\VariadicPlaceholder\\:\\:\\$value\\.$#',
+	'message' => '#^Access to an undefined property PhpParser\\\\Node\\\\Arg\\|PhpParser\\\\Node\\\\ArgPlaceholder\\|PhpParser\\\\Node\\\\VariadicPlaceholder\\:\\:\\$value\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/rector/DokuWikiPtlnRector.php',
