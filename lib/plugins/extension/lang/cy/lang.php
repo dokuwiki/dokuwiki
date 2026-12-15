@@ -15,9 +15,6 @@ $lang['tab_search']                   = 'Chwilio ac Arsefydlu';
 $lang['tab_install']                  = 'Arsefydlu gan Law';
 
 $lang['notimplemented']               = '\'Dyw\'r nodwedd hon heb ei rhoi ar waith eto';
-$lang['notinstalled']                 = '\'Dyw\'r estyniad hwn heb ei arsefydlu';
-$lang['alreadyenabled']               = 'Cafodd yr estyniad hwn ei alluogi';
-$lang['alreadydisabled']              = 'Cafodd yr estyniad hwn ei analluogi';
 $lang['pluginlistsaveerror']          = 'Roedd gwall wrth gadw\'r rhestr ategion';
 $lang['unknownauthor']                = 'Awdur anhysbys';
 $lang['unknownversion']               = 'Fersiwn anhysbys';
@@ -72,10 +69,6 @@ $lang['msg_enabled']                  = 'Galluogwyd ategyn %s';
 $lang['msg_disabled']                 = 'Analluogwyd ategyn %s';
 $lang['msg_delete_success']           = 'Dad-arsefydlwyd estyniad %s';
 $lang['msg_delete_failed']            = 'Methodd dad-arsefydlu estyniad %s';
-$lang['msg_template_install_success'] = 'Arsefydlwyd templed %s yn llwyddiannus';
-$lang['msg_template_update_success']  = 'Diweddarwyd templed %s yn llwyddiannus';
-$lang['msg_plugin_install_success']   = 'Arsefydlwyd ategyn %s yn llwyddiannus';
-$lang['msg_plugin_update_success']    = 'Diweddarwyd ategyn %s yn llwyddiannus';
 $lang['msg_upload_failed']            = 'Methodd lanlwytho\'r ffeil';
 
 $lang['missing_dependency']           = 'Missing or disabled dependency: %s';

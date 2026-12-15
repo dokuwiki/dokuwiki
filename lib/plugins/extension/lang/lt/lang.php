@@ -15,9 +15,6 @@
  $lang['tab_install']                  = 'Rankinis įdiegimas';
 
  $lang['notimplemented']               = 'Ši funkcija dar nėra įgyvendinta';
- $lang['notinstalled']                 = 'Šis plėtinys nėra įdiegtas';
- $lang['alreadyenabled']               = 'Šis plėtinys jau įjungtas';
- $lang['alreadydisabled']              = 'Šis plėtinys jau išjungtas';
  $lang['pluginlistsaveerror']          = 'Klaida išsaugant plėtinių sąrašą';
  $lang['unknownauthor']                = 'Nežinomas autorius';
  $lang['unknownversion']               = 'Nežinoma versija';
@@ -72,10 +69,6 @@
  $lang['msg_disabled']                 = 'Įskiepis %s išjungtas';
  $lang['msg_delete_success']           = 'Plėtinys %s sėkmingai išdiegtas';
  $lang['msg_delete_failed']            = 'Plėtinio %s išdiegimo klaida';
- $lang['msg_template_install_success'] = 'Šablonas %s sėkmingai įdiegtas';
- $lang['msg_template_update_success']  = 'Šablonas %s sėkmingai atnaujintas';
- $lang['msg_plugin_install_success']   = 'Įskiepis %s sėkmingai įdiegtas';
- $lang['msg_plugin_update_success']    = 'Įskiepis %s sėkmingai atnaujintas';
  $lang['msg_upload_failed']            = 'Failo įkėlimo klaida';
  $lang['msg_nooverwrite']              = 'Plėtinys %s jau egzistuoja, todėl jis nebus perrašytas; norint perrašyti, pažymėkite perrašymo parinktį';
 

@@ -4,14 +4,14 @@
  * Language file tests inspired by the script by schplurtz
  * @link https://www.dokuwiki.org/teams:i18n:translation-check
  */
-class lang_test extends DokuWikiTest
+class LangTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * returen all languages except english
      *
      * @return string[]
      */
-    protected function findLanguages()
+    protected static function findLanguages()
     {
         $languages = glob(DOKU_INC . 'inc/lang/*', GLOB_ONLYDIR);
         $languages = array_map('basename', $languages);
@@ -28,7 +28,7 @@ class lang_test extends DokuWikiTest
      *
      * @return string[]
      */
-    protected function findPlugins()
+    protected static function findPlugins()
     {
         $plugins = glob(DOKU_INC . 'lib/plugins/*', GLOB_ONLYDIR);
         return $plugins;
@@ -41,7 +41,7 @@ class lang_test extends DokuWikiTest
      *
      * @return string[]
      */
-    protected function findTemplates()
+    protected static function findTemplates()
     {
         $templates = glob(DOKU_INC . 'lib/tpl/*', GLOB_ONLYDIR);
         return $templates;
@@ -53,7 +53,7 @@ class lang_test extends DokuWikiTest
      * @param string $lang
      * @return array
      */
-    protected function loadLanguage($file)
+    protected static function loadLanguage($file)
     {
         $lang = [];
         if (file_exists($file)) {
@@ -67,15 +67,15 @@ class lang_test extends DokuWikiTest
      *
      * @return Generator
      */
-    public function provideLanguageFiles()
+    public static function provideLanguageFiles()
     {
         $bases = array_merge(
             [DOKU_INC . 'inc'],
-            $this->findPlugins(),
-            $this->findTemplates()
+            self::findPlugins(),
+            self::findTemplates()
         );
 
-        foreach ($this->findLanguages() as $code) {
+        foreach (self::findLanguages() as $code) {
             foreach ($bases as $base) {
                 foreach (['lang.php', 'settings.php'] as $file) {
                     $englishFile = "$base/lang/en/$file";
@@ -85,8 +85,8 @@ class lang_test extends DokuWikiTest
 
                     if (file_exists($foreignFile)) {
                         yield ([
-                            $this->loadLanguage($englishFile),
-                            $this->loadLanguage($foreignFile),
+                            self::loadLanguage($englishFile),
+                            self::loadLanguage($foreignFile),
                             $code,
                             $name,
                         ]);
@@ -133,6 +133,7 @@ class lang_test extends DokuWikiTest
      */
     public function testPlaceholders($english, $foreign, $code, $file, $prefix = '')
     {
+        //var_dump($english, $foreign, $code, $file, $foreign);die();
         $this->assertGreaterThan(0, count($foreign), "$file exists but has no translations");
 
         foreach ($foreign as $key => $value) {

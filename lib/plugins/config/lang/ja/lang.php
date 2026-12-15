@@ -158,7 +158,6 @@ $lang['search_fragment_o_exact'] = '完全一致';
 $lang['search_fragment_o_starts_with'] = '前方一致';
 $lang['search_fragment_o_ends_with'] = '後方一致';
 $lang['search_fragment_o_contains'] = '部分一致';
-$lang['trustedproxy']          = '報告される真のクライアントIPに関して、ここで指定する正規表現に合う転送プロキシを信頼します。あらゆるプロキシを信頼する場合は、何も入力しないでおいて下さい。';
 $lang['_feature_flags']        = '機能フラグ';
 $lang['defer_js']              = 'ページのHTMLが解析されるまでJavascriptの実行を延期する（ページの読み込み速度が向上しますが、一部のプラグインが正常に動作しない可能性があります）';
 $lang['dnslookups']            = 'ページを編集しているユーザーのIPアドレスからホスト名を逆引きする（利用できるDNSサーバーがない、あるいはこの機能が不要な場合にはオフにします。）';

@@ -20,4 +20,4 @@ $lang['msg_enabled']           = 'תוסף %s מופעל';
 $lang['msg_disabled']          = 'תוסף %s מושבת';
 $lang['msg_delete_success']    = 'הרחבה %s הוסרה';
 $lang['msg_delete_failed']     = 'הסרת ההרחבה %s נכשלה';
-$lang['error_download']        = 'לא ניתן להוריד את הקובץ: %s';
+$lang['error_download']        = 'לא ניתן להוריד את הקובץ: %s %s %s';

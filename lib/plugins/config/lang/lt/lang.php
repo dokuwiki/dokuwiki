@@ -184,7 +184,6 @@ $lang['search_fragment_o_exact']       = 'tikslus';
 $lang['search_fragment_o_starts_with'] = 'prasideda';
 $lang['search_fragment_o_ends_with']   = 'baigiasi';
 $lang['search_fragment_o_contains']    = 'turi';
-$lang['trustedproxy']                  = 'Pasitikite peradresavimo serveriais, atitinkančiais šią reguliariąją išraišką apie tikrąjį kliento IP, kurį jie praneša. Numatytasis atitinka vietinius tinklus. Palikite tuščią, kad nepasitikėtumėte jokiu įgaliotu.';
 $lang['_feature_flags']                = 'Funkcijų vėliavos';
 $lang['defer_js']                      = 'Atidėti javascript vykdymą po puslapio HTML analizės. Gerina suvokiamą puslapio greitį, bet gali sugadinti nedidelę įskiepių dalį.';
 $lang['hidewarnings']                  = 'Nerodyti jokių PHP išvestuose įspėjimų. Tai gali palengvinti perėjimą prie PHP8+. Įspėjimai vis tiek bus užregistruoti klaidų žurnale ir turėtų būti pranešti.';

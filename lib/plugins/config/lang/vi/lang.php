@@ -153,7 +153,6 @@ $lang['search_fragment_o_exact'] = 'chính xác';
 $lang['search_fragment_o_starts_with'] = 'bắt đầu với';
 $lang['search_fragment_o_ends_with'] = 'kết thúc bằng';
 $lang['search_fragment_o_contains'] = 'chứa';
-$lang['trustedproxy']          = 'Những proxy chuyển tiếp tin cậy khớp với biểu thức chính quy này về IP máy khách thực mà họ báo cáo. Mặc định phù hợp với những mạng cục bộ. Để trống để tin tưởng không có proxy.';
 $lang['_feature_flags']        = 'Cờ đặc trưng';
 $lang['defer_js']              = 'Trì hoãn javascript được thực thi sau khi HTML của trang được phân tích cú pháp. Cải thiện tốc độ trang nhận thức nhưng có thể phá vỡ một số lượng nhỏ plugin.';
 $lang['hidewarnings']          = 'Không hiển thị bất kỳ cảnh báo nào được đưa ra bởi PHP. Điều này sẽ làm giảm chuyển giao tới PHP8+. Các cảnh báo sẽ vẫn được truy nhập vào sổ nhật ký log các lỗi và cần được báo cáo.';

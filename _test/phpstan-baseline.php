@@ -34388,6 +34388,102 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/inc/JWTTest.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:findPlugins\\(\\) should return array\\<string\\> but returns list\\<string\\>\\|false\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:findTemplates\\(\\) should return array\\<string\\> but returns list\\<string\\>\\|false\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:loadLanguage\\(\\) has parameter \\$file with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:loadLanguage\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:parsePlaceholders\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:providePlaceholders\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:testObsolete\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:testObsolete\\(\\) has parameter \\$english with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:testObsolete\\(\\) has parameter \\$foreign with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:testParsePlaceholders\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:testParsePlaceholders\\(\\) has parameter \\$expected with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:testPlaceholders\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:testPlaceholders\\(\\) has parameter \\$english with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method LangTest\\:\\:testPlaceholders\\(\\) has parameter \\$foreign with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$lang$#',
+	'identifier' => 'parameter.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$array of function array_map expects array, list\\<string\\>\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/LangTest.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'hidden\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 4,
@@ -37262,102 +37358,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:findPlugins\\(\\) should return array\\<string\\> but returns list\\<string\\>\\|false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:findTemplates\\(\\) should return array\\<string\\> but returns list\\<string\\>\\|false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:loadLanguage\\(\\) has parameter \\$file with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:loadLanguage\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:parsePlaceholders\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:providePlaceholders\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:testObsolete\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:testObsolete\\(\\) has parameter \\$english with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:testObsolete\\(\\) has parameter \\$foreign with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:testParsePlaceholders\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:testParsePlaceholders\\(\\) has parameter \\$expected with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:testPlaceholders\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:testPlaceholders\\(\\) has parameter \\$english with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method lang_test\\:\\:testPlaceholders\\(\\) has parameter \\$foreign with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$lang$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function array_map expects array, list\\<string\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/lang.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 1,
@@ -38310,138 +38310,6 @@ $ignoreErrors[] = [
 	'identifier' => 'deadCode.unreachable',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/inc/template_pagetitle_test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_admin\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_back\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_backlink\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_edit_create\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_edit_draft\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_edit_edit\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_edit_edit_rev\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_edit_show\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_img_backto\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_index\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_login\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_media\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_mediaManager\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_profile\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_recent\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_register\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_resendpwd\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_revert\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_revisions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_subscribe\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_top\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method template_tpl_get_action_test\\:\\:test_unknown\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_tpl_get_action.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method toolbar_test\\:\\:test_encode_toolbar_signature\\(\\) has no return type specified\\.$#',
