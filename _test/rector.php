@@ -58,8 +58,9 @@ return static function (RectorConfig $rectorConfig): void {
         __DIR__ . '/../*.php',
     ]);
 
+    // autoloading and constants only: inc/init.php would also read the local conf/ of the wiki
     $rectorConfig->bootstrapFiles([
-        __DIR__ . '/../inc/init.php',
+        __DIR__ . '/phpstan-bootstrap.php',
     ]);
 
     $rectorConfig->importNames();
