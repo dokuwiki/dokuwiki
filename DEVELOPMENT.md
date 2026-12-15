@@ -31,8 +31,10 @@ docker compose exec php composer --working-dir=_test test -- --testsuite "Plugin
 docker compose exec php composer --working-dir=_test test -- --coverage-html coverage   # -> _test/coverage/
 docker compose exec php composer --working-dir=_test check    # phpcs (autofix: rector + phpcbf)
 docker compose exec php composer --working-dir=_test check-baseline  # regenerate _test/phpcs.baseline.xml
-docker compose exec php composer --working-dir=_test phpstan  # PHPStan, config _test/phpstan.neon + baseline
+docker compose exec php composer --working-dir=_test phpstan  # PHPStan, config _test/phpstan.neon.dist + baseline
 ```
+
+Local PHPStan overrides go to the gitignored `_test/phpstan.neon` (`includes: [phpstan.neon.dist]`, e.g. `parameters: parallel: maximumNumberOfProcesses: 4`).
 
 The `authpdo` MySQL/PostgreSQL tests are skipped (no database). `general_html_test` is skipped when the W3C validator rate-limits.
 

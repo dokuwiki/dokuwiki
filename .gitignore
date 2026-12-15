@@ -106,3 +106,4 @@ _test/.rector-cache/
 /docker-compose.override.yml
 /compose.override.yaml
 _test/coverage/
+/_test/phpstan.neon
