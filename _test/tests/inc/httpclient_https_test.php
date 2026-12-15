@@ -1,9 +1,9 @@
 <?php
-require_once dirname(__FILE__) . '/httpclient_http_proxy.test.php';
+require_once dirname(__FILE__) . '/httpclient_http_test.php';
 
-class httpclient_https_proxy_test extends httpclient_http_proxy_test
+class httpclient_https_test extends httpclient_http_test
 {
-    protected $url = 'http://httpbingo.org/user-agent';
+    protected $server = 'https://httpbingo.org';
 
     public function setUp(): void
     {

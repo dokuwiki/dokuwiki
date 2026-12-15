@@ -12,7 +12,7 @@ class CleanTest extends \DokuWikiTest
     /**
      * @return array[] input, replacement, expected output
      */
-    public function provideReplaceBadBytes()
+    public static function provideReplaceBadBytes()
     {
         return [
             'valid text' => ["ASCII üñíçødé € 😀\n\t\x00", '', "ASCII üñíçødé € 😀\n\t\x00"],

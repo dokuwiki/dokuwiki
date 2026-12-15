@@ -15,7 +15,7 @@ use dokuwiki\Action\ProfileDelete;
 class ActionTest extends \DokuWikiTest
 {
 
-    public function dataProvider()
+    public static function dataProvider()
     {
         return array(
             array('Login', AUTH_NONE, array('exists' => true, 'ismanager' => false)),
@@ -110,6 +110,10 @@ class ActionTest extends \DokuWikiTest
         $conf['disableactions'] = '';
         $_SERVER['REMOTE_USER'] = 'someone';
 
+        // page info as the actions expect it, permission as ActionRouter computes it without $INFO
+        global $INFO, $ID;
+        $INFO = ['exists' => false, 'perm' => auth_quickaclcheck($ID)];
+
         try {
             \dokuwiki\ActionRouter::getInstance(true)->checkAction($class);
         } catch (\Exception $e) {
@@ -147,7 +151,7 @@ class ActionTest extends \DokuWikiTest
      *
      * @return array
      */
-    public function invalidNameProvider()
+    public static function invalidNameProvider()
     {
         return [
             ['media_'],

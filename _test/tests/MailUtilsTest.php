@@ -181,7 +181,7 @@ class MailUtilsTest extends \DokuWikiTest
     // endregion
     // region isValid()
 
-    public function provideAddresses(): array
+    public static function provideAddresses(): array
     {
         return [
             // our own tests

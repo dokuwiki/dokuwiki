@@ -20,7 +20,7 @@ class InstallerTest extends DokuWikiTest
     /**
      * Provide data for testFindExtensions
      */
-    public function provideFindExtensionsData()
+    public static function provideFindExtensionsData()
     {
         return [
             'either1' => ['either1', ['either1' => 'plugin']],
@@ -72,7 +72,7 @@ class InstallerTest extends DokuWikiTest
      *
      * @return array[] phpmax value, PHP version, expected compatibility
      */
-    public function provideMaxPhpData()
+    public static function provideMaxPhpData()
     {
         return [
             'no max allows 9.0.0' => ['', '9.0.0', true],

@@ -217,7 +217,7 @@ class lang_test extends DokuWikiTest
      * Dataprovider for the parsePlaceholder test
      * @return array[]
      */
-    public function providePlaceholders()
+    public static function providePlaceholders()
     {
         return [
             ['schproutch %2$s with %1$04d in %-20s plouf', ['04d', 's', '-20s']],

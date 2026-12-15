@@ -3,7 +3,7 @@
 class common_php_to_byte_test extends DokuWikiTest {
 
 
-    public function data() {
+    public static function data() {
         $data = [
             ['1G', 1073741824],
             ['8M', 8388608],

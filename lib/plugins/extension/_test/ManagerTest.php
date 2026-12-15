@@ -65,7 +65,7 @@ class ManagerTest extends DokuWikiTest
      *
      * @return array[] URL and expected result
      */
-    public function provideCleanURL()
+    public static function provideCleanURL()
     {
         return [
             ['https://example.com/plugin.zip', 'https://example.com/plugin.zip'],

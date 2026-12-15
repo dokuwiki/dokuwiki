@@ -13,7 +13,7 @@ class colors_plugin_styling_test extends DokuWikiTest
      * @return array
      * @see testColorType
      */
-    public function provideColorType()
+    public static function provideColorType()
     {
         return [
             ['foobar', 'text'],
@@ -43,7 +43,7 @@ class colors_plugin_styling_test extends DokuWikiTest
      * @return array
      * @see testColorValue
      */
-    public function provideColorValue()
+    public static function provideColorValue()
     {
         return [
             ['foobar', 'foobar'],

@@ -8,7 +8,7 @@
  */
 class mysql_plugin_authpdo_test extends DokuWikiTest {
 
-    protected $driver = 'mysql';
+    protected static $driver = 'mysql';
     protected $host = '';
     protected $database = 'authpdo_testing';
     protected $user = '';
@@ -17,7 +17,7 @@ class mysql_plugin_authpdo_test extends DokuWikiTest {
 
     public function setUp() : void {
         parent::setUp();
-        $configuration = DOKU_UNITTEST . "{$this->driver}.conf.php";
+        $configuration = DOKU_UNITTEST . static::$driver . ".conf.php";
         if(!file_exists($configuration)) {
             return;
         }
@@ -44,13 +44,13 @@ class mysql_plugin_authpdo_test extends DokuWikiTest {
      */
     public function test_requirements() {
         if(!$this->host || !$this->user) {
-            $this->markTestSkipped("Skipped {$this->driver} tests. Missing configuration");
+            $this->markTestSkipped("Skipped " . static::$driver . " tests. Missing configuration");
         }
         if(!class_exists('PDO')) {
-            $this->markTestSkipped("Skipped {$this->driver} tests. Missing PDO extension");
+            $this->markTestSkipped("Skipped " . static::$driver . " tests. Missing PDO extension");
         }
-        if(!in_array($this->driver, pdo_drivers())) {
-            $this->markTestSkipped("Skipped {$this->driver} tests. Missing pdo_{$this->driver} extension");
+        if(!in_array(static::$driver, pdo_drivers())) {
+            $this->markTestSkipped(sprintf('Skipped %1$s tests. Missing pdo_%1$s extension', static::$driver));
         }
         $this->assertTrue(true); // avoid being marked as risky for having no assertion
     }
@@ -60,7 +60,7 @@ class mysql_plugin_authpdo_test extends DokuWikiTest {
      */
     protected function createDatabase() {
         $pdo = new PDO(
-            "{$this->driver}:host={$this->host};port={$this->port}", $this->user, $this->pass,
+            static::$driver . ":host={$this->host};port={$this->port}", $this->user, $this->pass,
             array(
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // we want exceptions, not error codes
             )
@@ -75,7 +75,7 @@ class mysql_plugin_authpdo_test extends DokuWikiTest {
      */
     protected function dropDatabase() {
         $pdo = new PDO(
-            "{$this->driver}:host={$this->host};port={$this->port}", $this->user, $this->pass,
+            static::$driver . ":host={$this->host};port={$this->port}", $this->user, $this->pass,
             array(
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // we want exceptions, not error codes
             )
@@ -97,7 +97,9 @@ class mysql_plugin_authpdo_test extends DokuWikiTest {
         // connect to database and import dump
         $pdo = null;
         $pdo = new PDO(
-            "{$this->driver}:dbname={$this->database};host={$this->host};port={$this->port}", $this->user, $this->pass,
+            static::$driver . ":dbname={$this->database};host={$this->host};port={$this->port}",
+            $this->user,
+            $this->pass,
             array(
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // we want exceptions, not error codes
             )
@@ -256,10 +258,10 @@ class mysql_plugin_authpdo_test extends DokuWikiTest {
      *
      * @return array
      */
-    public function data_provider() {
+    public static function data_provider() {
         $testdata = array();
 
-        $files = glob(__DIR__ . "/{$this->driver}/*.php");
+        $files = glob(__DIR__ . "/" . static::$driver . "/*.php");
         foreach($files as $file) {
             $dump = preg_replace('/\.php$/', '.sql', $file);
             $dbname = 'authpdo_testing_' . basename($file, '.php');
@@ -298,7 +300,7 @@ class mysql_plugin_authpdo_test extends DokuWikiTest {
         // Setup the configuration and initialize a new auth object
         $conf['plugin']['authpdo'] = array();
         $conf['plugin']['authpdo'] = $data['conf'];
-        $conf['plugin']['authpdo']['dsn'] = "{$this->driver}:dbname={$this->database};host={$this->host};port={$this->port}";
+        $conf['plugin']['authpdo']['dsn'] = static::$driver . ":dbname={$this->database};host={$this->host};port={$this->port}";
         $conf['plugin']['authpdo']['user'] = $this->user;
         $conf['plugin']['authpdo']['pass'] = $this->pass;
         $conf['plugin']['authpdo']['debug'] = 1;

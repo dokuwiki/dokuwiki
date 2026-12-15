@@ -11,7 +11,7 @@ namespace dokuwiki\plugin\config\test\Setting;
 class SettingOnoffTest extends SettingTest {
 
     /** @inheritdoc */
-    public function dataOut() {
+    public static function dataOut() {
         return [
             [1, "\$conf['test'] = 1;\n"],
             [0, "\$conf['test'] = 0;\n"],
@@ -43,7 +43,7 @@ class SettingOnoffTest extends SettingTest {
     }
 
     /** @inheritdoc */
-    public function dataShouldBeSaved() {
+    public static function dataShouldBeSaved() {
         return [
             [0, null, false],
             [1, null, false],

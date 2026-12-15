@@ -7,7 +7,7 @@ use dokuwiki\Remote\OpenApiDoc\Type;
 class TypeTest extends \DokuWikiTest
 {
 
-    public function provideBaseTypes()
+    public static function provideBaseTypes()
     {
         return [
             // [hint, jsonrpc, xmlrpc, context]
@@ -70,7 +70,7 @@ class TypeTest extends \DokuWikiTest
         $this->assertEquals($expectedXMLRPCType, $type->getXMLRPCType());
     }
 
-    public function provideSubTypes()
+    public static function provideSubTypes()
     {
         return [
             ['string', ['string']],

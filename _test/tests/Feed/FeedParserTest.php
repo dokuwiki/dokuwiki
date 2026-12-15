@@ -108,7 +108,8 @@ XML;
         $feed = new FeedParser();
         $feed->enable_order_by_date(false);
         $feed->set_feed_url('http://example.com/feed.xml');
-        $feed->set_file($this->fetchedFile(200, '', self::FEED));
+        $file = $this->fetchedFile(200, '', self::FEED);
+        $feed->set_file($file);
         $rc = $feed->init();
 
         $this->assertTrue($rc);

@@ -11,7 +11,7 @@ namespace dokuwiki\plugin\config\test\Setting;
 class SettingNumericTest extends SettingTest {
 
     /** @inheritdoc */
-    public function dataOut() {
+    public static function dataOut() {
         return [
             [42, "\$conf['test'] = 42;\n"],
             [0, "\$conf['test'] = 0;\n"],

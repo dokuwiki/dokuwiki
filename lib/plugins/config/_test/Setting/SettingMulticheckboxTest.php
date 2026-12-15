@@ -17,7 +17,7 @@ class SettingMulticheckboxTest extends SettingTest {
      *
      * @return array
      */
-    public function dataUpdate() {
+    public static function dataUpdate() {
         return [
             'checkboxes only' => [['foo', 'bar'], 'foo,bar'],
             'with other' => [['foo', 'other' => ' baz , bang '], 'foo,baz,bang'],

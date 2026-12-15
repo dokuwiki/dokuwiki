@@ -52,11 +52,13 @@ class FeedCreatorValidationTest extends \DokuWikiTest
             $lines = explode("\n", $feed);
             $show = trim($lines[$line - 1]);
 
-            $this->addWarning(
+            // reported by PHPUnit as a warning, the test still passes
+            trigger_error(
                 "Feed validation produced a warning:\n" .
                 "Line $line: $text\n" .
                 "$parent -> $element\n" .
-                $show
+                $show,
+                E_USER_WARNING
             );
         }
 

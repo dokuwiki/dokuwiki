@@ -21,7 +21,7 @@ class DocumentationTest extends \DokuWikiTest
     /**
      * @return \Generator|array[]
      */
-    public function provideSettings()
+    public static function provideSettings()
     {
         $configuration = new Configuration();
 

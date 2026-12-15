@@ -72,7 +72,7 @@ class media_searchlist_test extends DokuWikiTest
      * @return array[]
      * @see testSearch
      */
-    public function provideSearch()
+    public static function provideSearch()
     {
         return [
             ['a.png', ['a:a.png', 'b:a.png', 'a.png', 'aa.png']], // no globbing

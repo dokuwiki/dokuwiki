@@ -12,7 +12,7 @@ class IpTest extends \DokuWikiTest {
      *
      * @return mixed[][] Returns an array of test cases.
      */
-    public function ip_to_number_provider() : array
+    public static function ip_to_number_provider() : array
     {
         $tests = [
             ['127.0.0.1', 4, 0x00000000, 0x7f000001],
@@ -77,7 +77,7 @@ class IpTest extends \DokuWikiTest {
      *
      * @return mixed[][] Returns an array of test cases.
      */
-    public function ip_in_range_provider(): array
+    public static function ip_in_range_provider(): array
     {
         $tests = [
             ['192.168.11.2', '192.168.0.0/16', true],
@@ -129,7 +129,7 @@ class IpTest extends \DokuWikiTest {
      *
      * @return string[][] Returns an array of [ip, range] with an invalid mask.
      */
-    public function ip_in_range_invalid_mask_provider(): array
+    public static function ip_in_range_invalid_mask_provider(): array
     {
         return [
             // Non-numeric mask: would throw a TypeError on the "+= 96" IPv4 path.
@@ -164,10 +164,10 @@ class IpTest extends \DokuWikiTest {
      *
      * @return mixed[][] Returns an array of test cases.
      */
-    public function ip_matches_provider(): array
+    public static function ip_matches_provider(): array
     {
         // Tests for a CIDR range.
-        $rangeTests = $this->ip_in_range_provider();
+        $rangeTests = self::ip_in_range_provider();
 
         // Tests for an exact IP match.
         $exactTests = [
@@ -218,7 +218,7 @@ class IpTest extends \DokuWikiTest {
      *
      * @return mixed[][] Returns an array of test cases.
      */
-    public function proxy_is_trusted_provider(): array
+    public static function proxy_is_trusted_provider(): array
     {
         // The new default configuration value.
         $default = ['::1', 'fe80::/10', '127.0.0.0/8', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16'];
@@ -284,7 +284,7 @@ class IpTest extends \DokuWikiTest {
      *
      * @return mixed[][] Returns an array of test cases.
      */
-    public function forwarded_for_provider(): array
+    public static function forwarded_for_provider(): array
     {
         // The new default configuration value.
         $default = ['::1', 'fe80::/10', '127.0.0.0/8', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16'];
@@ -373,7 +373,7 @@ class IpTest extends \DokuWikiTest {
      *
      * @return mixed[][] Returns an array of test cases.
      */
-    public function is_ssl_provider(): array
+    public static function is_ssl_provider(): array
     {
         // The new default configuration value.
         $default = ['::1', 'fe80::/10', '127.0.0.0/8', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16'];
@@ -450,7 +450,7 @@ class IpTest extends \DokuWikiTest {
      *
      * @return mixed[][] Returns an array of test cases.
      */
-    public function host_name_provider(): array
+    public static function host_name_provider(): array
     {
         // The new default configuration value.
         $default = ['::1', 'fe80::/10', '127.0.0.0/8', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16'];
@@ -508,7 +508,7 @@ class IpTest extends \DokuWikiTest {
     /**
      * Test custom client IP header configuration.
      */
-    public function client_ip_provider(): array
+    public static function client_ip_provider(): array
     {
         return [
             // client_ip_header disabled, X-Real-IP present -> use REMOTE_ADDR

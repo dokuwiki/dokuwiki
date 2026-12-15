@@ -8,7 +8,7 @@ use DOMWrap\Document;
 class FeedPageProcessorTest extends \DokuWikiTest
 {
 
-    public function provideData()
+    public static function provideData()
     {
         // an Item returned by FeedCreator::fetchItemsFromRecentChanges()
         yield ([

@@ -10,14 +10,14 @@ use dokuwiki\plugin\config\core\Setting\Setting;
  * @group plugins
  * @group bundled_plugins
  */
-class SettingTest extends AbstractSettingTest {
+class SettingTest extends AbstractSettingTestCase {
 
     /**
      * Dataprovider for testOut()
      *
      * @return array
      */
-    public function dataOut() {
+    public static function dataOut() {
         return [
             ['bar', "\$conf['test'] = 'bar';\n"],
             ["foo'bar", "\$conf['test'] = 'foo\\'bar';\n"],
@@ -44,7 +44,7 @@ class SettingTest extends AbstractSettingTest {
      *
      * @return array
      */
-    public function dataShouldBeSaved() {
+    public static function dataShouldBeSaved() {
         return [
             ['default', null, false],
             ['default', 'default', false],

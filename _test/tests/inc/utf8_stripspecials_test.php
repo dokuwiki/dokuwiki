@@ -1,13 +1,13 @@
 <?php
 
-class utf8_stripspecials extends DokuWikiTest
+class utf8_stripspecials_test extends DokuWikiTest
 {
 
     /**
      * @return array
      * @see testGivens
      */
-    function provideGivens()
+    static function provideGivens()
     {
         return [
             ['asciistring', '', '', 'asciistring'],

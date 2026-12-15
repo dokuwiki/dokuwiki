@@ -18,7 +18,7 @@ class general_html_test extends DokuWikiTest
      *
      * @return array
      */
-    public function requestProvider()
+    public static function requestProvider()
     {
         return [
             ['/doku.php', 'GET', []],

@@ -58,7 +58,7 @@ class ControlPageBuilderTest extends DokuWikiTest
      * @return array[]
      * @see testComplexParsing
      */
-    public function complexProvider()
+    public static function complexProvider()
     {
         return [
             'No flags' => [

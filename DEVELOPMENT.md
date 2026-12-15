@@ -26,7 +26,7 @@ docker compose down
 docker compose exec php composer --working-dir=_test install  # once
 docker compose exec php composer --working-dir=_test test     # everything (~2.5 min)
 docker compose exec php composer --working-dir=_test test -- --filter media_upload_test
-docker compose exec php composer --working-dir=_test test -- tests/Remote/ApiCoreTest.php   # path from _test/, *Test.php only
+docker compose exec php composer --working-dir=_test test -- tests/Remote/ApiCoreTest.php   # path from _test/
 docker compose exec php composer --working-dir=_test test -- --testsuite "Plugin Tests"
 docker compose exec php composer --working-dir=_test test -- --coverage-html coverage   # -> _test/coverage/
 docker compose exec php composer --working-dir=_test check    # phpcs (autofix: rector + phpcbf)

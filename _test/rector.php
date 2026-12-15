@@ -6,28 +6,20 @@ define('DOKU_INC', __DIR__ . '/../');
 
 use dokuwiki\test\rector\DokuWikiPtlnRector;
 use dokuwiki\test\rector\DokuWikiRenamePrintToEcho;
-use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector;
-use Rector\CodeQuality\Rector\Concat\JoinStringConcatRector;
 use Rector\CodeQuality\Rector\Equal\UseIdenticalOverEqualWithSameTypeRector;
 use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
-use Rector\CodeQuality\Rector\If_\CombineIfRector;
 use Rector\CodeQuality\Rector\If_\CompleteMissingIfElseBracketRector;
-use Rector\CodeQuality\Rector\If_\ExplicitBoolCompareRector;
-use Rector\CodeQuality\Rector\If_\SimplifyIfElseToTernaryRector;
 use Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector;
 use Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector;
 use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
 use Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector;
-use Rector\CodingStyle\Rector\Encapsed\EncapsedStringsToSprintfRector;
-use Rector\CodingStyle\Rector\Encapsed\WrapEncapsedVariableInCurlyBracesRector;
 use Rector\CodingStyle\Rector\FuncCall\StrictArraySearchRector;
 use Rector\CodingStyle\Rector\Stmt\NewlineAfterStatementRector;
 use Rector\CodingStyle\Rector\String_\SimplifyQuoteEscapeRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Block\ReplaceBlockToItsStmtsRector;
 use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveDuplicatedReturnSelfDocblockRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveMixedDocblockOverruledByNativeTypeRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedConstructorParamRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
@@ -47,7 +39,6 @@ use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
 use Rector\Renaming\Rector\Name\RenameClassRector;
 use Rector\Set\ValueObject\LevelSetList;
 use Rector\Set\ValueObject\SetList;
-use Rector\Strict\Rector\Empty_\DisallowedEmptyRuleFixerRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnNeverTypeRector;
 use Rector\DeadCode\Rector\If_\ReduceAlwaysFalseIfOrRector;
 use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
@@ -73,13 +64,13 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->importNames();
     $rectorConfig->importShortClasses(false);
-    $rectorConfig->cacheClass(FileCacheStorage::class);
     $rectorConfig->cacheDirectory(__DIR__ . '/.rector-cache');
 
     // supported minimum PHP version can be overridden by environment variable
     [$major, $minor] = explode('.', $_SERVER['RECTOR_MIN_PHP'] ?? '' ?: '8.2');
     $phpset = LevelSetList::class . '::UP_TO_PHP_' . $major . $minor;
-    fwrite(STDERR, "Using PHP set $phpset\n");
+    // only in the main process, rector treats output of its parallel workers as errors
+    if (!in_array('worker', (array)($_SERVER['argv'] ?? []), true)) fwrite(STDERR, "Using PHP set $phpset\n");
 
     // define sets of rules
     $rectorConfig->sets([
@@ -111,21 +102,14 @@ return static function (RectorConfig $rectorConfig): void {
 
         // skip rules
         CompleteMissingIfElseBracketRector::class, // keep one-line guardians
-        SimplifyIfElseToTernaryRector::class,
         NewlineAfterStatementRector::class,
-        CombineIfRector::class,
-        ExplicitBoolCompareRector::class,
         IssetOnPropertyObjectToPropertyExistsRector::class, // maybe?
         SimplifyQuoteEscapeRector::class,
         CatchExceptionNameMatchingTypeRector::class,
-        EncapsedStringsToSprintfRector::class,
         SimplifyUselessVariableRector::class, // seems to strip constructor property initializations
-        DisallowedEmptyRuleFixerRector::class,
         RemoveParentCallWithoutParentRector::class,
-        WrapEncapsedVariableInCurlyBracesRector::class,
         SimplifyIfReturnBoolRector::class,
         StrictArraySearchRector::class, // we cannot assume strict search is always wanted
-        JoinStringConcatRector::class, // this does not count variables, so it creates overlong lines
         RemoveExtraParametersRector::class, // this actually broke code
         RemoveUnusedConstructorParamRector::class, // see rectorphp/rector#8580
         RemoveUnusedNonEmptyArrayBeforeForeachRector::class, // seems unreliable when checking on array keys
@@ -136,7 +120,6 @@ return static function (RectorConfig $rectorConfig): void {
         RemoveUselessVarTagRector::class, // keep doc blocks
         RemoveUselessReturnTagRector::class, // keep doc blocks
         RemoveUselessUnionReturnDocblockRector::class, // keep doc blocks
-        RemoveDuplicatedReturnSelfDocblockRector::class, // keep doc blocks
         RemoveMixedDocblockOverruledByNativeTypeRector::class, // keep doc blocks
         ExplicitReturnNullRector::class, // we sometimes return void or string intentionally
         UseIdenticalOverEqualWithSameTypeRector::class, // probably a good idea, maybe later

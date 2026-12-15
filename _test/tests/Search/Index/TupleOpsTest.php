@@ -9,7 +9,7 @@ class TupleOpsTest extends \DokuWikiTest
     /**
      * @see testUpdateTuple
      */
-    public function provideUpdateTuple()
+    public static function provideUpdateTuple()
     {
         return [
             ['', 'foo', 3, 'foo*3'],
@@ -54,7 +54,7 @@ class TupleOpsTest extends \DokuWikiTest
     /**
      * @see testAggregateTupleCounts
      */
-    public function provideAggregateTupleCounts()
+    public static function provideAggregateTupleCounts()
     {
         return [
             ['5*10:foo*2:14*100::bar*7', 119],
@@ -79,7 +79,7 @@ class TupleOpsTest extends \DokuWikiTest
     /**
      * @see testParseTuples
      */
-    public function provideParseTuples()
+    public static function provideParseTuples()
     {
         return [
             // Original test case

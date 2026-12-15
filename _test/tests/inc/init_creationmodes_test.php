@@ -53,7 +53,7 @@ class init_creationmodes_test extends DokuWikiTest
      * @return Generator|string[]
      * @see testFilemodes
      */
-    public function provideFilemodes()
+    public static function provideFilemodes()
     {
         $umasks = [0000, 0022, 0002, 0007];
         $fmodes = [0777, 0666, 0644, 0640, 0664, 0660];

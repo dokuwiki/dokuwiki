@@ -27,6 +27,9 @@ define('TMP_DIR', str_replace('\\', '/', sys_get_temp_dir()) . '/dwtests-'.micro
 define('DOKU_CONF', TMP_DIR.'/conf/');
 define('DOKU_TMP_DATA', TMP_DIR.'/data/');
 
+// PHPUnit loads this file in a function scope, so make the shared variables global
+global $default_plugins, $default_server_vars;
+
 // default plugins
 $default_plugins = array(
     'authplain',

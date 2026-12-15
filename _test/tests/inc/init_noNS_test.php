@@ -13,7 +13,7 @@ class init_noNS_test extends DokuWikiTest {
         $this->assertSame($expected, noNS($input), $input);
     }
 
-    public function noNSProvider()
+    public static function noNSProvider()
     {
         return [
             ['0:0:0', '0'],
@@ -34,7 +34,7 @@ class init_noNS_test extends DokuWikiTest {
         $this->assertSame($expected, noNSorNS($input), $input);
     }
 
-    public function noNSorNSProvider()
+    public static function noNSorNSProvider()
     {
         return [
             ['0:0:0', '0'],

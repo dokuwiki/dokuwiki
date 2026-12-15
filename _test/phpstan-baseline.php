@@ -20879,259 +20879,259 @@ $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'DSN\\: \' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'grps\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 3,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'mail\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 3,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'name\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'user\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 3,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:createDatabase\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:data_provider\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:dropDatabase\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:importDatabase\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:importDatabase\\(\\) has parameter \\$file with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:runGeneralTests\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:runGeneralTests\\(\\) has parameter \\$users with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:runUserTests\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:runUserTests\\(\\) has parameter \\$user with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:test_database\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:test_database\\(\\) has parameter \\$data with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mysql_plugin_authpdo_test\\:\\:test_requirements\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$statement of method PDO\\:\\:exec\\(\\) expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property mysql_plugin_authpdo_test\\:\\:\\$database has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property mysql_plugin_authpdo_test\\:\\:\\$driver has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property mysql_plugin_authpdo_test\\:\\:\\$host has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property mysql_plugin_authpdo_test\\:\\:\\$pass has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property mysql_plugin_authpdo_test\\:\\:\\$port has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property mysql_plugin_authpdo_test\\:\\:\\$user has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
 	'identifier' => 'deadCode.unreachable',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$conf might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 4,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$data might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/mysql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property pgsql_plugin_authpdo_test\\:\\:\\$driver has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/pgsql.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/pgsql_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'admin\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'grps\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 3,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'mail\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'name\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 3,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'test\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'user\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 4,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sqlite_plugin_authpdo_test\\:\\:test_internals\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sqlite_plugin_authpdo_test\\:\\:test_pdo_sqlite_support\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sqlite_plugin_authpdo_test\\:\\:test_userinfo\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method testable_auth_plugin_authpdo\\:\\:selectGroups\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\|ArrayAccess, array\\|bool given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property sqlite_plugin_authpdo_test\\:\\:\\$dbfile has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to function is_int\\(\\) with \\*NEVER\\* will always evaluate to true\\.$#',
@@ -21425,139 +21425,139 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'name\' on array\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 8,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'pass\' on array\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset 2 on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method helper_plugin_authplain_escaping_test\\:\\:provideCleaning\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method helper_plugin_authplain_escaping_test\\:\\:provideRegexMetacharacterUsers\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method helper_plugin_authplain_escaping_test\\:\\:reloadUsers\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method helper_plugin_authplain_escaping_test\\:\\:testCleaning\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method helper_plugin_authplain_escaping_test\\:\\:testLineSplit\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method helper_plugin_authplain_escaping_test\\:\\:testMediawikiPasswordHash\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method helper_plugin_authplain_escaping_test\\:\\:testModifyUser\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method helper_plugin_authplain_escaping_test\\:\\:testModifyUserRegexMetacharacter\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method helper_plugin_authplain_escaping_test\\:\\:testNameWithBackslashes\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method helper_plugin_authplain_escaping_test\\:\\:testNameWithColons\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method helper_plugin_authplain_escaping_test\\:\\:testNameWithHash\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property helper_plugin_authplain_escaping_test\\:\\:\\$pluginsEnabled type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/escaping.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method userdata_test\\:\\:test_getUserData_array\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method userdata_test\\:\\:test_getUserData_integer\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method userdata_test\\:\\:test_getUserData_string\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method userdata_test\\:\\:test_retrieve_groups\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method userdata_test\\:\\:test_retrieve_groups_limit\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method userdata_test\\:\\:test_retrieve_groups_offset\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$user of method auth_plugin_authplain\\:\\:getUserData\\(\\) expects string, array\\<int, string\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$user of method auth_plugin_authplain\\:\\:getUserData\\(\\) expects string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata.test.php',
+	'path' => __DIR__ . '/../lib/plugins/authplain/_test/userdata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
@@ -21833,49 +21833,49 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:caution\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 4,
-	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTest.php',
+	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTestCase.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:getPrettyKey\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 4,
-	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTest.php',
+	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTestCase.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:getType\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 3,
-	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTest.php',
+	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTestCase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method dokuwiki\\\\plugin\\\\config\\\\test\\\\Setting\\\\AbstractSettingTest\\:\\:testCaution\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method dokuwiki\\\\plugin\\\\config\\\\test\\\\Setting\\\\AbstractSettingTestCase\\:\\:testCaution\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTest.php',
+	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTestCase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method dokuwiki\\\\plugin\\\\config\\\\test\\\\Setting\\\\AbstractSettingTest\\:\\:testInitialBasics\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method dokuwiki\\\\plugin\\\\config\\\\test\\\\Setting\\\\AbstractSettingTestCase\\:\\:testInitialBasics\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTest.php',
+	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTestCase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method dokuwiki\\\\plugin\\\\config\\\\test\\\\Setting\\\\AbstractSettingTest\\:\\:testPrettyKey\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method dokuwiki\\\\plugin\\\\config\\\\test\\\\Setting\\\\AbstractSettingTestCase\\:\\:testPrettyKey\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTest.php',
+	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTestCase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method dokuwiki\\\\plugin\\\\config\\\\test\\\\Setting\\\\AbstractSettingTest\\:\\:testShouldHaveDefault\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method dokuwiki\\\\plugin\\\\config\\\\test\\\\Setting\\\\AbstractSettingTestCase\\:\\:testShouldHaveDefault\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTest.php',
+	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTestCase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method dokuwiki\\\\plugin\\\\config\\\\test\\\\Setting\\\\AbstractSettingTest\\:\\:testType\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method dokuwiki\\\\plugin\\\\config\\\\test\\\\Setting\\\\AbstractSettingTestCase\\:\\:testType\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTest.php',
+	'path' => __DIR__ . '/../lib/plugins/config/_test/Setting/AbstractSettingTestCase.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method dokuwiki\\\\plugin\\\\config\\\\test\\\\Setting\\\\SettingArrayTest\\:\\:dataOut\\(\\) return type has no value type specified in iterable type array\\.$#',
@@ -24137,31 +24137,31 @@ $ignoreErrors[] = [
 	'message' => '#^Method colors_plugin_styling_test\\:\\:provideColorType\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/styling/_test/colors.test.php',
+	'path' => __DIR__ . '/../lib/plugins/styling/_test/colors_plugin_styling_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method colors_plugin_styling_test\\:\\:provideColorValue\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/styling/_test/colors.test.php',
+	'path' => __DIR__ . '/../lib/plugins/styling/_test/colors_plugin_styling_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method colors_plugin_styling_test\\:\\:testColorType\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/styling/_test/colors.test.php',
+	'path' => __DIR__ . '/../lib/plugins/styling/_test/colors_plugin_styling_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method colors_plugin_styling_test\\:\\:testColorValue\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/styling/_test/colors.test.php',
+	'path' => __DIR__ . '/../lib/plugins/styling/_test/colors_plugin_styling_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_plugin_styling_test\\:\\:test_plugininfo\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/styling/_test/general.test.php',
+	'path' => __DIR__ . '/../lib/plugins/styling/_test/general_plugin_styling_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\.\\=" between mixed and non\\-falsy\\-string results in an error\\.$#',
@@ -24287,19 +24287,19 @@ $ignoreErrors[] = [
 	'message' => '#^Method TestingDummyPluginIntegrationTest\\:\\:testTestingPluginEnabled\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/testing/_test/dummy_plugin_integration_test.test.php',
+	'path' => __DIR__ . '/../lib/plugins/testing/_test/TestingDummyPluginIntegrationTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true and \'wow, you really…\' will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/testing/_test/dummy_plugin_test.test.php',
+	'path' => __DIR__ . '/../lib/plugins/testing/_test/TestingDummyPluginTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method TestingDummyPluginTest\\:\\:testNothing\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/testing/_test/dummy_plugin_test.test.php',
+	'path' => __DIR__ . '/../lib/plugins/testing/_test/TestingDummyPluginTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method action_plugin_testing\\:\\:dokuwikiStarted\\(\\) has no return type specified\\.$#',
@@ -24404,126 +24404,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/RemoteApiTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_export_test\\:\\:test_export\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_export.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_export_test\\:\\:test_export_withlocale\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_export.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property plugin_usermanager_csv_export_test\\:\\:\\$usermanager has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_export.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:countPasswords\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:countPasswords\\(\\) has parameter \\$array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:doImportTest\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:doImportTest\\(\\) has parameter \\$expectedFailures with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:doImportTest\\(\\) has parameter \\$expectedNewUsers with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:doImportTest\\(\\) has parameter \\$expectedResult with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:doImportTest\\(\\) has parameter \\$importCsv with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:stripPasswords\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:stripPasswords\\(\\) has parameter \\$array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:test_cantImport\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:test_import\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:test_importExisting\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:test_importIso8859\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:test_importUtf8\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property plugin_usermanager_csv_import_test\\:\\:\\$importfile has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property plugin_usermanager_csv_import_test\\:\\:\\$old_files has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property plugin_usermanager_csv_import_test\\:\\:\\$usermanager has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/csv_import.test.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method admin_mock_usermanager\\:\\:getImportFailures\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -24582,6 +24462,126 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/mocks.class.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_export_test\\:\\:test_export\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_export_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_export_test\\:\\:test_export_withlocale\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_export_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property plugin_usermanager_csv_export_test\\:\\:\\$usermanager has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_export_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:countPasswords\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:countPasswords\\(\\) has parameter \\$array with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:doImportTest\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:doImportTest\\(\\) has parameter \\$expectedFailures with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:doImportTest\\(\\) has parameter \\$expectedNewUsers with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:doImportTest\\(\\) has parameter \\$expectedResult with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:doImportTest\\(\\) has parameter \\$importCsv with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:stripPasswords\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:stripPasswords\\(\\) has parameter \\$array with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:test_cantImport\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:test_import\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:test_importExisting\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:test_importIso8859\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method plugin_usermanager_csv_import_test\\:\\:test_importUtf8\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property plugin_usermanager_csv_import_test\\:\\:\\$importfile has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property plugin_usermanager_csv_import_test\\:\\:\\$old_files has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property plugin_usermanager_csv_import_test\\:\\:\\$usermanager has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/../lib/plugins/usermanager/_test/plugin_usermanager_csv_import_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'error\' on mixed\\.$#',
@@ -26398,12 +26398,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method dokuwiki\\\\test\\\\Feed\\\\FeedParserTest\\:\\:testTransportFailureIsReportedWithStatusZero\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Feed/FeedParserTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$file of method SimplePie\\\\SimplePie\\:\\:set_file\\(\\) is passed by reference, so it expects variables only\\.$#',
-	'identifier' => 'argument.byRef',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Feed/FeedParserTest.php',
 ];
@@ -34217,103 +34211,103 @@ $ignoreErrors[] = [
 	'message' => '#^Method conf_title_test\\:\\:testTitle\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/conf/title.test.php',
+	'path' => __DIR__ . '/tests/conf/conf_title_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_html_test\\:\\:listErrors\\(\\) has parameter \\$result with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_html.test.php',
+	'path' => __DIR__ . '/tests/general/general_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_html_test\\:\\:requestProvider\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_html.test.php',
+	'path' => __DIR__ . '/tests/general/general_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_html_test\\:\\:test_Validity\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_html.test.php',
+	'path' => __DIR__ . '/tests/general/general_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_html_test\\:\\:test_Validity\\(\\) has parameter \\$data with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_html.test.php',
+	'path' => __DIR__ . '/tests/general/general_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_html_test\\:\\:validate\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_html.test.php',
+	'path' => __DIR__ . '/tests/general/general_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_html_test\\:\\:validate\\(\\) should return array but returns mixed\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_html.test.php',
+	'path' => __DIR__ . '/tests/general/general_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$data of method dokuwiki\\\\HTTP\\\\HTTPClient\\:\\:post\\(\\) expects array, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_html.test.php',
+	'path' => __DIR__ . '/tests/general/general_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
 	'identifier' => 'deadCode.unreachable',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_html.test.php',
+	'path' => __DIR__ . '/tests/general/general_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_languagelint_test\\:\\:checkFiles\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_languagelint.test.php',
+	'path' => __DIR__ . '/tests/general/general_languagelint_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_languagelint_test\\:\\:checkFiles\\(\\) has parameter \\$files with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_languagelint.test.php',
+	'path' => __DIR__ . '/tests/general/general_languagelint_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_languagelint_test\\:\\:checkUgly\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_languagelint.test.php',
+	'path' => __DIR__ . '/tests/general/general_languagelint_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_languagelint_test\\:\\:checkUgly\\(\\) has parameter \\$file with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_languagelint.test.php',
+	'path' => __DIR__ . '/tests/general/general_languagelint_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_languagelint_test\\:\\:test_core\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_languagelint.test.php',
+	'path' => __DIR__ . '/tests/general/general_languagelint_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method general_languagelint_test\\:\\:test_plugins\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_languagelint.test.php',
+	'path' => __DIR__ . '/tests/general/general_languagelint_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function rtrim expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_languagelint.test.php',
+	'path' => __DIR__ . '/tests/general/general_languagelint_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$lang might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/general/general_languagelint.test.php',
+	'path' => __DIR__ . '/tests/general/general_languagelint_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to function is_string\\(\\) with int will always evaluate to false\\.$#',
@@ -34397,2125 +34391,2125 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'hidden\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 4,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:alwaysHide\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:alwaysHide\\(\\) has parameter \\$params with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:hideBeforeWithoutPrevent\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:hideBeforeWithoutPrevent\\(\\) has parameter \\$params with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:prepare\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:prepare\\(\\) has parameter \\$act with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:prepare\\(\\) has parameter \\$hidePages with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:showAfter\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:showAfter\\(\\) has parameter \\$params with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:showBefore\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:showBefore\\(\\) has parameter \\$params with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:testEventHandlerAfter\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:testEventHandlerAfterHide\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:testEventHandlerAfterShow\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:testEventHandlerBefore\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:testEventHandlerBeforeAndPrevent\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:testHiddenOff\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:testHiddenOffAdmin\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:testHiddenOnMatch\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PageUtilsIsHiddenPageTest\\:\\:testHiddenOnNoMatch\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPage.test.php',
+	'path' => __DIR__ . '/tests/inc/PageUtilsIsHiddenPageTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PassHash_test\\:\\:test_djangopbkdf2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PassHash.test.php',
+	'path' => __DIR__ . '/tests/inc/PassHash_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PluginUtilsTest\\:\\:test_cache_cleaning_cleanToUnclean\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/PluginUtils.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method auth_acl_test\\:\\:test_aclexample\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method auth_acl_test\\:\\:test_multiadmin_restricted\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method auth_acl_test\\:\\:test_multiadmin_restricted_ropage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method auth_acl_test\\:\\:test_restricted\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method auth_acl_test\\:\\:test_restricted_ropage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method auth_acl_test\\:\\:test_wildcards\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function auth_aclcheck expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 5,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property auth_acl_test\\:\\:\\$oldAuthAcl has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck.test.php',
+	'path' => __DIR__ . '/tests/inc/PluginUtilsTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_acl_caseinsensitive_test\\:\\:test_multiadmin_restricted_ropage\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck_caseinsensitive.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_acl_caseinsensitive_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_acl_caseinsensitive_test\\:\\:test_restricted_allread\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck_caseinsensitive.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_acl_caseinsensitive_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property auth_acl_caseinsensitive_test\\:\\:\\$oldAuth has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck_caseinsensitive.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_acl_caseinsensitive_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property auth_acl_caseinsensitive_test\\:\\:\\$oldAuthAcl has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_aclcheck_caseinsensitive.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_acl_caseinsensitive_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method auth_acl_test\\:\\:test_aclexample\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/auth_acl_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method auth_acl_test\\:\\:test_multiadmin_restricted\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/auth_acl_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method auth_acl_test\\:\\:test_multiadmin_restricted_ropage\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/auth_acl_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method auth_acl_test\\:\\:test_restricted\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/auth_acl_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method auth_acl_test\\:\\:test_restricted_ropage\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/auth_acl_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method auth_acl_test\\:\\:test_wildcards\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/auth_acl_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function auth_aclcheck expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/tests/inc/auth_acl_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property auth_acl_test\\:\\:\\$oldAuthAcl has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/auth_acl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:authenticateAdmin\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:authenticateNonadmin\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:setInSensitive\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:setSensitive\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:test_isadmin_authenticated_nonadmin\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:test_isadmin_insensitive\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:test_isadmin_sensitive\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:test_ismanager_authenticated_admin\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:test_ismanager_insensitive\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:test_ismanager_integer_username\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:test_ismanager_numeric_no_typejuggling\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_admin_test\\:\\:test_ismanager_sensitive\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$user of function auth_ismanager expects string\\|null, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property auth_admin_test\\:\\:\\$oldauth has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_admincheck.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_admin_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_deleteprofile_test\\:\\:test_authconfig_prevents\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_deleteprofile.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_deleteprofile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_deleteprofile_test\\:\\:test_basic_parameters\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_deleteprofile.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_deleteprofile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_deleteprofile_test\\:\\:test_confirmation_required\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_deleteprofile.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_deleteprofile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_deleteprofile_test\\:\\:test_success\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_deleteprofile.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_deleteprofile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_deleteprofile_test\\:\\:test_wikiconfig_prevents\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_deleteprofile.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_deleteprofile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_encryption_test\\:\\:testCompatibility\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_encryption.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_encryption_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_encryption_test\\:\\:testDeEncrypt\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_encryption.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_encryption_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$ciphertext of function auth_decrypt expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_encryption.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_encryption_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_loadacl_test\\:\\:auth_loadACL_testwrapper\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_loadacl.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_loadacl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_loadacl_test\\:\\:auth_loadACL_testwrapper\\(\\) has parameter \\$acls with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_loadacl.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_loadacl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_loadacl_test\\:\\:test_FS2867\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_loadacl.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_loadacl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_loadacl_test\\:\\:test_both_substitution\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_loadacl.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_loadacl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_loadacl_test\\:\\:test_group_substitution\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_loadacl.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_loadacl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_loadacl_test\\:\\:test_simple\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_loadacl.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_loadacl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_loadacl_test\\:\\:test_standardtestacls\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_loadacl.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_loadacl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_loadacl_test\\:\\:test_user_substitution\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_loadacl.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_loadacl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$locale of function setlocale expects string\\|null, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/auth_loadacl.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_loadacl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_mediaaclpath_test\\:\\:provideMediaIds\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_mediaaclpath_test\\:\\:test_mediaAclPath_applies_namespace_rule\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_mediaaclpath_test\\:\\:test_mediaAclPath_ignores_exact_id_rule\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_mediaaclpath_test\\:\\:test_mediaAclPath_root_namespace\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_mediaaclpath_test\\:\\:test_mediaAclPath_transform\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_mediaaclpath_test\\:\\:test_mediaAclPath_transform\\(\\) has parameter \\$expected with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_mediaaclpath_test\\:\\:test_mediaAclPath_transform\\(\\) has parameter \\$id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_mediaaclpath_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_nameencode_test\\:\\:test_apostrophe\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_nameencode.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_nameencode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_nameencode_test\\:\\:test_backslash\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_nameencode.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_nameencode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_nameencode_test\\:\\:test_complex\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_nameencode.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_nameencode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_nameencode_test\\:\\:test_complexutf8\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_nameencode.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_nameencode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_nameencode_test\\:\\:test_devanagiri\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_nameencode.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_nameencode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_nameencode_test\\:\\:test_groupskipoff\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_nameencode.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_nameencode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_nameencode_test\\:\\:test_groupskipon\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_nameencode.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_nameencode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_nameencode_test\\:\\:test_hebrew\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_nameencode.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_nameencode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_nameencode_test\\:\\:test_quote\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_nameencode.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_nameencode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_nameencode_test\\:\\:test_simple\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_nameencode.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_nameencode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\=\\= between 1 and 1 will always evaluate to true\\.$#',
 	'identifier' => 'equal.alwaysTrue',
 	'count' => 3,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:hashes\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_bcrypt_self\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_cryptPassword\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_cryptPassword\\(\\) has parameter \\$hash with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_cryptPassword\\(\\) has parameter \\$method with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyPassword\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyPassword\\(\\) has parameter \\$hash with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyPassword\\(\\) has parameter \\$method with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyPassword_Woltlab\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyPassword_fixedbcrypt\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyPassword_fixedpmd5\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyPassword_nohash\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyPassword_pmd5Exception\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyPassword_seafilepbkdf2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyPassword_sha256_crypt\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyPassword_sha512_crypt\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifySelf\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifySelf\\(\\) has parameter \\$hash with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifySelf\\(\\) has parameter \\$method with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyUnusable\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyUnusable\\(\\) has parameter \\$hash with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifyUnusable\\(\\) has parameter \\$method with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifypassword_drupal_migrated_6to7\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_verifypassword_drupal_sha512\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_password_test\\:\\:test_veryPassword_mediawiki\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$clear of function auth_cryptPassword expects string, null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$clear of function auth_verifyPassword expects string, null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_password.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_password_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_random_test\\:\\:testLargeRandoms\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_random.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_random_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method auth_random_test\\:\\:testRandomRange\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/auth_random.test.php',
+	'path' => __DIR__ . '/tests/inc/auth_random_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method cache_stalecheck_test\\:\\:test_staleness\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/cache_stalecheck.test.php',
+	'path' => __DIR__ . '/tests/inc/cache_stalecheck_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$mtime of function touch expects int\\|null, int\\<0, max\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/cache_stalecheck.test.php',
+	'path' => __DIR__ . '/tests/inc/cache_stalecheck_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method cache_use_test\\:\\:test_age\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/cache_use.test.php',
+	'path' => __DIR__ . '/tests/inc/cache_use_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method cache_use_test\\:\\:test_confnocaching\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/cache_use.test.php',
+	'path' => __DIR__ . '/tests/inc/cache_use_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method cache_use_test\\:\\:test_filedependency\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/cache_use.test.php',
+	'path' => __DIR__ . '/tests/inc/cache_use_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method cache_use_test\\:\\:test_purge\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/cache_use.test.php',
+	'path' => __DIR__ . '/tests/inc/cache_use_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$mtime of function touch expects int\\|null, int\\<0, max\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/cache_use.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_changemetadatanotexists\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getRevisionsAround.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_request_first_last\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getRevisionsAround.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_request_non_overlapping\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getRevisionsAround.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_request_overlapping\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getRevisionsAround.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_request_wholelog\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getRevisionsAround.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_request_wrong_order_revs\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getRevisionsAround.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property changelog_getrevisionsaround_test\\:\\:\\$pageid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getRevisionsAround.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property changelog_getrevisionsaround_test\\:\\:\\$revsexpected has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getRevisionsAround.test.php',
+	'path' => __DIR__ . '/tests/inc/cache_use_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getlastrevisionat_test\\:\\:test_changemetadatanotexists\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getlastrevisionat_test\\:\\:test_deletedimage\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getlastrevisionat_test\\:\\:test_exactlastrev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getlastrevisionat_test\\:\\:test_futurerev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getlastrevisionat_test\\:\\:test_notexistingpage\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getlastrevisionat_test\\:\\:test_notexistingrev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getlastrevisionat_test\\:\\:test_olderrev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getlastrevisionat_test\\:\\:test_startatexactcurrentrev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property changelog_getlastrevisionat_test\\:\\:\\$pageid has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getlastrevisionat_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'mode\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_changemetadatanotexists\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_iscurrentpagerevision\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_isnotcurrentpagerevision\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_negativerev_negdir\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_negativerev_posdir\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_nodirection\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_notexistingcurrentpage\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestlastrevisions\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestnextfifthrev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestnextfifthrev_chuncked\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestnextrev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestnextrev_chuncked\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestnextrev_chunkshorterthanlines\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestprevrev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestprevrev_chuncked\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestrecentestlogline_next\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestrecentestlogline_next_chuncked\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestrecentestlogline_prev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestrecentestlogline_prev_chuncked\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_requestrev_checkcache\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_startatexactcurrentrev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_startatexactlastrev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_startatnotexistingrev_next\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrelativerevision_test\\:\\:test_startatnotexistingrev_prev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$rev of method dokuwiki\\\\ChangeLog\\\\ChangeLog\\:\\:getRevisionInfo\\(\\) expects int, bool\\|int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property changelog_getrelativerevision_test\\:\\:\\$logline has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property changelog_getrelativerevision_test\\:\\:\\$pageid has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Static property changelog_getrelativerevision_test\\:\\:\\$originalChangelog \\(string\\) does not accept string\\|false\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'mode\' on array\\|bool\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 6,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_changemetadatanotexists\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_chuncksizetrue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_negativerev\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_notexistingrev\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_requestrecentestlogline\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_requestrecentestlogline_chuncked\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_requestrev\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_requestrev_chuncked\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_requestrev_chunckedsmallerthanlinelength\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$chunk_size of class dokuwiki\\\\ChangeLog\\\\PageChangeLog constructor expects int, true given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property changelog_getrevisionsinfo_test\\:\\:\\$firstlogline has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property changelog_getrevisionsinfo_test\\:\\:\\$logline has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property changelog_getrevisionsinfo_test\\:\\:\\$pageid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisioninfo.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrelativerevision_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrevisions_test\\:\\:test_changemetadatanotexists\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrevisions_test\\:\\:test_negativennumoffset\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrevisions_test\\:\\:test_negativenum\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrevisions_test\\:\\:test_requestlargeoffset\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrevisions_test\\:\\:test_requestlastrev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrevisions_test\\:\\:test_requestonebutlastrev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrevisions_test\\:\\:test_requestrecentestlogline\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrevisions_test\\:\\:test_requestrevswithoffset\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrevisions_test\\:\\:test_requesttoolargenumberrevs\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrevisions_test\\:\\:test_wholefile\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_getrevisions_test\\:\\:test_zeronum\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property changelog_getrevisions_test\\:\\:\\$pageid has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property changelog_getrevisions_test\\:\\:\\$revsexpected has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_getrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisions_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_changemetadatanotexists\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsaround_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_request_first_last\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsaround_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_request_non_overlapping\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsaround_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_request_overlapping\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsaround_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_request_wholelog\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsaround_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsaround_test\\:\\:test_request_wrong_order_revs\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsaround_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property changelog_getrevisionsaround_test\\:\\:\\$pageid has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsaround_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property changelog_getrevisionsaround_test\\:\\:\\$revsexpected has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsaround_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'mode\' on array\\|bool\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 6,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_changemetadatanotexists\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_chuncksizetrue\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_negativerev\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_notexistingrev\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_requestrecentestlogline\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_requestrecentestlogline_chuncked\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_requestrev\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_requestrev_chuncked\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method changelog_getrevisionsinfo_test\\:\\:test_requestrev_chunckedsmallerthanlinelength\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$chunk_size of class dokuwiki\\\\ChangeLog\\\\PageChangeLog constructor expects int, true given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property changelog_getrevisionsinfo_test\\:\\:\\$firstlogline has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property changelog_getrevisionsinfo_test\\:\\:\\$logline has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property changelog_getrevisionsinfo_test\\:\\:\\$pageid has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/changelog_getrevisionsinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_hasrevisions_test\\:\\:test_hasrevisions\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_hasrevisions.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_hasrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method changelog_hasrevisions_test\\:\\:test_norevisions\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/changelog_hasrevisions.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_infofunctions_test\\:\\:_get_info\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_basicinfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_infofunctions_test\\:\\:test_basicinfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_basicinfo.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_blank_test\\:\\:test_blank\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_blank.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_blank_test\\:\\:test_trim\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_blank.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_blank_test\\:\\:test_undefined\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_blank.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property common_blank_test\\:\\:\\$nope has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_blank.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_cleanText_test\\:\\:test_unix\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_cleanText.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_cleanText_test\\:\\:test_win\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_cleanText.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_dokupref_test\\:\\:test_duplicate_entries\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_dokupref.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_dokupref_test\\:\\:test_empty\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_dokupref.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_dokupref_test\\:\\:test_get_default\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_dokupref.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_dokupref_test\\:\\:test_set\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_dokupref.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_dokupref_test\\:\\:test_set_delete\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_dokupref.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_dokupref_test\\:\\:test_set_empty_string\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_dokupref.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_dokupref_test\\:\\:test_set_encode\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_dokupref.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_dokupref_test\\:\\:test_set_same\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_dokupref.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$val of function set_doku_pref expects string\\|false, 0 given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_dokupref.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$val of function set_doku_pref expects string\\|false, null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_dokupref.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_getGoogleQuery_test\\:\\:test_google_form\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_getGoogleQuery.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_getGoogleQuery_test\\:\\:test_google_url\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_getGoogleQuery.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_getGoogleQuery_test\\:\\:test_old_google\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_getGoogleQuery.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_getGoogleQuery_test\\:\\:test_uncommon_url\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_getGoogleQuery.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_embedSVG_test\\:\\:test_fail\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_inlineSVG.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method common_embedSVG_test\\:\\:test_success\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_inlineSVG.test.php',
+	'path' => __DIR__ . '/tests/inc/changelog_hasrevisions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_basicinfo_test\\:\\:_get_info\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_mediainfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_basicinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_basicinfo_test\\:\\:test_mediainfo\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_mediainfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_basicinfo_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_blank_test\\:\\:test_blank\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_blank_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_blank_test\\:\\:test_trim\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_blank_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_blank_test\\:\\:test_undefined\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_blank_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property common_blank_test\\:\\:\\$nope has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_blank_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_cleanText_test\\:\\:test_unix\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_cleanText_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_cleanText_test\\:\\:test_win\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_cleanText_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_dokupref_test\\:\\:test_duplicate_entries\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_dokupref_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_dokupref_test\\:\\:test_empty\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_dokupref_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_dokupref_test\\:\\:test_get_default\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_dokupref_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_dokupref_test\\:\\:test_set\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_dokupref_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_dokupref_test\\:\\:test_set_delete\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_dokupref_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_dokupref_test\\:\\:test_set_empty_string\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_dokupref_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_dokupref_test\\:\\:test_set_encode\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_dokupref_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_dokupref_test\\:\\:test_set_same\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_dokupref_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$val of function set_doku_pref expects string\\|false, 0 given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_dokupref_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$val of function set_doku_pref expects string\\|false, null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_dokupref_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_embedSVG_test\\:\\:test_fail\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_embedSVG_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_embedSVG_test\\:\\:test_success\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_embedSVG_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_getGoogleQuery_test\\:\\:test_google_form\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_getGoogleQuery_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_getGoogleQuery_test\\:\\:test_google_url\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_getGoogleQuery_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_getGoogleQuery_test\\:\\:test_old_google\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_getGoogleQuery_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_getGoogleQuery_test\\:\\:test_uncommon_url\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_getGoogleQuery_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_infofunctions_test\\:\\:_get_info\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_infofunctions_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method common_infofunctions_test\\:\\:test_basicinfo\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/common_infofunctions_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_ml_test\\:\\:test_ml_args_array\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_ml.test.php',
+	'path' => __DIR__ . '/tests/inc/common_ml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_ml_test\\:\\:test_ml_args_comma_string\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_ml.test.php',
+	'path' => __DIR__ . '/tests/inc/common_ml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_ml_test\\:\\:test_ml_args_string\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_ml.test.php',
+	'path' => __DIR__ . '/tests/inc/common_ml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_ml_test\\:\\:test_ml_empty\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_ml.test.php',
+	'path' => __DIR__ . '/tests/inc/common_ml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_ml_test\\:\\:test_ml_empty_rev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_ml.test.php',
+	'path' => __DIR__ . '/tests/inc/common_ml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_ml_test\\:\\:test_ml_img_external\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_ml.test.php',
+	'path' => __DIR__ . '/tests/inc/common_ml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_ml_test\\:\\:test_ml_imgresize_array\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_ml.test.php',
+	'path' => __DIR__ . '/tests/inc/common_ml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_ml_test\\:\\:test_ml_imgresize_array_external\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_ml.test.php',
+	'path' => __DIR__ . '/tests/inc/common_ml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_ml_test\\:\\:test_ml_imgresize_array_rootid\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_ml.test.php',
+	'path' => __DIR__ . '/tests/inc/common_ml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_ml_test\\:\\:test_ml_imgresize_string\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_ml.test.php',
+	'path' => __DIR__ . '/tests/inc/common_ml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property common_ml_test\\:\\:\\$script has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_ml.test.php',
+	'path' => __DIR__ . '/tests/inc/common_ml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\.\\=" between mixed and \';wap\' results in an error\\.$#',
 	'identifier' => 'assignOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_pageinfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_pageinfo_test\\:\\:get_expected_pageinfo\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_pageinfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_pageinfo_test\\:\\:test_anonymoususer\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_pageinfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_pageinfo_test\\:\\:test_basic_existingpage\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_pageinfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_pageinfo_test\\:\\:test_basic_nonexistentpage\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_pageinfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_pageinfo_test\\:\\:test_draft\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_pageinfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_pageinfo_test\\:\\:test_editor_and_externaledits\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_pageinfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_pageinfo_test\\:\\:test_ismobile\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_pageinfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_pageinfo_test\\:\\:test_range\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_pageinfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_pageinfo_test\\:\\:test_rev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_pageinfo.test.php',
+	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_pagetemplate_test\\:\\:test_none\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_pagetemplate.test.php',
+	'path' => __DIR__ . '/tests/inc/common_pagetemplate_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_php_to_byte_test\\:\\:data\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_php_to_byte.test.php',
+	'path' => __DIR__ . '/tests/inc/common_php_to_byte_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_php_to_byte_test\\:\\:test_undefined\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_php_to_byte.test.php',
+	'path' => __DIR__ . '/tests/inc/common_php_to_byte_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'date\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'id\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 3,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'type\' on array\\|bool\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset 3 on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:checkChangeLogAfterExternalEdit\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:checkChangeLogAfterExternalEdit\\(\\) has parameter \\$expectedCurrentEntry with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:checkChangeLogAfterExternalEdit\\(\\) has parameter \\$expectedLastEntry with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:checkChangeLogAfterExternalEdit\\(\\) has parameter \\$expectedRevs with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:checkChangeLogAfterNormalSave\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:checkChangeLogAfterNormalSave\\(\\) has parameter \\$expected2ndLastEntry with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:checkChangeLogAfterNormalSave\\(\\) has parameter \\$expectedLastEntry with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:checkChangeLogAfterNormalSave\\(\\) has parameter \\$expectedRevs with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:handle_write\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:handle_write\\(\\) has parameter \\$param with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:test_savesequence1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:test_savesequence2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:test_savesequence3\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:test_savesequence4\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_saveWikiText_test\\:\\:test_savesequence5\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @var has invalid value \\(\\$EVENT_HANDLER \\\\dokuwiki\\\\Extension\\\\EventHandler\\)\\: Unexpected token "\\$EVENT_HANDLER", expected type at offset 9 on line 1$#',
 	'identifier' => 'phpDoc.parseError',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<string\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\|ArrayAccess, array\\|bool given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_saveWikiText.test.php',
+	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_stripsourcemaps_test\\:\\:test_all\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_stripsourcemaps.test.php',
+	'path' => __DIR__ . '/tests/inc/common_stripsourcemaps_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Constant DOKU_URL not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_abs\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_args_array\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_args_comma_string\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_args_string\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_empty\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_empty_rev\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_empty_rewrite1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_empty_rewrite2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_id\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_id_ns\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_id_ns_start\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_id_zero\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_sep\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_useslash\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_useslash_rewrite1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_useslash_rewrite1_sub_page\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method common_wl_test\\:\\:test_wl_useslash_rewrite2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/common_wl.test.php',
+	'path' => __DIR__ . '/tests/inc/common_wl_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method difference_engine_test\\:\\:test_engine_diag\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/difference_engine.test.php',
+	'path' => __DIR__ . '/tests/inc/difference_engine_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method difference_engine_test\\:\\:test_render_inline\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/difference_engine.test.php',
+	'path' => __DIR__ . '/tests/inc/difference_engine_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method difference_engine_test\\:\\:test_render_table\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/difference_engine.test.php',
+	'path' => __DIR__ . '/tests/inc/difference_engine_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property difference_engine_test\\:\\:\\$x has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/difference_engine.test.php',
+	'path' => __DIR__ . '/tests/inc/difference_engine_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property difference_engine_test\\:\\:\\$y has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/difference_engine.test.php',
+	'path' => __DIR__ . '/tests/inc/difference_engine_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method events_nested_test\\:\\:test_nested_events\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/events_nested.test.php',
+	'path' => __DIR__ . '/tests/inc/events_nested_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method form_test\\:\\:_ignoreTagWS\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/form_form.test.php',
+	'path' => __DIR__ . '/tests/inc/form_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method form_test\\:\\:_ignoreTagWS\\(\\) has parameter \\$data with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/form_form.test.php',
+	'path' => __DIR__ . '/tests/inc/form_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method form_test\\:\\:_realoutput\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/form_form.test.php',
+	'path' => __DIR__ . '/tests/inc/form_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method form_test\\:\\:_testform\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/form_form.test.php',
+	'path' => __DIR__ . '/tests/inc/form_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method form_test\\:\\:test_close_fieldset\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/form_form.test.php',
+	'path' => __DIR__ . '/tests/inc/form_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method form_test\\:\\:test_find_element_by_attribute\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/form_form.test.php',
+	'path' => __DIR__ . '/tests/inc/form_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method form_test\\:\\:test_find_element_by_id\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/form_form.test.php',
+	'path' => __DIR__ . '/tests/inc/form_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method form_test\\:\\:test_find_element_by_type\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/form_form.test.php',
+	'path' => __DIR__ . '/tests/inc/form_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method form_test\\:\\:test_form_print\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/form_form.test.php',
+	'path' => __DIR__ . '/tests/inc/form_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method form_test\\:\\:test_get_element_at\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/form_form.test.php',
+	'path' => __DIR__ . '/tests/inc/form_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testHighlightOneWord\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testHighlightTwoWords\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testHighlightTwoWordsHtml\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testMB\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testMBboth\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testMBleft\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testMBright\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testMatchAttribute\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testMatchAttributeWord\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testNoHighlight\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testNoMatchHtml\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testRegexInjection\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testRegexInjectionSlash\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testWildcardBoth\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testWildcardLeft\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_hilight_test\\:\\:testWildcardRight\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_hilight.test.php',
+	'path' => __DIR__ . '/tests/inc/html_hilight_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_secedit_pattern.test.php',
+	'path' => __DIR__ . '/tests/inc/html_scedit_pattern_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_scedit_pattern_test\\:\\:dataProviderForTestSecEditPattern\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_secedit_pattern.test.php',
+	'path' => __DIR__ . '/tests/inc/html_scedit_pattern_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_scedit_pattern_test\\:\\:testSecEditHTMLInjection\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_secedit_pattern.test.php',
+	'path' => __DIR__ . '/tests/inc/html_scedit_pattern_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_scedit_pattern_test\\:\\:testSecEditPattern\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_secedit_pattern.test.php',
+	'path' => __DIR__ . '/tests/inc/html_scedit_pattern_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_scedit_pattern_test\\:\\:testSecEditPattern\\(\\) has parameter \\$expectedMatches with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_secedit_pattern.test.php',
+	'path' => __DIR__ . '/tests/inc/html_scedit_pattern_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_scedit_pattern_test\\:\\:testSecEditPattern\\(\\) has parameter \\$msg with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_secedit_pattern.test.php',
+	'path' => __DIR__ . '/tests/inc/html_scedit_pattern_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method html_scedit_pattern_test\\:\\:testSecEditPattern\\(\\) has parameter \\$text with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_secedit_pattern.test.php',
+	'path' => __DIR__ . '/tests/inc/html_scedit_pattern_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset 1 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-falsy\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/html_secedit_pattern.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always false\\.$#',
-	'identifier' => 'if.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_basicauth\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_basicauthfail\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_chunked\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_cookies\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_dget\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_gzip\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_headers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_maxbody\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_maxbodyok\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_postencode\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_redirect\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_redirectfail\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_relredirect\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_simpleget\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_simplepost\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_teapot\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_timeout\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method httpclient_http_test\\:\\:test_wikimatrix\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertMatchesRegularExpression\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property httpclient_http_test\\:\\:\\$server has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http.test.php',
+	'path' => __DIR__ . '/tests/inc/html_scedit_pattern_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method httpclient_http_proxy_test\\:\\:testSimpleGet\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http_proxy.test.php',
+	'path' => __DIR__ . '/tests/inc/httpclient_http_proxy_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property httpclient_http_proxy_test\\:\\:\\$host has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http_proxy.test.php',
+	'path' => __DIR__ . '/tests/inc/httpclient_http_proxy_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property httpclient_http_proxy_test\\:\\:\\$port has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http_proxy.test.php',
+	'path' => __DIR__ . '/tests/inc/httpclient_http_proxy_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property httpclient_http_proxy_test\\:\\:\\$url has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_http_proxy.test.php',
+	'path' => __DIR__ . '/tests/inc/httpclient_http_proxy_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$conf might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/httpclient_http_proxy.test.php',
+	'path' => __DIR__ . '/tests/inc/httpclient_http_proxy_test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property httpclient_https_test\\:\\:\\$server has no type specified\\.$#',
+	'message' => '#^If condition is always false\\.$#',
+	'identifier' => 'if.alwaysFalse',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_basicauth\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_basicauthfail\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_chunked\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_cookies\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_dget\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_gzip\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_headers\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_maxbody\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_maxbodyok\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_postencode\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_redirect\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_redirectfail\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_relredirect\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_simpleget\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_simplepost\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_teapot\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_timeout\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method httpclient_http_test\\:\\:test_wikimatrix\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertMatchesRegularExpression\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property httpclient_http_test\\:\\:\\$server has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_https.test.php',
+	'path' => __DIR__ . '/tests/inc/httpclient_http_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property httpclient_https_proxy_test\\:\\:\\$url has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httpclient_https_proxy.test.php',
+	'path' => __DIR__ . '/tests/inc/httpclient_https_proxy_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property httpclient_https_test\\:\\:\\$server has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/httpclient_https_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method HTTPMockClient\\:\\:errorInfo\\(\\) should return string but returns string\\|false\\.$#',
@@ -36539,631 +36533,733 @@ $ignoreErrors[] = [
 	'message' => '#^Constant DOKU_REL not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 8,
-	'path' => __DIR__ . '/tests/inc/httputils_xaccel.test.php',
+	'path' => __DIR__ . '/tests/inc/httputils_xaccel_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method httputils_xaccel_test\\:\\:test_arbitrary_file_uses_escape_hatch\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httputils_xaccel.test.php',
+	'path' => __DIR__ . '/tests/inc/httputils_xaccel_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method httputils_xaccel_test\\:\\:test_file_inside_dokuwiki\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httputils_xaccel.test.php',
+	'path' => __DIR__ . '/tests/inc/httputils_xaccel_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method httputils_xaccel_test\\:\\:test_libfile_inside_dokuwiki\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httputils_xaccel.test.php',
+	'path' => __DIR__ . '/tests/inc/httputils_xaccel_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method httputils_xaccel_test\\:\\:test_most_specific_dir_wins\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httputils_xaccel.test.php',
+	'path' => __DIR__ . '/tests/inc/httputils_xaccel_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method httputils_xaccel_test\\:\\:test_noncanonical_root_is_resolved\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httputils_xaccel.test.php',
+	'path' => __DIR__ . '/tests/inc/httputils_xaccel_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method httputils_xaccel_test\\:\\:test_relocated_cachedir\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httputils_xaccel.test.php',
+	'path' => __DIR__ . '/tests/inc/httputils_xaccel_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method httputils_xaccel_test\\:\\:test_relocated_mediadir\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httputils_xaccel.test.php',
+	'path' => __DIR__ . '/tests/inc/httputils_xaccel_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method httputils_xaccel_test\\:\\:test_special_characters_are_encoded\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/httputils_xaccel.test.php',
+	'path' => __DIR__ . '/tests/inc/httputils_xaccel_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method infoutils_getversiondata_test\\:\\:test_gitVersionIsWellFormed\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/infoutils_getversiondata.test.php',
+	'path' => __DIR__ . '/tests/inc/infoutils_getversiondata_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_clean_id_test\\:\\:provideTestData\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_clean_id_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_clean_id_test\\:\\:testCleanId\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_clean_id_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_clean_id_test\\:\\:test_caching_ascii\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_clean_id_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Generator expects value type string, array\\<int, int\\> given\\.$#',
 	'identifier' => 'generator.valueType',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_creationmodes.test.php',
+	'path' => __DIR__ . '/tests/inc/init_creationmodes_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_creationmodes_test\\:\\:init\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_creationmodes.test.php',
+	'path' => __DIR__ . '/tests/inc/init_creationmodes_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_creationmodes_test\\:\\:testFilemodes\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_creationmodes.test.php',
+	'path' => __DIR__ . '/tests/inc/init_creationmodes_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_creationmodes_test\\:\\:testFilemodes\\(\\) has parameter \\$dmode with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_creationmodes.test.php',
+	'path' => __DIR__ . '/tests/inc/init_creationmodes_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_creationmodes_test\\:\\:testFilemodes\\(\\) has parameter \\$fmode with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_creationmodes.test.php',
+	'path' => __DIR__ . '/tests/inc/init_creationmodes_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_creationmodes_test\\:\\:testFilemodes\\(\\) has parameter \\$umask with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_creationmodes.test.php',
+	'path' => __DIR__ . '/tests/inc/init_creationmodes_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property init_creationmodes_test\\:\\:\\$dir has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_creationmodes.test.php',
+	'path' => __DIR__ . '/tests/inc/init_creationmodes_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property init_creationmodes_test\\:\\:\\$file has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_creationmodes.test.php',
+	'path' => __DIR__ . '/tests/inc/init_creationmodes_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property init_creationmodes_test\\:\\:\\$oldumask has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_creationmodes.test.php',
+	'path' => __DIR__ . '/tests/inc/init_creationmodes_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_fullpath_test\\:\\:test_unix_paths\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_fullpath.test.php',
+	'path' => __DIR__ . '/tests/inc/init_fullpath_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_fullpath_test\\:\\:test_windows_paths\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_fullpath.test.php',
+	'path' => __DIR__ . '/tests/inc/init_fullpath_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test10\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test11\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test12\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test3\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test4\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test5\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test6\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test7\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test8\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method init_getBaseURL_test\\:\\:test9\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/init_getbaseurl.test.php',
+	'path' => __DIR__ . '/tests/inc/init_getBaseURL_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_getID_test\\:\\:test1\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_getID_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_getID_test\\:\\:test2\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_getID_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_getID_test\\:\\:test3\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_getID_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_getID_test\\:\\:test4\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_getID_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_getID_test\\:\\:test5\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_getID_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_getID_test\\:\\:test_zero_id\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_getID_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_noNS_test\\:\\:noNSProvider\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_noNS_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_noNS_test\\:\\:noNSorNSProvider\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_noNS_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_noNS_test\\:\\:test_noNS\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_noNS_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_noNS_test\\:\\:test_noNS\\(\\) has parameter \\$expected with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_noNS_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_noNS_test\\:\\:test_noNS\\(\\) has parameter \\$input with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_noNS_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_noNS_test\\:\\:test_noNSorNS\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_noNS_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_noNS_test\\:\\:test_noNSorNS\\(\\) has parameter \\$expected with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_noNS_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method init_noNS_test\\:\\:test_noNSorNS\\(\\) has parameter \\$input with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/init_noNS_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method input_test\\:\\:myfilter\\(\\) has parameter \\$string with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method input_test\\:\\:test_arr\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method input_test\\:\\:test_bool\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method input_test\\:\\:test_extract\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method input_test\\:\\:test_filter\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method input_test\\:\\:test_int\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method input_test\\:\\:test_ref\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method input_test\\:\\:test_remove\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method input_test\\:\\:test_set\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method input_test\\:\\:test_str\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method input_test\\:\\:test_valid\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$default of method dokuwiki\\\\Input\\\\Input\\:\\:int\\(\\) expects int, false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 6,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$default of method dokuwiki\\\\Input\\\\Input\\:\\:str\\(\\) expects string, false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 6,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$default of method dokuwiki\\\\Input\\\\Input\\:\\:str\\(\\) expects string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property input_test\\:\\:\\$data has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/input.test.php',
+	'path' => __DIR__ . '/tests/inc/input_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_createnamespace_test\\:\\:test_depth_limit\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_createnamespace.test.php',
+	'path' => __DIR__ . '/tests/inc/io_createnamespace_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_createnamespace_test\\:\\:test_normal_depth\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_createnamespace.test.php',
+	'path' => __DIR__ . '/tests/inc/io_createnamespace_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_deletefromfile_test\\:\\:test_delete\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_deletefromfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_deletefromfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/io_getSizeFile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_getSizeFile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Constant DOKU_HAS_BZIP not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_getSizeFile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_getSizeFile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Constant DOKU_HAS_GZIP not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_getSizeFile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_getSizeFile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_getSizeFile_test\\:\\:test_bzfiles\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_getSizeFile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_getSizeFile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_getSizeFile_test\\:\\:test_ext_bz2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_getSizeFile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_getSizeFile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_getSizeFile_test\\:\\:test_ext_zlib\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_getSizeFile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_getSizeFile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_getSizeFile_test\\:\\:test_gzfiles\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_getSizeFile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_getSizeFile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_getSizeFile_test\\:\\:test_plain\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_getSizeFile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_getSizeFile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/io_readfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_readfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Constant DOKU_HAS_BZIP not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_readfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_readfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Constant DOKU_HAS_GZIP not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_readfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_readfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_readfile_test\\:\\:test_bzfiles\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_readfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_readfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_readfile_test\\:\\:test_ext_bz2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_readfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_readfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_readfile_test\\:\\:test_ext_zlib\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_readfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_readfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_readfile_test\\:\\:test_gzfiles\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_readfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_readfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_readfile_test\\:\\:test_plain\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_readfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_readfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
 	'identifier' => 'deadCode.unreachable',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/io_readfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_readfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Constant DOKU_HAS_BZIP not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Constant DOKU_HAS_GZIP not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_replaceinfile_test\\:\\:_write\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_replaceinfile_test\\:\\:_write\\(\\) has parameter \\$file with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_replaceinfile_test\\:\\:test_badparam\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_replaceinfile_test\\:\\:test_bzwrite\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_replaceinfile_test\\:\\:test_edgecase1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_replaceinfile_test\\:\\:test_edgecase2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_replaceinfile_test\\:\\:test_edgecase3\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_replaceinfile_test\\:\\:test_ext_bz2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_replaceinfile_test\\:\\:test_ext_zlib\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_replaceinfile_test\\:\\:test_gzwrite\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_replaceinfile_test\\:\\:test_replace\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property io_replaceinfile_test\\:\\:\\$contents has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
 	'identifier' => 'deadCode.unreachable',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/io_replaceinfile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_replaceinfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_rmdir_test\\:\\:test_empty_hierarchy\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_rmdir.test.php',
+	'path' => __DIR__ . '/tests/inc/io_rmdir_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_rmdir_test\\:\\:test_empty_single\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_rmdir.test.php',
+	'path' => __DIR__ . '/tests/inc/io_rmdir_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_rmdir_test\\:\\:test_full_hierarchy\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_rmdir.test.php',
+	'path' => __DIR__ . '/tests/inc/io_rmdir_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_rmdir_test\\:\\:test_full_single\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_rmdir.test.php',
+	'path' => __DIR__ . '/tests/inc/io_rmdir_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_rmdir_test\\:\\:test_nopes\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_rmdir.test.php',
+	'path' => __DIR__ . '/tests/inc/io_rmdir_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$path of function dirname expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 5,
-	'path' => __DIR__ . '/tests/inc/io_rmdir.test.php',
+	'path' => __DIR__ . '/tests/inc/io_rmdir_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$path of function io_rmdir expects string, array given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/io_rmdir.test.php',
+	'path' => __DIR__ . '/tests/inc/io_rmdir_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$path of function io_rmdir expects string, false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/io_rmdir.test.php',
+	'path' => __DIR__ . '/tests/inc/io_rmdir_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$path of function io_rmdir expects string, null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/io_rmdir.test.php',
+	'path' => __DIR__ . '/tests/inc/io_rmdir_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$path of function realpath expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_rmdir.test.php',
+	'path' => __DIR__ . '/tests/inc/io_rmdir_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/io_savefile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Constant DOKU_HAS_BZIP not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_savefile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Constant DOKU_HAS_GZIP not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_savefile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_savefile_test\\:\\:_write\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_savefile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_savefile_test\\:\\:_write\\(\\) has parameter \\$file with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_savefile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_savefile_test\\:\\:test_bzwrite\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_savefile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_savefile_test\\:\\:test_ext_bz2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_savefile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_savefile_test\\:\\:test_ext_zlib\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_savefile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_savefile_test\\:\\:test_gzwrite\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_savefile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method io_savefile_test\\:\\:test_write\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/io_savefile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
 	'identifier' => 'deadCode.unreachable',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/io_savefile.test.php',
+	'path' => __DIR__ . '/tests/inc/io_savefile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method lang_test\\:\\:findPlugins\\(\\) should return array\\<string\\> but returns list\\<string\\>\\|false\\.$#',
@@ -37265,1069 +37361,955 @@ $ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Constant DOKU_URL not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 5,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method TestMailer\\:\\:cleanHeaders\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method TestMailer\\:\\:prepareHeaders\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method TestMailer\\:\\:prop\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method TestMailer\\:\\:prop\\(\\) has parameter \\$name with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method TestMailer\\:\\:propRef\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method TestMailer\\:\\:propRef\\(\\) has parameter \\$name with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_addresses\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_emptyBCCorCC\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_getCleanName\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_htmlmailsignature\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_htmlmailsignaturecustom\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_lint\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_nullTOorCCorBCC\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_replacements\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_setHeader\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_simplemail\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_simplemailsignature\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method mailer_test\\:\\:test_userheader\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset float\\|int might not exist on non\\-empty\\-list\\<string\\>\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type float\\|int\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
 	'identifier' => 'deadCode.unreachable',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/mailer.test.php',
+	'path' => __DIR__ . '/tests/inc/mailer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_get_from_url_test\\:\\:test_cache\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_get_from_url.test.php',
+	'path' => __DIR__ . '/tests/inc/media_get_from_url_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_get_from_url_test\\:\\:test_nocache\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_get_from_url.test.php',
+	'path' => __DIR__ . '/tests/inc/media_get_from_url_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_get_from_url_test\\:\\:test_recache\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_get_from_url.test.php',
+	'path' => __DIR__ . '/tests/inc/media_get_from_url_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$filename of function clearstatcache expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
-	'path' => __DIR__ . '/tests/inc/media_get_from_url.test.php',
+	'path' => __DIR__ . '/tests/inc/media_get_from_url_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_isexternal_test\\:\\:test_external\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_isexternal.test.php',
+	'path' => __DIR__ . '/tests/inc/media_isexternal_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_isexternal_test\\:\\:test_internal\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_isexternal.test.php',
+	'path' => __DIR__ . '/tests/inc/media_isexternal_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_ispublic_test\\:\\:test_external\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_ispublic.test.php',
+	'path' => __DIR__ . '/tests/inc/media_ispublic_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_ispublic_test\\:\\:test_internal\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_ispublic.test.php',
+	'path' => __DIR__ . '/tests/inc/media_ispublic_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_metasave_test\\:\\:test_metasave_rejects_denied_namespace\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_metasave.test.php',
+	'path' => __DIR__ . '/tests/inc/media_metasave_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$rev of function mediaFN expects int\\|string, int\\<0, max\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_metasave.test.php',
+	'path' => __DIR__ . '/tests/inc/media_metasave_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot use array destructuring on array\\<int\\|string, int\\|string\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonArray',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/media_resize.test.php',
+	'path' => __DIR__ . '/tests/inc/media_resize_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_resize_test\\:\\:test_resize_default_still_upscales\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_resize.test.php',
+	'path' => __DIR__ . '/tests/inc/media_resize_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_resize_test\\:\\:test_resize_no_upscale_keeps_original_size\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_resize.test.php',
+	'path' => __DIR__ . '/tests/inc/media_resize_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_resize_test\\:\\:test_upscale_and_no_upscale_use_separate_caches\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_resize.test.php',
+	'path' => __DIR__ . '/tests/inc/media_resize_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_restore_test\\:\\:seedRevision\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_restore.test.php',
+	'path' => __DIR__ . '/tests/inc/media_restore_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_restore_test\\:\\:test_restore_allows_permitted_namespace\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_restore.test.php',
+	'path' => __DIR__ . '/tests/inc/media_restore_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_restore_test\\:\\:test_restore_rejects_denied_namespace\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_restore.test.php',
+	'path' => __DIR__ . '/tests/inc/media_restore_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$textContent on mixed\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_searchlist.test.php',
+	'path' => __DIR__ . '/tests/inc/media_searchlist_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method find\\(\\) on DOMWrap\\\\Document\\|string\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_searchlist.test.php',
+	'path' => __DIR__ . '/tests/inc/media_searchlist_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_searchlist_test\\:\\:media_searchlist\\(\\) has parameter \\$ns with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_searchlist.test.php',
+	'path' => __DIR__ . '/tests/inc/media_searchlist_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_searchlist_test\\:\\:media_searchlist\\(\\) has parameter \\$query with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_searchlist.test.php',
+	'path' => __DIR__ . '/tests/inc/media_searchlist_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_searchlist_test\\:\\:media_searchlist\\(\\) should return string but returns string\\|false\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_searchlist.test.php',
+	'path' => __DIR__ . '/tests/inc/media_searchlist_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_searchlist_test\\:\\:provideSearch\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_searchlist.test.php',
+	'path' => __DIR__ . '/tests/inc/media_searchlist_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_searchlist_test\\:\\:save\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_searchlist.test.php',
+	'path' => __DIR__ . '/tests/inc/media_searchlist_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_searchlist_test\\:\\:testSearch\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_searchlist.test.php',
+	'path' => __DIR__ . '/tests/inc/media_searchlist_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_upload_test\\:\\:test_save_enforces_supplied_auth\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_upload.test.php',
+	'path' => __DIR__ . '/tests/inc/media_upload_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_upload_test\\:\\:test_save_trusts_supplied_auth\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_upload.test.php',
+	'path' => __DIR__ . '/tests/inc/media_upload_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_upload_test\\:\\:test_upload_allows_permitted_child_namespace\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_upload.test.php',
+	'path' => __DIR__ . '/tests/inc/media_upload_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method media_upload_test\\:\\:test_upload_rejects_denied_child_namespace\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/media_upload.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_clean_id_test\\:\\:provideTestData\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_clean_id.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_clean_id_test\\:\\:testCleanId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_clean_id.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_clean_id_test\\:\\:test_caching_ascii\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_clean_id.test.php',
+	'path' => __DIR__ . '/tests/inc/media_upload_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method pageutils_findnearest_test\\:\\:testACLWithSidebar\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_findnearest.test.php',
+	'path' => __DIR__ . '/tests/inc/pageutils_findnearest_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method pageutils_findnearest_test\\:\\:testExistingSidebars\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_findnearest.test.php',
+	'path' => __DIR__ . '/tests/inc/pageutils_findnearest_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method pageutils_findnearest_test\\:\\:testNoSidebar\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_findnearest.test.php',
+	'path' => __DIR__ . '/tests/inc/pageutils_findnearest_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method pageutils_findnearest_test\\:\\:testZeroID\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_findnearest.test.php',
+	'path' => __DIR__ . '/tests/inc/pageutils_findnearest_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property pageutils_findnearest_test\\:\\:\\$oldAuthAcl has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_findnearest.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_getID_test\\:\\:test1\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_getid.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_getID_test\\:\\:test2\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_getid.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_getID_test\\:\\:test3\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_getid.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_getID_test\\:\\:test4\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_getid.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_getID_test\\:\\:test5\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_getid.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_getID_test\\:\\:test_zero_id\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_getid.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_noNS_test\\:\\:noNSProvider\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_nons.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_noNS_test\\:\\:noNSorNSProvider\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_nons.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_noNS_test\\:\\:test_noNS\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_nons.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_noNS_test\\:\\:test_noNS\\(\\) has parameter \\$expected with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_nons.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_noNS_test\\:\\:test_noNS\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_nons.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_noNS_test\\:\\:test_noNSorNS\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_nons.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_noNS_test\\:\\:test_noNSorNS\\(\\) has parameter \\$expected with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_nons.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method init_noNS_test\\:\\:test_noNSorNS\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_nons.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class DokuWikiTest referenced with incorrect case\\: Dokuwikitest\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_sectionid.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method sectionid_test\\:\\:provideTestData\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_sectionid.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method sectionid_test\\:\\:testSectionIDCanBeCalledWithNonArrayCheck\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_sectionid.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method sectionid_test\\:\\:testSectionidsAreUnique\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_sectionid.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method sectionid_test\\:\\:testSectionidsAreUnique\\(\\) has parameter \\$titles with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_sectionid.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method wikifn_test\\:\\:test_cache_cleaning_cleanToUnclean\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_wikiFN.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method wikifn_test\\:\\:test_cache_cleaning_uncleanToClean\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/pageutils_wikiFN.test.php',
+	'path' => __DIR__ . '/tests/inc/pageutils_findnearest_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Doku_Renderer_xhtml\\:\\:\\$meta\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_metadata.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_metadata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Doku_Renderer_xhtml\\:\\:\\$persistent\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_metadata.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_metadata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_metadata_test\\:\\:test_footnote_and_abstract\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_metadata.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_metadata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property renderer_metadata_test\\:\\:\\$R \\(Doku_Renderer_xhtml\\) does not accept Doku_Renderer_metadata\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_metadata.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_metadata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method find\\(\\) on DOMNode\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_pipeline.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_pipeline_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method find\\(\\) on DOMWrap\\\\Document\\|string\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 13,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_pipeline.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_pipeline_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_pipeline_test\\:\\:testWikiSyntaxPageRendersExpectedStructure\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_pipeline.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_pipeline_test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Test_resolveInterwiki\\:\\:testDefaults\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method renderer_resolveinterwiki_test\\:\\:testDefaults\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_resolveinterwiki.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_resolveinterwiki_test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Test_resolveInterwiki\\:\\:testNonexisting\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method renderer_resolveinterwiki_test\\:\\:testNonexisting\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_resolveinterwiki.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_resolveinterwiki_test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Test_resolveInterwiki\\:\\:testNonexistingWithDefault\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method renderer_resolveinterwiki_test\\:\\:testNonexistingWithDefault\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_resolveinterwiki.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_resolveinterwiki_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_xhtml_test\\:\\:test_blankHeader\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_xhtml_test\\:\\:test_blankTitleLink\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_xhtml_test\\:\\:test_olist\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_xhtml_test\\:\\:test_table\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_xhtml_test\\:\\:test_tableopen_0arg\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_xhtml_test\\:\\:test_tableopen_1arg\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_xhtml_test\\:\\:test_tableopen_2arg\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_xhtml_test\\:\\:test_tableopen_3arg\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_xhtml_test\\:\\:test_tableopen_4arg_arr\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_xhtml_test\\:\\:test_tableopen_4arg_str\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_xhtml_test\\:\\:test_ulist\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$node of method Doku_Renderer_xhtml\\:\\:listitem_open\\(\\) expects bool, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
-	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml.test.php',
+	'path' => __DIR__ . '/tests/inc/parser/renderer_xhtml_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_get_renderer_test\\:\\:load\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_get_renderer_test\\:\\:load\\(\\) has parameter \\$disabled with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_get_renderer_test\\:\\:load\\(\\) has parameter \\$name with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_get_renderer_test\\:\\:load\\(\\) has parameter \\$new with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_get_renderer_test\\:\\:load\\(\\) has parameter \\$type with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_get_renderer_test\\:\\:test_p_get_renderer_fallback\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_get_renderer_test\\:\\:test_p_get_renderer_fallback_fail\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_get_renderer_test\\:\\:test_p_get_renderer_normal\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_get_renderer_test\\:\\:test_p_get_renderer_plugin\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_plugin_test\\:\\:canRender\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method renderer_plugin_test\\:\\:canRender\\(\\) has parameter \\$format with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property parserutils_get_renderer_test\\:\\:\\$plugin_controller has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'contributor\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'date\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'modified\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'user\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method parserutils_set_metadata_test\\:\\:helper_prepare_user\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method parserutils_set_metadata_test\\:\\:test_array_replace\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property parserutils_set_metadata_test\\:\\:\\$id has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_get_renderer_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'test_after_set\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'test_before_set\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'test_during_rendering\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:getList\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:getList\\(\\) has parameter \\$all with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:getList\\(\\) has parameter \\$type with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:helper_inject_test_instruction\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:helper_inject_test_instruction\\(\\) has parameter \\$event with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:helper_set_metadata\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:helper_set_metadata\\(\\) has parameter \\$event with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:helper_set_metadata\\(\\) has parameter \\$meta with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:load\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:load\\(\\) has parameter \\$disabled with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:load\\(\\) has parameter \\$name with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:load\\(\\) has parameter \\$new with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:load\\(\\) has parameter \\$type with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:render\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:render\\(\\) has parameter \\$data with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:render\\(\\) has parameter \\$format with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:render\\(\\) has parameter \\$renderer with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method parserutils_set_metadata_during_rendering_test\\:\\:test_p_set_metadata_during_rendering\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$key of function p_get_metadata expects string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property parserutils_set_metadata_during_rendering_test\\:\\:\\$active has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property parserutils_set_metadata_during_rendering_test\\:\\:\\$id has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property parserutils_set_metadata_during_rendering_test\\:\\:\\$plugin_controller has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering.test.php',
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_during_rendering_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'contributor\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'date\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'modified\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'user\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method parserutils_set_metadata_test\\:\\:helper_prepare_user\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method parserutils_set_metadata_test\\:\\:test_array_replace\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property parserutils_set_metadata_test\\:\\:\\$id has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/parserutils_set_metadata_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method safeFN_test\\:\\:test1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/safefn.test.php',
+	'path' => __DIR__ . '/tests/inc/safeFN_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method safeFN_test\\:\\:test2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/safefn.test.php',
+	'path' => __DIR__ . '/tests/inc/safeFN_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method search_test\\:\\:strip_index_data\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/search/search.test.php',
+	'path' => __DIR__ . '/tests/inc/search/search_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method search_test\\:\\:strip_index_data\\(\\) has parameter \\$entry with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/search/search.test.php',
+	'path' => __DIR__ . '/tests/inc/search/search_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method search_test\\:\\:test_search_allpages\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/search/search.test.php',
+	'path' => __DIR__ . '/tests/inc/search/search_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method search_test\\:\\:test_search_index\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/search/search.test.php',
+	'path' => __DIR__ . '/tests/inc/search/search_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$func of function search expects Callback, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 6,
-	'path' => __DIR__ . '/tests/inc/search/search.test.php',
+	'path' => __DIR__ . '/tests/inc/search/search_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Class DokuWikiTest referenced with incorrect case\\: Dokuwikitest\\.$#',
+	'identifier' => 'class.nameCase',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/sectionid_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method sectionid_test\\:\\:provideTestData\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/sectionid_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method sectionid_test\\:\\:testSectionIDCanBeCalledWithNonArrayCheck\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/sectionid_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method sectionid_test\\:\\:testSectionidsAreUnique\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/sectionid_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method sectionid_test\\:\\:testSectionidsAreUnique\\(\\) has parameter \\$titles with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/sectionid_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_with_collator_test\\:\\:provideSortedCharList\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_with_collator_test\\:\\:provideWordPairs\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_with_collator_test\\:\\:testASort\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_with_collator_test\\:\\:testASortFnSafe\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_with_collator_test\\:\\:testASortFnUrl\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_with_collator_test\\:\\:testASortFnUtf8\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_with_collator_test\\:\\:testIntlExtensionAvailability\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_with_collator_test\\:\\:testKSort\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_with_collator_test\\:\\:testSort\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_with_collator_test\\:\\:testStrcmp\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array \\(non\\-empty\\-list\\<string\\>\\) of array_values is already a list, call has no effect\\.$#',
 	'identifier' => 'arrayValues.list',
 	'count' => 5,
-	'path' => __DIR__ . '/tests/inc/sort_with_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_with_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_without_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_without_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_without_collator_test\\:\\:provideSortedCharList\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_without_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_without_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_without_collator_test\\:\\:provideWordPairs\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_without_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_without_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method sort_without_collator_test\\:\\:testIntlExtensionAvailability\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/sort_without_collator.test.php',
+	'path' => __DIR__ . '/tests/inc/sort_without_collator_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method styleutils_cssstyleini_test\\:\\:test_mergedstyleini\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/styleutils_cssstyleini.test.php',
+	'path' => __DIR__ . '/tests/inc/styleutils_cssstyleini_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method template_pagetitle_test\\:\\:test_adminPluginTitle\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_include_page.test.php',
+	'path' => __DIR__ . '/tests/inc/template_pagetitle_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method template_pagetitle_test\\:\\:test_adminTitle\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_include_page.test.php',
+	'path' => __DIR__ . '/tests/inc/template_pagetitle_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method template_pagetitle_test\\:\\:test_globalID\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_include_page.test.php',
+	'path' => __DIR__ . '/tests/inc/template_pagetitle_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method template_pagetitle_test\\:\\:test_localID\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_include_page.test.php',
+	'path' => __DIR__ . '/tests/inc/template_pagetitle_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method template_pagetitle_test\\:\\:test_nonPageFunctionTitle\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_include_page.test.php',
+	'path' => __DIR__ . '/tests/inc/template_pagetitle_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method template_pagetitle_test\\:\\:test_pageFunctionTitle\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_include_page.test.php',
+	'path' => __DIR__ . '/tests/inc/template_pagetitle_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
 	'identifier' => 'deadCode.unreachable',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_include_page.test.php',
+	'path' => __DIR__ . '/tests/inc/template_pagetitle_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method template_tpl_get_action_test\\:\\:test_admin\\(\\) has no return type specified\\.$#',
@@ -38465,859 +38447,871 @@ $ignoreErrors[] = [
 	'message' => '#^Method toolbar_test\\:\\:test_encode_toolbar_signature\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/toolbar.test.php',
+	'path' => __DIR__ . '/tests/inc/toolbar_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_basename_test\\:\\:test1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_basename.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_basename_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_correctidx_test\\:\\:test_bounds\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_correctidx.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_correctidx_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_correctidx_test\\:\\:test_singlebyte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_correctidx.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_correctidx_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_correctidx_test\\:\\:test_threebyte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_correctidx.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_correctidx_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_correctidx_test\\:\\:test_twobyte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_correctidx.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_correctidx_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_html_test\\:\\:test_from_1byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_html_test\\:\\:test_from_1byte_all\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_html_test\\:\\:test_from_2byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_html_test\\:\\:test_from_3byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_html_test\\:\\:test_from_4byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_html_test\\:\\:test_to_1byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_html_test\\:\\:test_to_2byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_html_test\\:\\:test_to_3byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_html_test\\:\\:test_to_4byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_html_test\\:\\:test_with_entities\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_html_test\\:\\:test_without_entities\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$entities of static method dokuwiki\\\\Utf8\\\\Conversion\\:\\:fromHtml\\(\\) expects bool, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_html.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_html_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_romanize.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_romanize_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_romanize_test\\:\\:test_deaccented\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_romanize.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_romanize_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_romanize_test\\:\\:test_greeklish\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_romanize.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_romanize_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_romanize_test\\:\\:test_japanese\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_romanize.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_romanize_test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method utf8_stripspecials\\:\\:provideGivens\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'message' => '#^Method utf8_stripspecials_test\\:\\:provideGivens\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_stripspecials.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_stripspecials_test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method utf8_stripspecials\\:\\:testGivens\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method utf8_stripspecials_test\\:\\:testGivens\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_stripspecials.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_stripspecials_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_strtolower_test\\:\\:provideGivens\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_strtolower.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_strtolower_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_strtolower_test\\:\\:testGivens\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_strtolower.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_strtolower_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_substr_test\\:\\:test1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_substr.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_substr_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_substr_test\\:\\:test2_bug891\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_substr.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_substr_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_unicode_test\\:\\:test_from_1byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_unicode.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_unicode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_unicode_test\\:\\:test_from_2byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_unicode.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_unicode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_unicode_test\\:\\:test_from_3byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_unicode.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_unicode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_unicode_test\\:\\:test_from_4byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_unicode.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_unicode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_unicode_test\\:\\:test_to_1byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_unicode.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_unicode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_unicode_test\\:\\:test_to_2byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_unicode.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_unicode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_unicode_test\\:\\:test_to_3byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_unicode.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_unicode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_unicode_test\\:\\:test_to_4byte\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_unicode.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_unicode_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_utf16be_test\\:\\:test_from16be\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_utf16be.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_utf16be_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method utf8_utf16be_test\\:\\:test_to16be\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_utf16be.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_utf16be_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property utf8_utf16be_test\\:\\:\\$utf16 has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_utf16be.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_utf16be_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property utf8_utf16be_test\\:\\:\\$utf8 has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/utf8_utf16be.test.php',
+	'path' => __DIR__ . '/tests/inc/utf8_utf16be_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method wikifn_test\\:\\:test_cache_cleaning_cleanToUnclean\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/wikifn_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method wikifn_test\\:\\:test_cache_cleaning_uncleanToClean\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/wikifn_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$post on mixed\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ajax_requests_test\\:\\:defaultCalls\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ajax_requests_test\\:\\:test_CallNotProvided\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ajax_requests_test\\:\\:test_EventOnUnknownCall\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ajax_requests_test\\:\\:test_UnknownCall\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ajax_requests_test\\:\\:test_defaultCallsExist\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ajax_requests_test\\:\\:test_defaultCallsExist\\(\\) has parameter \\$post with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ajax_requests_test\\:\\:test_lock_deniedWhenNotWritable\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ajax_requests_test\\:\\:test_lock_doesNotStealForeignLock\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ajax_requests_test\\:\\:test_lock_rejectsInvalidSecurityToken\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ajax_requests_test\\:\\:test_lock_takesLockAndSavesDraft\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ajax_requests_test\\:\\:test_mediaupload_reflects_cleaned_namespace\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/ajax_requests.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/ajax_requests_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_at_import_less_test\\:\\:csstest\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_at_import_less_test\\:\\:csstest\\(\\) has parameter \\$expected_css with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_at_import_less_test\\:\\:csstest\\(\\) has parameter \\$expected_less with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_at_import_less_test\\:\\:csstest\\(\\) has parameter \\$input with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_at_import_less_test\\:\\:importPath\\(\\) should return string but returns string\\|null\\.$#',
 	'identifier' => 'return.type',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_at_import_less_test\\:\\:setUpFiles\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_at_import_less_test\\:\\:setUpFiles\\(\\) has parameter \\$subdir with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_at_import_less_test\\:\\:test_basic\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_at_import_less_test\\:\\:test_subdirectory\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property css_at_import_less_test\\:\\:\\$file has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property css_at_import_less_test\\:\\:\\$import has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_at_import_less_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_data\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_escapedQuotes\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_hack\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_hack2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_mlcom1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_mlcom2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_nl1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_quotes\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_shortening\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_slcom1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_slcom2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_slcom3\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_slcom4\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_slcom5\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_slcom6\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_compress_test\\:\\:test_slcom7\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_compress.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_compress_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:csstest\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:csstest\\(\\) has parameter \\$input with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:csstest\\(\\) has parameter \\$location with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:csstest\\(\\) has parameter \\$output with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:test_import_absolute\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:test_import_relative\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:test_import_with_protocol\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:test_less_basic\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:test_less_subdirectories\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:test_url_absolute\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:test_url_relative\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method css_css_loadfile_test\\:\\:test_url_with_protocol\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property css_css_loadfile_test\\:\\:\\$file has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/css_css_loadfile_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_imagetoken_test\\:\\:fetchResponse\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_imagetoken_test\\:\\:fetchResponse\\(\\) has parameter \\$token with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_imagetoken_test\\:\\:getUri\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_imagetoken_test\\:\\:test_fit_does_not_invalidate_token\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_imagetoken_test\\:\\:test_invalid_token\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_imagetoken_test\\:\\:test_missing_token\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_imagetoken_test\\:\\:test_no_token_required\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_imagetoken_test\\:\\:test_valid_token\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property fetch_imagetoken_test\\:\\:\\$height has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property fetch_imagetoken_test\\:\\:\\$media has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property fetch_imagetoken_test\\:\\:\\$width has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_imagetoken_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_statuscodes_external_test\\:\\:fetchResponse\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_statuscodes_external_test\\:\\:fetchResponse\\(\\) has parameter \\$token with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_statuscodes_external_test\\:\\:getUri\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_statuscodes_external_test\\:\\:handlevalidresponse\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_statuscodes_external_test\\:\\:handlevalidresponse\\(\\) has parameter \\$valid_token with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_statuscodes_external_test\\:\\:test_invalid_token\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_statuscodes_external_test\\:\\:test_missing_token\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method fetch_statuscodes_external_test\\:\\:test_valid_token\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property fetch_statuscodes_external_test\\:\\:\\$height has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property fetch_statuscodes_external_test\\:\\:\\$media has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property fetch_statuscodes_external_test\\:\\:\\$width has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertNull\\(\\) with int will always evaluate to false\\.$#',
-	'identifier' => 'method.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/basic.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method InttestsBasicTest\\:\\:testGet\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/basic.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method InttestsBasicTest\\:\\:testGetHeader\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/basic.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method InttestsBasicTest\\:\\:testGetStatus\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/basic.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method InttestsBasicTest\\:\\:testHeaders\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/basic.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method InttestsBasicTest\\:\\:testINPUT\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/basic.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method InttestsBasicTest\\:\\:testPost\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/basic.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method InttestsBasicTest\\:\\:testPostGet\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/basic.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method InttestsBasicTest\\:\\:testScripts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/basic.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method InttestsBasicTest\\:\\:testSimpleRun\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/basic.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property InttestsBasicTest\\:\\:\\$some_headers has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/basic.test.php',
+	'path' => __DIR__ . '/tests/lib/exe/fetch_statuscodes_external_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method EditAndSaveTest\\:\\:testEditSaveRedirect_Headline2_A\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/test/edit_and_save.test.php',
+	'path' => __DIR__ . '/tests/test/EditAndSaveTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method EditAndSaveTest\\:\\:testEditSaveRedirect_Headline2_B\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/test/edit_and_save.test.php',
+	'path' => __DIR__ . '/tests/test/EditAndSaveTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset 1 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 10,
-	'path' => __DIR__ . '/tests/test/edit_and_save.test.php',
+	'path' => __DIR__ . '/tests/test/EditAndSaveTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$offset of function substr expects int, int\\<0, max\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/test/edit_and_save.test.php',
+	'path' => __DIR__ . '/tests/test/EditAndSaveTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertNull\\(\\) with int will always evaluate to false\\.$#',
+	'identifier' => 'method.impossibleType',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsBasicTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method InttestsBasicTest\\:\\:testGet\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsBasicTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method InttestsBasicTest\\:\\:testGetHeader\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsBasicTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method InttestsBasicTest\\:\\:testGetStatus\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsBasicTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method InttestsBasicTest\\:\\:testHeaders\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsBasicTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method InttestsBasicTest\\:\\:testINPUT\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsBasicTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method InttestsBasicTest\\:\\:testPost\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsBasicTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method InttestsBasicTest\\:\\:testPostGet\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsBasicTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method InttestsBasicTest\\:\\:testScripts\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsBasicTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method InttestsBasicTest\\:\\:testSimpleRun\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsBasicTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property InttestsBasicTest\\:\\:\\$some_headers has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsBasicTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method InttestsGlobalsTest\\:\\:testFirstRun\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/test/globals.test.php',
+	'path' => __DIR__ . '/tests/test/InttestsGlobalsTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method InttestsGlobalsTest\\:\\:testSecondRun\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/test/globals.test.php',
+	'path' => __DIR__ . '/tests/test/InttestsGlobalsTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method InttestsHooksTest\\:\\:testHookTriggering\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/test/hooks.test.php',
+	'path' => __DIR__ . '/tests/test/InttestsHooksTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method InttestsPHPQueryTest\\:\\:testSimpleRun\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/test/phpquery.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method InttestsPluginsTest\\:\\:testTestingPluginEnabled\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/plugins.test.php',
+	'path' => __DIR__ . '/tests/test/InttestsPHPQueryTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method InttestsPluginsDefaultTest\\:\\:testTestingPluginDisabledDefault\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/test/plugins_defaults.test.php',
+	'path' => __DIR__ . '/tests/test/InttestsPluginsDefaultTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method InttestsScopeTest\\:\\:testFirstRun\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method InttestsPluginsTest\\:\\:testTestingPluginEnabled\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/test/reset.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method InttestsScopeTest\\:\\:testSecondRun\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/reset.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property InttestsScopeTest\\:\\:\\$triggered has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/test/reset.test.php',
+	'path' => __DIR__ . '/tests/test/InttestsPluginsTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method PHPUnit\\\\Framework\\\\Assert\\:\\:assertTrue\\(\\) with true and \'DokuWiki was not a…\' will always evaluate to true\\.$#',
 	'identifier' => 'method.alreadyNarrowedType',
 	'count' => 4,
-	'path' => __DIR__ . '/tests/test/scope.test.php',
+	'path' => __DIR__ . '/tests/test/InttestsResetTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Comparison operation "\\>\\=" between int\\<0, max\\>\\|false and 0 is always true\\.$#',
 	'identifier' => 'greaterOrEqual.alwaysTrue',
 	'count' => 4,
-	'path' => __DIR__ . '/tests/test/scope.test.php',
+	'path' => __DIR__ . '/tests/test/InttestsResetTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method InttestsResetTest\\:\\:testFirstRun\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/test/scope.test.php',
+	'path' => __DIR__ . '/tests/test/InttestsResetTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method InttestsResetTest\\:\\:testMultipleRequests\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/test/scope.test.php',
+	'path' => __DIR__ . '/tests/test/InttestsResetTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method InttestsResetTest\\:\\:testSecondRun\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/test/scope.test.php',
+	'path' => __DIR__ . '/tests/test/InttestsResetTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method InttestsScopeTest\\:\\:testFirstRun\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsScopeTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method InttestsScopeTest\\:\\:testSecondRun\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsScopeTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property InttestsScopeTest\\:\\:\\$triggered has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/test/InttestsScopeTest.php',
 ];
 
 return ['parameters' => ['ignoreErrors' => $ignoreErrors]];

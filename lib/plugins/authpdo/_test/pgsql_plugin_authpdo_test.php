@@ -8,6 +8,6 @@
  */
 class pgsql_plugin_authpdo_test extends mysql_plugin_authpdo_test {
 
-    protected $driver = 'pgsql';
+    protected static $driver = 'pgsql';
 
 }

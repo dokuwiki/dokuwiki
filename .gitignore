@@ -100,6 +100,7 @@ phpunit.phar
 *.phpunit.result.cache
 _test/data/
 _test/.rector-cache/
+_test/.phpunit.cache/
 
 # Docker / local environment
 /.env

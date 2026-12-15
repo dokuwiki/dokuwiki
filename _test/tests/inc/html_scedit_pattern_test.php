@@ -3,7 +3,7 @@
 class html_scedit_pattern_test extends DokuWikiTest {
 
 
-    public function dataProviderForTestSecEditPattern() {
+    public static function dataProviderForTestSecEditPattern() {
         return [
             [
                 '<!-- EDIT{"target":"SECTION","name":"Plugins","hid":"plugins","codeblockOffset":0,"secid":5,"range":"1406-"} -->',

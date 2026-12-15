@@ -27,6 +27,8 @@
     <exclude-pattern>*/vendor/*</exclude-pattern>
     <exclude-pattern>*/_test/phpstan-baseline.php</exclude-pattern>
     <exclude-pattern>*/_test/coverage/*</exclude-pattern>
+    <exclude-pattern>*/_test/.rector-cache/*</exclude-pattern>
+    <exclude-pattern>*/_test/.phpunit.cache/*</exclude-pattern>
     <exclude-pattern>*/_test/data/*</exclude-pattern>
     <exclude-pattern>*/_test/testdata/*</exclude-pattern>
 

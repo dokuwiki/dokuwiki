@@ -8,7 +8,7 @@ use DokuWikiTest;
 class SubscriberRegexBuilderTest extends DokuWikiTest
 {
 
-    public function regexTestdataProvider()
+    public static function regexTestdataProvider()
     {
         return [
             ['Cold Fusion', null, null, 1],

@@ -16,7 +16,7 @@ class init_clean_id_test extends DokuWikiTest
      * @return Generator|array
      * @see testCleanId
      */
-    public function provideTestData()
+    public static function provideTestData()
     {
         // input, expected, optional options array
         $tests = [

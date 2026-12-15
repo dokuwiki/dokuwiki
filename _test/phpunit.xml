@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          bootstrap="bootstrap.php"
-         convertNoticesToExceptions="false"
          colors="true"
          stderr="true"
          backupGlobals="true"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd">
-    <coverage includeUncoveredFiles="false">
+         cacheDirectory=".phpunit.cache"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd">
+    <source>
         <include>
             <directory suffix=".php">../</directory>
         </include>
@@ -16,18 +16,19 @@
             <directory suffix=".php">../lib/plugins/*/_test/</directory>
             <directory suffix=".php">../lib/tpl/*/_test/</directory>
         </exclude>
-    </coverage>
+    </source>
+    <coverage includeUncoveredFiles="false"/>
     <testsuites>
         <testsuite name="DokuWiki Tests">
-            <directory suffix=".test.php">tests/</directory>
+            <directory suffix="_test.php">tests/</directory>
             <directory suffix="Test.php">tests/</directory>
         </testsuite>
         <testsuite name="Plugin Tests">
-            <directory suffix=".test.php">../lib/plugins/*/_test/</directory>
+            <directory suffix="_test.php">../lib/plugins/*/_test/</directory>
             <directory suffix="Test.php">../lib/plugins/*/_test/</directory>
         </testsuite>
         <testsuite name="Template Tests">
-            <directory suffix=".test.php">../lib/tpl/*/_test/</directory>
+            <directory suffix="_test.php">../lib/tpl/*/_test/</directory>
             <directory suffix="Test.php">../lib/tpl/*/_test/</directory>
         </testsuite>
     </testsuites>

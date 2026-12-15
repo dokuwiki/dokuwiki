@@ -10,7 +10,7 @@ class ajax_requests_test extends DokuWikiTest {
      *
      * @return array
      */
-    public function defaultCalls() {
+    public static function defaultCalls() {
         return [
             // TODO: better logic and DOM walks
             // Call           | POST     |   regexp pattern to match

@@ -60,7 +60,7 @@ class sort_with_collator_test extends DokuWikiTest
      * @return Generator|array
      * @see testStrcmp
      */
-    public function provideWordPairs()
+    public static function provideWordPairs()
     {
         static $pairs = [
             // Esperanto
@@ -166,7 +166,7 @@ class sort_with_collator_test extends DokuWikiTest
      * @see testASortFnSafe
      * @see testASortFnUtf8
      */
-    public function provideSortedCharList()
+    public static function provideSortedCharList()
     {
         static $lists = [
             // Esperanto

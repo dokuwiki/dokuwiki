@@ -11,7 +11,7 @@ namespace dokuwiki\plugin\config\test\Setting;
 class SettingNumericoptTest extends SettingNumericTest {
 
     /** @inheritdoc */
-    public function dataOut() {
+    public static function dataOut() {
         return array_merge(
             parent::dataOut(),
             [

@@ -68,6 +68,20 @@ class DocBlock
     }
 
     /**
+     * Get the name of a reflected type, union and intersection types as written in the code
+     *
+     * @param \ReflectionType|null $type
+     * @param string $default used when there is no type
+     * @return string
+     */
+    protected function getTypeName(?\ReflectionType $type, string $default): string
+    {
+        if ($type === null) return $default;
+        if ($type instanceof \ReflectionNamedType) return $type->getName();
+        return (string)$type;
+    }
+
+    /**
      * Get the first line of the description
      *
      * @return string

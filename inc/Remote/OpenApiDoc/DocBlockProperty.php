@@ -38,7 +38,7 @@ class DocBlockProperty extends DocBlock
     protected function refineVar()
     {
         $refType = $this->reflector->getType();
-        $this->type = new Type($refType ? $refType->getName() : 'string', $this->getContext());
+        $this->type = new Type($this->getTypeName($refType, 'string'), $this->getContext());
 
 
         if (!isset($this->tags['var'])) return;

@@ -8,7 +8,7 @@ class sectionid_test extends Dokuwikitest
      * @return Generator|array
      * @see testSectionidsAreUnique
      */
-    public function provideTestData(){
+    public static function provideTestData(){
         // Each test case represents a sequence of sections title
         return [
             [['A', 'A', 'A1']],

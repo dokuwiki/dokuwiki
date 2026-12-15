@@ -5,7 +5,7 @@ use dokuwiki\test\mock\Doku_Renderer;
 /**
  * Tests for Doku_Renderer::_resolveInterWiki()
  */
-class Test_resolveInterwiki extends DokuWikiTest {
+class renderer_resolveinterwiki_test extends DokuWikiTest {
 
     function testDefaults() {
         $Renderer = new Doku_Renderer();

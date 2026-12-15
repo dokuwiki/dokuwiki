@@ -2,10 +2,10 @@
 
 use dokuwiki\Utf8\Sort;
 
-require_once __DIR__ . '/sort_with_collator.test.php';
+require_once __DIR__ . '/sort_with_collator_test.php';
 
 /**
- * Based on sort_with_collator.test.php.
+ * Based on sort_with_collator_test.php.
  *
  * @author Moisés Braga Ribeiro <moisesbr@gmail.com>
  * @author Andreas Gohr <andi@splitbrain.org>
@@ -50,7 +50,7 @@ class sort_without_collator_test extends sort_with_collator_test
      * @return Generator|array
      * @see testStrcmp
      */
-    public function provideWordPairs()
+    public static function provideWordPairs()
     {
         static $pairs = [
             // Esperanto
@@ -121,7 +121,7 @@ class sort_without_collator_test extends sort_with_collator_test
      * @see testASortFnSafe
      * @see testASortFnUtf8
      */
-    public function provideSortedCharList()
+    public static function provideSortedCharList()
     {
         static $lists = [
             // Esperanto

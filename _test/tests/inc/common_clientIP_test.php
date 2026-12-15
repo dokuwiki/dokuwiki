@@ -14,7 +14,7 @@ class common_clientIP_test extends DokuWikiTest {
      *
      * @return mixed[][] Returns an array of test cases.
      */
-    public function client_ip_all_provider() : array {
+    public static function client_ip_all_provider() : array {
         // Malicious code in a header.
         $bad = '<?php die("hacked"); ?>';
 

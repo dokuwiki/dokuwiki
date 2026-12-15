@@ -63,7 +63,7 @@ class DocBlockMethod extends DocBlock
         foreach ($this->reflector->getParameters() as $parameter) {
             $refType = $parameter->getType();
             $result[$parameter->getName()] = [
-                'type' => new Type($refType ? $refType->getName() : 'string', $this->getContext()),
+                'type' => new Type($this->getTypeName($refType, 'string'), $this->getContext()),
                 'optional' => $parameter->isOptional(),
                 'description' => '',
             ];
@@ -97,7 +97,7 @@ class DocBlockMethod extends DocBlock
         // prefill from reflection
         $refType = $this->reflector->getReturnType();
         $result = [
-            'type' => new Type($refType ? $refType->getName() : 'void', $this->getContext()),
+            'type' => new Type($this->getTypeName($refType, 'void'), $this->getContext()),
             'description' => '',
         ];
 

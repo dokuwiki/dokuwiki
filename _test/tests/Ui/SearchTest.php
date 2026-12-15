@@ -8,7 +8,7 @@ class SearchTest extends \DokuWikiTest
     /**
      * @return array
      */
-    function dataProvider()
+    static function dataProvider()
     {
         return [
             [

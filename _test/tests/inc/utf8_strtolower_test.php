@@ -7,7 +7,7 @@ class utf8_strtolower_test extends DokuWikiTest
      * @see testGivens
      * @return array
      */
-    public function provideGivens()
+    public static function provideGivens()
     {
         return [
             ['Αρχιτεκτονική Μελέτη', 'αρχιτεκτονική μελέτη'], // FS#2173

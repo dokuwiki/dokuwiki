@@ -11,7 +11,7 @@ namespace dokuwiki\plugin\config\test\Setting;
 class SettingArrayTest extends SettingTest {
 
     /** @inheritdoc */
-    public function dataOut() {
+    public static function dataOut() {
         return [
             [ ['foo','bar'], "\$conf['test'] = array('foo', 'bar');\n"]
         ];

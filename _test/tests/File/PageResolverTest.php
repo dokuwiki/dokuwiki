@@ -13,7 +13,7 @@ class PageResolverTest extends \DokuWikiTest
      * @return \Generator|array
      * @see testResolveID
      */
-    public function provideResolveData()
+    public static function provideResolveData()
     {
         $data = [
             // relative current in root
@@ -160,7 +160,7 @@ class PageResolverTest extends \DokuWikiTest
      * @return array
      * @see testResolveRelatives
      */
-    public function provideResolveRelatives()
+    public static function provideResolveRelatives()
     {
         return [
             ['foo', 'foo'],

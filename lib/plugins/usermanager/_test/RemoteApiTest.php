@@ -18,15 +18,10 @@ class RemoteApiTest extends DokuWikiTest
     /** @var  Api */
     protected $remote;
 
-    public function __construct()
-    {
-        parent::__construct();
-        $this->remote = new Api();
-    }
-
     public function setUp(): void
     {
         parent::setUp();
+        $this->remote = new Api();
 
         global $conf;
         $conf['remote'] = 1;

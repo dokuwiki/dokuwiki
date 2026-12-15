@@ -9,7 +9,7 @@ class auth_password_test extends DokuWikiTest {
      *
      * @return array
      */
-    public function hashes() {
+    public static function hashes() {
 
         $passes = array(
             array('smd5', '$1$abcdefgh$SYbjm2AEvSoHG7Xapi8so.'),

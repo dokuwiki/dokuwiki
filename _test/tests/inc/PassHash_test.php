@@ -5,7 +5,7 @@ use dokuwiki\PassHash;
 /**
  * Class PassHash_test
  *
- * most tests are in auth_password.test.php
+ * most tests are in auth_password_test.php
  */
 class PassHash_test extends DokuWikiTest {
 

@@ -8,7 +8,7 @@ class InfoTest extends \DokuWikiTest
     /**
      * @see testParseVersionString
      */
-    public function provideVersions()
+    public static function provideVersions()
     {
         return [
             [

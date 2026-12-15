@@ -91,7 +91,7 @@ class helper_plugin_authplain_escaping_test extends DokuWikiTest {
     /**
      * @see testModifyUserRegexMetacharacter
      */
-    public function provideRegexMetacharacterUsers()
+    public static function provideRegexMetacharacterUsers()
     {
         // Only the dot actually survives cleanUser() and is thus reachable as
         // a stored username through the normal user flow. The other
@@ -165,7 +165,7 @@ class helper_plugin_authplain_escaping_test extends DokuWikiTest {
     /**
      * @see testCleaning
      */
-    public function provideCleaning()
+    public static function provideCleaning()
     {
         return [
             ['user', 'user'],

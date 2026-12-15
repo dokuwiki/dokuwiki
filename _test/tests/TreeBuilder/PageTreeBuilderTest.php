@@ -37,7 +37,7 @@ class PageTreeBuilderTest extends DokuWikiTest
         parent::tearDown();
     }
 
-    public function treeConfigProvider()
+    public static function treeConfigProvider()
     {
         return [
             'Default configuration' => [
@@ -198,7 +198,7 @@ class PageTreeBuilderTest extends DokuWikiTest
             'Leaves + branches should equal total pages');
     }
 
-    public function invalidIdFilteringProvider()
+    public static function invalidIdFilteringProvider()
     {
         return [
             'invalid IDs filtered by default' => [

@@ -14,7 +14,7 @@ class auth_mediaaclpath_test extends DokuWikiTest
         $auth = new AuthPlugin();
     }
 
-    public function provideMediaIds(): array
+    public static function provideMediaIds(): array
     {
         return [
             // [media id, expected ACL path]
