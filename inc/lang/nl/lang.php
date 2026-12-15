@@ -3,6 +3,7 @@
 /**
  * @license    GPL 2 (http://www.gnu.org/licenses/gpl.html)
  *
+ * @author Test <test@test.nl>
  * @author jan lapere <jan@lapere.nl>
  * @author Mark Prins <mprins@users.sf.net>
  * @author PBU <pbu@xs4all.nl>
@@ -139,6 +140,7 @@ $lang['js']['media_done_btn']  = 'Klaar';
 $lang['js']['media_drop']      = 'Sleep bestanden hierheen om ze te uploaden';
 $lang['js']['media_cancel']    = 'Verwijderen';
 $lang['js']['media_overwrt']   = 'Bestaande bestanden overschrijven';
+$lang['js']['data_insecure']   = 'TEST';
 $lang['search_exact_match']    = 'Exacte overeenkomst';
 $lang['search_starts_with']    = 'Begint met';
 $lang['search_ends_with']      = 'Eindigt op';
