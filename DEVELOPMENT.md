@@ -5,9 +5,9 @@ You only need Docker with Compose v2 on the host.
 ## Dev wiki
 
 ```sh
-docker compose up -d                       # http://localhost:8080, testuser / testpass
-docker compose logs -f php                 # logs, PHP errors
-docker compose exec php php bin/indexer.php   # CLI tools from bin/
+docker compose up --detach                   # http://localhost:8080, testuser / testpass
+docker compose logs --follow php             # logs, PHP errors
+docker compose exec php php bin/indexer.php  # CLI tools from bin/
 docker compose down
 ```
 
@@ -23,14 +23,15 @@ docker compose down
 ## PHPUnit
 
 ```sh
-docker compose exec php composer -d _test install                     # once
-docker compose exec php composer -d _test test                        # everything (~2.5 min)
-docker compose exec php composer -d _test test -- --filter media_upload_test
-docker compose exec php composer -d _test test -- tests/Remote/ApiCoreTest.php   # path from _test/, *Test.php only
-docker compose exec php composer -d _test test -- --testsuite "Plugin Tests"
-docker compose exec php composer -d _test test -- --coverage-html coverage       # -> _test/coverage/
-docker compose exec php composer -d _test check                       # phpcs (autofix: rector + phpcbf)
-docker compose exec php composer -d _test phpstan                     # PHPStan, config _test/phpstan.neon + baseline
+docker compose exec php composer --working-dir=_test install  # once
+docker compose exec php composer --working-dir=_test test     # everything (~2.5 min)
+docker compose exec php composer --working-dir=_test test -- --filter media_upload_test
+docker compose exec php composer --working-dir=_test test -- tests/Remote/ApiCoreTest.php   # path from _test/, *Test.php only
+docker compose exec php composer --working-dir=_test test -- --testsuite "Plugin Tests"
+docker compose exec php composer --working-dir=_test test -- --coverage-html coverage   # -> _test/coverage/
+docker compose exec php composer --working-dir=_test check    # phpcs (autofix: rector + phpcbf)
+docker compose exec php composer --working-dir=_test check-baseline  # regenerate _test/phpcs.baseline.xml
+docker compose exec php composer --working-dir=_test phpstan  # PHPStan, config _test/phpstan.neon + baseline
 ```
 
 The `authpdo` MySQL/PostgreSQL tests are skipped (no database). `general_html_test` is skipped when the W3C validator rate-limits.
@@ -39,10 +40,10 @@ The `authpdo` MySQL/PostgreSQL tests are skipped (no database). `general_html_te
 
 ```sh
 docker compose --profile e2e run --rm e2e                      # all
-docker compose --profile e2e run --rm e2e -g "start page"      # by test title
+docker compose --profile e2e run --rm e2e --grep "start page"  # by test title
 docker compose --profile e2e run --rm e2e specs/smoke.spec.ts  # one file
 docker compose --profile e2e down                              # throw away wiki-e2e
-docker compose --profile e2e run --rm --no-deps -p 9323:9323 --entrypoint npx e2e \
+docker compose --profile e2e run --rm --no-deps --publish 9323:9323 --entrypoint npx e2e \
     playwright show-report --host 0.0.0.0                      # report + traces on :9323
 ```
 
@@ -54,10 +55,10 @@ docker compose --profile e2e run --rm --no-deps -p 9323:9323 --entrypoint npx e2
 ## PHP version, Xdebug, Mail
 
 ```sh
-PHP_VERSION=8.5 docker compose up -d --build        # default 8.4, supported 8.3+
-XDEBUG_MODE=debug docker compose up -d              # Xdebug, trigger XDEBUG_TRIGGER=1
-docker compose exec -e XDEBUG_MODE=debug -e XDEBUG_TRIGGER=1 php composer -d _test test -- --filter ...
-docker compose --profile mail up -d                 # Mailpit on http://localhost:8025
+PHP_VERSION=8.5 docker compose up --detach --build  # default 8.4, supported 8.3+
+XDEBUG_MODE=debug docker compose up --detach        # Xdebug, trigger XDEBUG_TRIGGER=1
+docker compose exec --env XDEBUG_MODE=debug --env XDEBUG_TRIGGER=1 php composer --working-dir=_test test -- --filter ...
+docker compose --profile mail up --detach           # Mailpit on http://localhost:8025
 ```
 
 - PhpStorm: add a server named `dokuwiki` (localhost:8080), map the project root to

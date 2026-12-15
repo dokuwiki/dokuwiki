@@ -28,11 +28,11 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-      - run: composer -d _test install --no-interaction --no-progress --prefer-dist
+      - run: composer --working-dir=_test install --no-interaction --no-progress --prefer-dist
       - name: PHP CodeSniffer
-        run: composer -d _test check
+        run: composer --working-dir=_test check
       - name: PHPStan
-        run: composer -d _test phpstan
+        run: composer --working-dir=_test phpstan
 
   phpunit:
     name: PHPUnit ${{ matrix.php }}
@@ -65,9 +65,9 @@ jobs:
         run: |
           echo "::add-matcher::${{ runner.tool_cache }}/php.json"
           echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
-          composer -d _test install --no-interaction --no-progress --prefer-dist
+          composer --working-dir=_test install --no-interaction --no-progress --prefer-dist
           for f in mysql pgsql proxy; do cp _test/$f.conf.php.dist _test/$f.conf.php; done
-      - run: composer -d _test test
+      - run: composer --working-dir=_test test
 
   phpunit-windows:
     name: PHPUnit 8.4 Windows
@@ -80,8 +80,8 @@ jobs:
           php-version: '8.4'
       - name: Install
         shell: bash
-        run: composer -d _test install --no-interaction --no-progress --prefer-dist
-      - run: composer -d _test test
+        run: composer --working-dir=_test install --no-interaction --no-progress --prefer-dist
+      - run: composer --working-dir=_test test
 
   e2e:
     if: github.event_name != 'push'
@@ -97,13 +97,13 @@ jobs:
       - name: Start wiki with test fixtures
         # same seeding as the wiki-e2e service in docker-compose.yml
         run: |
-          cp -a _test/conf/. conf/
-          rm -rf data && cp -a _test/data data
-          mkdir -p data/{attic,cache,index,locks,log,media,media_attic,media_meta,meta,pages,tmp}
+          cp --archive _test/conf/. conf/
+          rm --recursive --force data && cp --archive _test/data data
+          mkdir --parents data/{attic,cache,index,locks,log,media,media_attic,media_meta,meta,pages,tmp}
           DOKUWIKI_DATA=$PWD/data/ PHP_CLI_SERVER_WORKERS=4 \
             php -d auto_prepend_file=$PWD/docker/php/prepend.php \
             -S 127.0.0.1:8080 -t . docker/php/router.php > server.log 2>&1 &
-          curl -fsS --retry 10 --retry-connrefused -o /dev/null http://127.0.0.1:8080/doku.php
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --output /dev/null http://127.0.0.1:8080/doku.php
       - name: Playwright
         working-directory: tests/e2e
         env:

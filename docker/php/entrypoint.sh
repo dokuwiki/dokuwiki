@@ -2,7 +2,7 @@
 # Prepares data/ and conf/ and then runs the command as the owner of data/,
 # so that files the wiki writes into the bind-mounted tree belong to the host
 # user (on WSL that is often root, which is fine too).
-set -e
+set -o errexit
 
 DW=/var/www/dokuwiki
 TEST_CONF=/seed/test-conf    # _test/conf
@@ -14,15 +14,15 @@ DEFAULT_CONF="acronyms.conf dokuwiki.php entities.conf interwiki.conf license.ph
 # PHPUnit bootstrap does: conf defaults + _test/conf, data from _test/data.
 if [ "${DOKUWIKI_SEED:-0}" = 1 ]; then
     for f in $DEFAULT_CONF; do cp /seed/conf/$f "$DW/conf/"; done
-    cp -a "$TEST_CONF/." "$DW/conf/"
-    cp -a /seed/data/. "$DW/data/"
+    cp --archive "$TEST_CONF/." "$DW/conf/"
+    cp --archive /seed/data/. "$DW/data/"
 fi
 
-owner_uid=$(stat -c %u "$DW/data")
-owner_gid=$(stat -c %g "$DW/data")
+owner_uid=$(stat --format=%u "$DW/data")
+owner_gid=$(stat --format=%g "$DW/data")
 
 as_owner() {
-    if [ "$(id -u)" = 0 ] && [ "$owner_uid" != 0 ]; then
+    if [ "$(id --user)" = 0 ] && [ "$owner_uid" != 0 ]; then
         setpriv --reuid="$owner_uid" --regid="$owner_gid" --clear-groups "$@"
     else
         "$@"
@@ -31,7 +31,7 @@ as_owner() {
 
 # Directories DokuWiki expects but git does not keep.
 for d in attic cache index locks log media media_attic media_meta meta pages tmp; do
-    [ -d "$DW/data/$d" ] || as_owner mkdir -p "$DW/data/$d"
+    [ -d "$DW/data/$d" ] || as_owner mkdir --parents "$DW/data/$d"
 done
 
 # Dev setup: without conf/local.php take local.php, users and ACL from the
@@ -46,7 +46,7 @@ if [ "${DOKUWIKI_AUTOSETUP:-1}" = 1 ] && [ -d "$TEST_CONF" ] && [ ! -e "$DW/conf
     done
 fi
 
-if [ "$(id -u)" = 0 ] && [ "$owner_uid" != 0 ]; then
+if [ "$(id --user)" = 0 ] && [ "$owner_uid" != 0 ]; then
     exec setpriv --reuid="$owner_uid" --regid="$owner_gid" --clear-groups "$@"
 fi
 exec "$@"

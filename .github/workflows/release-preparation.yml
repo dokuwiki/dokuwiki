@@ -68,11 +68,11 @@ jobs:
 
       - name: Create merge commit with version info
         run: |
-          if git rev-parse -q --verify origin/stable; then
-            git merge -s ours origin/stable
+          if git rev-parse --quiet --verify origin/stable; then
+            git merge --strategy=ours origin/stable
             echo "first=" >> $GITHUB_ENV
           else
-            git commit --allow-empty -m tmp
+            git commit --allow-empty --message=tmp
             echo "first=1" >> $GITHUB_ENV
           fi
           echo '${{ env.next_raw }}' > VERSION

@@ -8,8 +8,8 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 # extensions: one per line, shared with GitHub Actions
 COPY extensions /tmp/extensions
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git unzip msmtp curl \
-    && rm -rf /var/lib/apt/lists/* \
+    && apt-get install --yes --no-install-recommends git unzip msmtp curl \
+    && rm --recursive --force /var/lib/apt/lists/* \
     && install-php-extensions $(cat /tmp/extensions)
 
 # Debug and coverage extensions are optional: on a brand-new PHP release they
@@ -29,7 +29,7 @@ ENV COMPOSER_HOME=/composer \
     HOME=/tmp \
     PHP_CLI_SERVER_WORKERS=4 \
     XDEBUG_MODE=off
-RUN mkdir -p /composer/cache && chmod -R 1777 /composer \
+RUN mkdir --parents /composer/cache && chmod --recursive 1777 /composer \
     && chmod 755 /usr/local/bin/dokuwiki-entrypoint
 
 WORKDIR /var/www/dokuwiki

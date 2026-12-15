@@ -148,7 +148,7 @@ class Release extends splitbrain\phpcli\CLI
      */
     protected function getStableVersion()
     {
-        exec('git rev-parse -q --verify ' . self::STABLE . ' 2>/dev/null', $out, $rc);
+        exec('git rev-parse --quiet --verify ' . self::STABLE . ' 2>/dev/null', $out, $rc);
         if ($rc !== 0) {
             $doku = file_get_contents('doku.php');
             preg_match('/\$updateVersion = "(\d+(\.\d+)?)";/', $doku, $m);
