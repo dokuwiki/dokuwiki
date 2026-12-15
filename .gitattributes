@@ -18,4 +18,6 @@ _test export-ignore
 _test/** export-ignore
 lib/plugins/testing export-ignore
 AI_POLICY.md export-ignore
+AGENTS.md export-ignore
+CLAUDE.md export-ignore
 CONTRIBUTING.md export-ignore
