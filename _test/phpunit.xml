@@ -5,7 +5,7 @@
          colors="true"
          stderr="true"
          backupGlobals="true"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd">
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd">
     <coverage includeUncoveredFiles="false">
         <include>
             <directory suffix=".php">../</directory>
