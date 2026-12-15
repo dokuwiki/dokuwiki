@@ -19,6 +19,8 @@ parameters:
         analyseAndScan:
             - vendor/*
             - coverage/*
+            - .rector-cache/*
+            - .phpunit.cache/*
             - phpstan-baseline.php
             - data/*                             # test fixtures
             - ../lib/plugins/*/_test/data/*
