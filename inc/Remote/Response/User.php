@@ -2,6 +2,7 @@
 
 namespace dokuwiki\Remote\Response;
 
+use dokuwiki\Auth\User as AuthUser;
 use dokuwiki\Remote\AccessDeniedException;
 
 /**
@@ -33,7 +34,6 @@ class User extends ApiResponse
     {
         global $INPUT;
         global $USERINFO;
-        global $auth;
 
         $this->login = $login;
         $this->name = $name;
@@ -55,10 +55,10 @@ class User extends ApiResponse
             $this->groups = $this->groups ?: $USERINFO['grps'];
         } else {
             // for other users, use auth_getUserData to fill up
-            $userData = $auth->getUserData($this->login);
-            $this->name = $this->name ?: $userData['name'];
-            $this->mail = $this->mail ?: $userData['mail'];
-            $this->groups = $this->groups ?: $userData['grps'];
+            $account = AuthUser::load($this->login);
+            $this->name = $this->name ?: $account?->getFullName();
+            $this->mail = $this->mail ?: $account?->getMail();
+            $this->groups = $this->groups ?: $account?->getGroups();
         }
 
         // check for admin and manager
