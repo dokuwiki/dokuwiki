@@ -20,6 +20,9 @@ parameters:
             - vendor/*
             - coverage/*
             - phpstan-baseline.php
+            - data/*                             # test fixtures
+            - ../lib/plugins/*/_test/data/*
+            - ../lib/plugins/*/_test/testdata/*
         analyse:
             - ../lib/plugins/authad/adLDAP/*   # bundled third-party libraries, scanned only
             - core/phpQuery-onefile.php
