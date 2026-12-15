@@ -17,17 +17,22 @@
     <file>../index.php</file>
     <file>../feed.php</file>
     <file>../install.php</file>
+    <file>../_test</file>
+    <file>../docker/php</file>
+    <file>../.github/release.php</file>
 
     <!-- skip these completely -->
     <exclude-pattern>*/lang/*/lang.php</exclude-pattern>
     <exclude-pattern>*/lang/*/settings.php</exclude-pattern>
-    <exclude-pattern>*/_test/*</exclude-pattern>
     <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/_test/phpstan-baseline.php</exclude-pattern>
+    <exclude-pattern>*/_test/coverage/*</exclude-pattern>
 
     <!-- 3rd party libs, these should be moved to composer some day -->
     <exclude-pattern>*/inc/DifferenceEngine.php</exclude-pattern>
     <exclude-pattern>*/inc/JpegMeta.php</exclude-pattern>
     <exclude-pattern>*/lib/plugins/authad/adLDAP</exclude-pattern>
+    <exclude-pattern>*/_test/core/phpQuery-onefile.php</exclude-pattern>
 
     <!-- rules on top of PSR-12 -->
     <rule ref="PSR12">

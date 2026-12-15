@@ -12,11 +12,16 @@ parameters:
         - ../feed.php
         - ../index.php
         - ../install.php
+        - ../docker/php
+        - ../.github/release.php
+        - .
     excludePaths:
         analyseAndScan:
-            - ../lib/plugins/*/_test/*
-            - ../lib/tpl/*/_test/*
+            - vendor/*
+            - coverage/*
+            - phpstan-baseline.php
         analyse:
-            - ../lib/plugins/authad/adLDAP/*   # bundled third-party library, scanned only
+            - ../lib/plugins/authad/adLDAP/*   # bundled third-party libraries, scanned only
+            - core/phpQuery-onefile.php
     bootstrapFiles:
         - phpstan-bootstrap.php
