@@ -2,7 +2,7 @@
 
 namespace dokuwiki\Subscriptions;
 
-use dokuwiki\Extension\AuthPlugin;
+use dokuwiki\Auth\User;
 use dokuwiki\Input\Input;
 use Exception;
 
@@ -238,8 +238,6 @@ class SubscriberManager
             return;
         }
 
-        /** @var AuthPlugin $auth */
-        global $auth;
         global $conf;
         /** @var \Input $INPUT */
         global $INPUT;
@@ -253,21 +251,18 @@ class SubscriberManager
         $result = [];
         foreach ($subscriptions as $users) {
             foreach ($users as $user => $info) {
-                $userinfo = $auth->getUserData($user);
-                if ($userinfo === false) {
-                    continue;
-                }
-                if (!$userinfo['mail']) {
+                $account = User::load($user);
+                if (!$account?->getMail()) {
                     continue;
                 }
                 if (!$self && $user == $INPUT->server->str('REMOTE_USER')) {
                     continue;
                 } //skip our own changes
 
-                $level = auth_aclcheck($id, $user, $userinfo['grps']);
+                $level = auth_aclcheck($id, $user, $account->getGroups());
                 if ($level >= AUTH_READ) {
-                    if (strcasecmp($userinfo['mail'], $conf['notify']) != 0) { //skip user who get notified elsewhere
-                        $result[$user] = $userinfo['mail'];
+                    if (strcasecmp($account->getMail(), $conf['notify']) != 0) { //skip user who get notified elsewhere
+                        $result[$user] = $account->getMail();
                     }
                 }
             }

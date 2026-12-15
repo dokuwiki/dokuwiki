@@ -1,6 +1,7 @@
 <?php
 
 use dokuwiki\Extension\AdminPlugin;
+use dokuwiki\Auth\User;
 use dokuwiki\Extension\AuthPlugin;
 use dokuwiki\MailUtils;
 use dokuwiki\Utf8\Clean;
@@ -754,16 +755,16 @@ class admin_plugin_usermanager extends AdminPlugin
         if (!checkSecurityToken()) return false;
         if (!$this->auth->canDo('UserMod')) return false;
         $user = $this->auth->cleanUser(preg_replace('/.*[:\/]/', '', $param));
-        $userdata = $this->auth->getUserData($user);
+        $account = User::load($user);
 
         // no user found?
-        if (!$userdata) {
+        if (!$account) {
             msg($this->lang['edit_usermissing'], -1);
             return false;
         }
 
         $this->edit_user = $user;
-        $this->edit_userdata = $userdata;
+        $this->edit_userdata = $account->getData();
 
         return true;
     }
@@ -782,7 +783,7 @@ class admin_plugin_usermanager extends AdminPlugin
 
         // get currently valid  user data
         $olduser = $this->auth->cleanUser(preg_replace('/.*[:\/]/', '', $INPUT->str('userid_old')));
-        $oldinfo = $this->auth->getUserData($olduser);
+        $oldinfo = User::load($olduser);
 
         // get new user data subject to change
         [$newuser, $newpass, $newname, $newmail, $newgrps, $passconfirm] = $this->retrieveUser();
@@ -796,7 +797,7 @@ class admin_plugin_usermanager extends AdminPlugin
             }
 
             // check if $newuser already exists
-            if ($this->auth->getUserData($newuser)) {
+            if (User::load($newuser)) {
                 msg(sprintf($this->lang['update_exists'], $newuser), -1);
                 $re_edit = true;
             } else {
@@ -816,13 +817,13 @@ class admin_plugin_usermanager extends AdminPlugin
             }
         }
 
-        if (!empty($newname) && $this->auth->canDo('modName') && $newname != $oldinfo['name']) {
+        if (!empty($newname) && $this->auth->canDo('modName') && $newname != $oldinfo?->getFullName()) {
             $changes['name'] = $newname;
         }
-        if (!empty($newmail) && $this->auth->canDo('modMail') && $newmail != $oldinfo['mail']) {
+        if (!empty($newmail) && $this->auth->canDo('modMail') && $newmail != $oldinfo?->getMail()) {
             $changes['mail'] = $newmail;
         }
-        if (!empty($newgrps) && $this->auth->canDo('modGroups') && $newgrps != $oldinfo['grps']) {
+        if (!empty($newgrps) && $this->auth->canDo('modGroups') && $newgrps != $oldinfo?->getGroups()) {
             $changes['grps'] = $newgrps;
         }
 
