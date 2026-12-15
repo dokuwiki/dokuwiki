@@ -1,5 +1,6 @@
 <?php
 
+use dokuwiki\Auth\User;
 use dokuwiki\Extension\AdminPlugin;
 use dokuwiki\Utf8\Sort;
 
@@ -438,7 +439,6 @@ class admin_plugin_acl extends AdminPlugin
     protected function printExplanation($current)
     {
         global $ID;
-        global $auth;
 
         $who = $this->who;
         $ns = $this->ns;
@@ -460,12 +460,7 @@ class admin_plugin_acl extends AdminPlugin
             $groups = [ltrim($who, '@')];
         } else {
             $user = $who;
-            $info = $auth->getUserData($user);
-            if ($info === false) {
-                $groups = [];
-            } else {
-                $groups = $info['grps'];
-            }
+            $groups = User::load($user)?->getGroups() ?? [];
         }
 
         // check the permissions

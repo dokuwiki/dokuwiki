@@ -18,6 +18,7 @@ use dokuwiki\ChangeLog\PageChangeLog;
 use dokuwiki\File\PageFile;
 use dokuwiki\Subscriptions\PageSubscriptionSender;
 use dokuwiki\Subscriptions\SubscriberManager;
+use dokuwiki\Auth\User;
 use dokuwiki\Extension\AuthPlugin;
 use dokuwiki\Extension\Event;
 use dokuwiki\Ip;
@@ -1613,17 +1614,17 @@ function userlink($username = null, $textonly = false)
     if ($evt->advise_before(true)) {
         if (empty($data['name'])) {
             if ($auth instanceof AuthPlugin) {
-                $info = $auth->getUserData($username);
+                $info = User::load($username);
             }
-            if ($conf['showuseras'] != 'loginname' && isset($info) && $info) {
+            if ($conf['showuseras'] != 'loginname' && isset($info)) {
                 switch ($conf['showuseras']) {
                     case 'username':
                     case 'username_link':
-                        $data['name'] = $textonly ? $info['name'] : hsc($info['name']);
+                        $data['name'] = $textonly ? $info->getFullName() : hsc($info->getFullName());
                         break;
                     case 'email':
                     case 'email_link':
-                        $data['name'] = MailUtils::obfuscate($info['mail']);
+                        $data['name'] = MailUtils::obfuscate($info->getMail());
                         break;
                 }
             } else {
@@ -1637,11 +1638,11 @@ function userlink($username = null, $textonly = false)
         if (!$data['textonly'] && empty($data['link']['url'])) {
             if (in_array($conf['showuseras'], ['email_link', 'username_link'])) {
                 if (!isset($info) && $auth instanceof AuthPlugin) {
-                    $info = $auth->getUserData($username);
+                    $info = User::load($username);
                 }
-                if (isset($info) && $info) {
+                if (isset($info)) {
                     if ($conf['showuseras'] == 'email_link') {
-                        $data['link']['url'] = 'mailto:' . MailUtils::obfuscateUrl($info['mail']);
+                        $data['link']['url'] = 'mailto:' . MailUtils::obfuscateUrl($info->getMail());
                     } else {
                         if (is_null($xhtml_renderer)) {
                             $xhtml_renderer = p_get_renderer('xhtml');

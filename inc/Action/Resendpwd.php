@@ -5,6 +5,7 @@ namespace dokuwiki\Action;
 use dokuwiki\Ui\UserResendPwd;
 use dokuwiki\Action\Exception\ActionAbort;
 use dokuwiki\Action\Exception\ActionDisabledException;
+use dokuwiki\Auth\User;
 use dokuwiki\Extension\AuthPlugin;
 use dokuwiki\Ui;
 
@@ -97,8 +98,7 @@ class Resendpwd extends AbstractAclAction
             }
 
             $user = io_readfile($tfile);
-            $userinfo = $auth->getUserData($user, $requireGroups = false);
-            if (empty($userinfo['mail'])) {
+            if (!User::load($user, false)?->getMail()) {
                 msg($lang['resendpwdnouser'], -1);
                 return false;
             }
@@ -142,8 +142,8 @@ class Resendpwd extends AbstractAclAction
             return false;
         }
         $user = trim($auth->cleanUser($INPUT->post->str('login')));
-        $userinfo = $auth->getUserData($user, $requireGroups = false);
-        if (empty($userinfo['mail'])) {
+        $account = User::load($user, false);
+        if (!$account?->getMail()) {
             msg($lang['resendpwdnouser'], -1);
             return false;
         }
@@ -154,12 +154,12 @@ class Resendpwd extends AbstractAclAction
         io_saveFile($tfile, $user);
         $text = rawLocale('pwconfirm');
         $trep = [
-            'FULLNAME' => $userinfo['name'],
+            'FULLNAME' => $account->getFullName(),
             'LOGIN' => $user,
             'CONFIRM' => $url
         ];
         $mail = new \Mailer();
-        $mail->to($userinfo['name'] . ' <' . $userinfo['mail'] . '>');
+        $mail->to($account->getFullName() . ' <' . $account->getMail() . '>');
         $mail->subject($lang['regpwmail']);
         $mail->setBody($text, $trep);
         if ($mail->send()) {

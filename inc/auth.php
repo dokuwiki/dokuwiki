@@ -16,6 +16,7 @@ use dokuwiki\JWT;
 use dokuwiki\Logger;
 use dokuwiki\MailUtils;
 use dokuwiki\Utf8\PhpString;
+use dokuwiki\Auth\User;
 use dokuwiki\Extension\AuthPlugin;
 use dokuwiki\Extension\Event;
 use dokuwiki\Extension\PluginController;
@@ -236,7 +237,7 @@ function auth_tokenlogin()
 
     // fetch user info from backend
     $user = $authtoken->getUser();
-    $USERINFO = $auth->getUserData($user);
+    $USERINFO = User::load($user)?->getData() ?? false;
     if (!$USERINFO) return false;
 
     // the code is correct, set up user
@@ -338,6 +339,7 @@ function auth_login($user, $pass, $sticky = false, $silent = false)
                 isset($session['user']) &&
                 isset($session['pass']) &&
                 $auth->useSessionCache($user) &&
+                ($session['time'] >= @filemtime($conf['cachedir'] . '/sessionpurge')) &&
                 ($session['time'] >= time() - $conf['auth_security_timeout']) &&
                 ($session['user'] === $user) &&
                 ($session['pass'] === sha1($pass)) && //still crypted
@@ -591,8 +593,7 @@ function auth_ismanager($user = null, $groups = null, $adminonly = false, $recac
         if ($USERINFO && $user === $INPUT->server->str('REMOTE_USER')) {
             $groups =  (array) $USERINFO['grps'];
         } else {
-            $groups = $auth->getUserData($user);
-            $groups = $groups ? $groups['grps'] : [];
+            $groups = User::load($user)?->getGroups() ?? [];
         }
     }
 
@@ -987,19 +988,19 @@ function auth_sendPassword($user, $password)
     if (!$auth instanceof AuthPlugin) return false;
 
     $user     = $auth->cleanUser($user);
-    $userinfo = $auth->getUserData($user, false);
+    $account = User::load($user, false);
 
-    if (!$userinfo['mail']) return false;
+    if (!$account?->getMail()) return false;
 
     $text = rawLocale('password');
     $trep = [
-        'FULLNAME' => $userinfo['name'],
+        'FULLNAME' => $account->getFullName(),
         'LOGIN'    => $user,
         'PASSWORD' => $password
     ];
 
     $mail = new Mailer();
-    $mail->to($mail->getCleanName($userinfo['name']) . ' <' . $userinfo['mail'] . '>');
+    $mail->to($mail->getCleanName($account->getFullName()) . ' <' . $account->getMail() . '>');
     $mail->subject($lang['regpwmail']);
     $mail->setBody($text, $trep);
     return $mail->send();
@@ -1267,8 +1268,7 @@ function act_resendpwd()
         }
 
         $user     = io_readfile($tfile);
-        $userinfo = $auth->getUserData($user, false);
-        if (!$userinfo['mail']) {
+        if (!User::load($user, false)?->getMail()) {
             msg($lang['resendpwdnouser'], -1);
             return false;
         }
@@ -1312,8 +1312,8 @@ function act_resendpwd()
         return false;
     }
     $user = trim($auth->cleanUser($INPUT->post->str('login')));
-    $userinfo = $auth->getUserData($user, false);
-    if (!$userinfo['mail']) {
+    $account = User::load($user, false);
+    if (!$account?->getMail()) {
         msg($lang['resendpwdnouser'], -1);
         return false;
     }
@@ -1323,9 +1323,9 @@ function act_resendpwd()
     $url   = wl('', ['do' => 'resendpwd', 'pwauth' => $token], true, '&');
     io_saveFile($tfile, $user);
     $text = rawLocale('pwconfirm');
-    $trep = ['FULLNAME' => $userinfo['name'], 'LOGIN'    => $user, 'CONFIRM'  => $url];
+    $trep = ['FULLNAME' => $account->getFullName(), 'LOGIN'    => $user, 'CONFIRM'  => $url];
     $mail = new Mailer();
-    $mail->to($userinfo['name'] . ' <' . $userinfo['mail'] . '>');
+    $mail->to($account->getFullName() . ' <' . $account->getMail() . '>');
     $mail->subject($lang['regpwmail']);
     $mail->setBody($text, $trep);
     if ($mail->send()) {
@@ -1408,7 +1408,7 @@ function auth_setCookie($user, $pass, $sticky)
     global $USERINFO;
 
     if (!$auth instanceof AuthPlugin) return false;
-    $USERINFO = $auth->getUserData($user);
+    $USERINFO = User::load($user)?->getData() ?? false;
 
     // set cookie
     $cookie    = base64_encode($user) . '|' . ((int) $sticky) . '|' . base64_encode($pass);

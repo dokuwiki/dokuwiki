@@ -3,7 +3,7 @@
 namespace dokuwiki\Subscriptions;
 
 use dokuwiki\ChangeLog\PageChangeLog;
-use dokuwiki\Extension\AuthPlugin;
+use dokuwiki\Auth\User;
 use dokuwiki\Input\Input;
 use Exception;
 
@@ -28,8 +28,6 @@ class BulkSubscriptionSender extends SubscriptionSender
             return 0;
         }
 
-        /** @var AuthPlugin $auth */
-        global $auth;
         global $conf;
         global $USERINFO;
         /** @var Input $INPUT */
@@ -58,7 +56,7 @@ class BulkSubscriptionSender extends SubscriptionSender
                 }
 
                 // Work as the user to make sure ACLs apply correctly
-                $USERINFO = $auth->getUserData($user);
+                $USERINFO = User::load($user)?->getData() ?? false;
                 $INPUT->server->set('REMOTE_USER', $user);
                 if ($USERINFO === false) {
                     continue;

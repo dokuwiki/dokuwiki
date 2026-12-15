@@ -2,6 +2,7 @@
 
 namespace dokuwiki\Feed;
 
+use dokuwiki\Auth\User;
 use dokuwiki\Extension\AuthPlugin;
 use RuntimeException;
 
@@ -119,12 +120,12 @@ abstract class FeedItemProcessor
         $email = $user . '@undisclosed.example.com';
 
         if ($conf['useacl'] && $auth instanceof AuthPlugin) {
-            $userInfo = $auth->getUserData($user);
-            if ($userInfo) {
+            $account = User::load($user);
+            if ($account) {
                 switch ($conf['showuseras']) {
                     case 'username':
                     case 'username_link':
-                        $author = $userInfo['name'];
+                        $author = $account->getFullName();
                         break;
                 }
             }

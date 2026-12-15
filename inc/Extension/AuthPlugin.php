@@ -2,6 +2,9 @@
 
 namespace dokuwiki\Extension;
 
+use dokuwiki\Auth\User;
+use dokuwiki\Auth\UserDataCache;
+
 /**
  * Auth Plugin Prototype
  *
@@ -120,6 +123,9 @@ abstract class AuthPlugin extends Plugin
      * user names to remove (string[]). Event handlers calling getUserData() on
      * params[0] need to account for this.
      *
+     * After a successful modification, the method removes the cached user data of
+     * the affected users. For a rename, it removes the entries of both names.
+     *
      * @author Gabriel Birke <birke@d-scribe.de>
      * @param string $type Modification type ('create', 'modify', 'delete')
      * @param array $params Parameters for the createUser, modifyUser or deleteUsers method.
@@ -143,6 +149,14 @@ abstract class AuthPlugin extends Plugin
         if ($evt->advise_before(true)) {
             $result = call_user_func_array([$this, $validTypes[$type]], $evt->data['params']);
             $evt->data['modification_result'] = $result;
+            if ($result) {
+                $params = $evt->data['params'];
+                $users = (array)$params[0];
+                if ($type === 'modify' && isset($params[1]['user'])) $users[] = $params[1]['user'];
+                foreach ($users as $user) {
+                    UserDataCache::getInstance()->remove(User::cleanLogin((string)$user));
+                }
+            }
         }
         $evt->advise_after();
         unset($evt);
@@ -433,33 +447,21 @@ abstract class AuthPlugin extends Plugin
     }
 
     /**
-     * Check Session Cache validity [implement only where required/possible]
+     * Check if the user data of a user may be cached across requests [ OPTIONAL ]
      *
-     * DokuWiki caches user info in the user's session for the timespan defined
-     * in $conf['auth_security_timeout'].
+     * Core caches the results of getUserData() in files for the timespan defined in
+     * $conf['auth_security_timeout']. Changes in the backend that do not go through
+     * triggerUserMod() become visible after the timeout.
      *
-     * This makes sure slow authentication backends do not slow down DokuWiki.
-     * This also means that changes to the user database will not be reflected
-     * on currently logged in users.
+     * When this method returns false, core calls getUserData() once per request for the
+     * user. A backend whose getUserData() returns data of the current request for other
+     * users must return false.
      *
-     * To accommodate for this, the user manager plugin will touch a reference
-     * file whenever a change is submitted. This function compares the filetime
-     * of this reference file with the time stored in the session.
-     *
-     * This reference file mechanism does not reflect changes done directly in
-     * the backend's database through other means than the user manager plugin.
-     *
-     * Fast backends might want to return always false, to force rechecks on
-     * each page load. Others might want to use their own checking here. If
-     * unsure, do not override.
-     *
-     * @param  string $user - The username
-     * @author Andreas Gohr <andi@splitbrain.org>
-     * @return bool
+     * @param string $user The user name
+     * @return bool true when the user data may be cached across requests
      */
     public function useSessionCache($user)
     {
-        global $conf;
-        return ($_SESSION[DOKU_COOKIE]['auth']['time'] >= @filemtime($conf['cachedir'] . '/sessionpurge'));
+        return true;
     }
 }

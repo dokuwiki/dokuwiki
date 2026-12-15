@@ -5,6 +5,7 @@ namespace dokuwiki\Remote;
 use Doku_Renderer_xhtml;
 use dokuwiki\ChangeLog\PageChangeLog;
 use dokuwiki\ChangeLog\MediaChangeLog;
+use dokuwiki\Auth\User as AuthUser;
 use dokuwiki\Extension\AuthPlugin;
 use dokuwiki\Extension\Event;
 use dokuwiki\Remote\Response\Link;
@@ -219,9 +220,6 @@ class ApiCore
      */
     public function aclCheck($page, $user = '', $groups = [])
     {
-        /** @var AuthPlugin $auth */
-        global $auth;
-
         $page = $this->checkPage($page, 0, false, AUTH_NONE);
 
         if ($user === '') {
@@ -232,12 +230,7 @@ class ApiCore
             throw new AccessDeniedException('Only admins are allowed to check ACL for other users', 114);
         }
         if ($groups === []) {
-            $userinfo = $auth->getUserData($user);
-            if ($userinfo === false) {
-                $groups = [];
-            } else {
-                $groups = $userinfo['grps'];
-            }
+            $groups = AuthUser::load($user)?->getGroups() ?? [];
         }
         return auth_aclcheck($page, $user, $groups);
     }
