@@ -1,4 +1,4 @@
-# Push to main: code style, PHPStan and PHPUnit on PHP 8.4 (the Docker default).
+# Push to main and pull requests (drafts too): code style, PHPStan and PHPUnit on PHP 8.4 (the Docker default).
 # Manual: also code style and PHPStan.
 # Nightly and manual: PHPUnit on 8.3-8.6 (8.6 may fail), PHPUnit on Windows (8.4) + Playwright E2E.
 # PHP extensions and ini come from docker/php, same as the local Docker image.
@@ -7,6 +7,7 @@ name: CI
 on:
   push:
     branches: [main]
+  pull_request:
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
@@ -37,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ${{ fromJSON(github.event_name == 'push' && '["8.4"]' || '["8.3","8.4","8.5","8.6"]') }}
+        php: ${{ fromJSON((github.event_name == 'push' || github.event_name == 'pull_request') && '["8.4"]' || '["8.3","8.4","8.5","8.6"]') }}
     services:
       mysql:
         image: mysql:5.7
@@ -67,7 +68,7 @@ jobs:
 
   phpunit-windows:
     name: PHPUnit 8.4 Windows
-    if: github.event_name != 'push'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -80,7 +81,7 @@ jobs:
       - run: composer --working-dir=_test test
 
   e2e:
-    if: github.event_name != 'push'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
