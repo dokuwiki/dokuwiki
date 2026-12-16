@@ -68,7 +68,7 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->cacheDirectory(__DIR__ . '/.rector-cache');
 
     // supported minimum PHP version can be overridden by environment variable
-    [$major, $minor] = explode('.', $_SERVER['RECTOR_MIN_PHP'] ?? '' ?: '8.2');
+    [$major, $minor] = explode('.', $_SERVER['RECTOR_MIN_PHP'] ?? '' ?: '8.3');
     $phpset = LevelSetList::class . '::UP_TO_PHP_' . $major . $minor;
     // only in the main process, rector treats output of its parallel workers as errors
     if (!in_array('worker', (array)($_SERVER['argv'] ?? []), true)) fwrite(STDERR, "Using PHP set $phpset\n");

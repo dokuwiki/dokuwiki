@@ -1,11 +1,11 @@
 {
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.3",
         "scotteh/php-dom-wrapper": "^3.0"
     },
     "config": {
         "platform": {
-            "php": "8.2"
+            "php": "8.3"
         },
         "allow-plugins": {
             "digitalrevolution/php-codesniffer-baseline": true
