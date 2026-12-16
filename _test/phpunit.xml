@@ -4,6 +4,9 @@
          colors="true"
          stderr="true"
          backupGlobals="true"
+         enforceTimeLimit="true"
+         defaultTimeLimit="0"
+         failOnRisky="true"
          cacheDirectory=".phpunit.cache"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd">
     <source>
