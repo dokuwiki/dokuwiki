@@ -31,7 +31,7 @@ XML;
      */
     protected function fetchedFile($status, $error, $body, $headers = ['content-type' => 'text/xml'])
     {
-        $http = $this->createMock(DokuHTTPClient::class);
+        $http = $this->createStub(DokuHTTPClient::class);
         $http->method('sendRequest')->willReturnCallback(
             function () use ($http, $status, $error, $body, $headers) {
                 $http->status = $status;
@@ -42,10 +42,10 @@ XML;
             }
         );
 
-        $file = $this->getMockBuilder(FeedParserFile::class)
+        $file = $this->getStubBuilder(FeedParserFile::class)
             ->onlyMethods(['initHTTPClient'])
             ->disableOriginalConstructor()
-            ->getMock();
+            ->getStub();
         $file->method('initHTTPClient')->willReturn($http);
         $file->__construct('http://example.com/feed.xml');
 

@@ -21122,7 +21122,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\(int\\|string\\), mixed\\>, array\\|bool given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\*, \\*\\>, array\\|bool given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/../lib/plugins/authpdo/_test/sqlite_plugin_authpdo_test.php',
@@ -21424,7 +21424,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'name\' on array\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 8,
+	'count' => 7,
 	'path' => __DIR__ . '/../lib/plugins/authplain/_test/helper_plugin_authplain_escaping_test.php',
 ];
 $ignoreErrors[] = [
@@ -23498,13 +23498,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/../lib/plugins/extension/_test/LocalTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\(int\\|string\\), mixed\\>, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\*, \\*\\>, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/../lib/plugins/extension/_test/LocalTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayNotHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\(int\\|string\\), mixed\\>, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayNotHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\*, \\*\\>, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/../lib/plugins/extension/_test/LocalTest.php',
@@ -23542,12 +23542,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$haystack of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertStringContainsString\\(\\) expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/../lib/plugins/extension/_test/ManagerTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertStringNotContainsString\\(\\) expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/../lib/plugins/extension/_test/ManagerTest.php',
 ];
@@ -23580,30 +23574,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/../lib/plugins/extension/_test/NoticeTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method dokuwiki\\\\plugin\\\\extension\\\\Repository\\|PHPUnit\\\\Framework\\\\MockObject\\\\MockObject\\:\\:checkAccess\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/../lib/plugins/extension/_test/RepositoryTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method dokuwiki\\\\plugin\\\\extension\\\\Repository\\|PHPUnit\\\\Framework\\\\MockObject\\\\MockObject\\:\\:expects\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/../lib/plugins/extension/_test/RepositoryTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method dokuwiki\\\\plugin\\\\extension\\\\Repository\\|PHPUnit\\\\Framework\\\\MockObject\\\\MockObject\\:\\:initExtensions\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/../lib/plugins/extension/_test/RepositoryTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method dokuwiki\\\\plugin\\\\extension\\\\Repository\\|PHPUnit\\\\Framework\\\\MockObject\\\\MockObject\\:\\:method\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/../lib/plugins/extension/_test/RepositoryTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method dokuwiki\\\\plugin\\\\extension\\\\test\\\\RepositoryTest\\:\\:testAccessIsRememberedBetweenRequests\\(\\) has no return type specified\\.$#',
@@ -25742,7 +25712,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/ChangeLog/MediaChangeLogTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayNotHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\(int\\|string\\), mixed\\>, array\\|bool given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayNotHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\*, \\*\\>, array\\|bool given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/ChangeLog/MediaChangeLogTest.php',
@@ -25844,7 +25814,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/ChangeLog/PageChangeLogTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayNotHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\(int\\|string\\), mixed\\>, array\\|bool given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayNotHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\*, \\*\\>, array\\|bool given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/ChangeLog/PageChangeLogTest.php',
@@ -27477,12 +27447,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$haystack of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertStringContainsString\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Parsing/LocaleXhtmlTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertStringNotContainsString\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Parsing/LocaleXhtmlTest.php',
@@ -32870,7 +32834,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Search/Collection/FrequencyCollectionTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\(int\\|string\\), mixed\\>, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\*, \\*\\>, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/tests/Search/Collection/FrequencyCollectionTest.php',
@@ -33020,7 +32984,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Search/Collection/LookupCollectionTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\(int\\|string\\), mixed\\>, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\*, \\*\\>, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Search/Collection/LookupCollectionTest.php',
@@ -36080,7 +36044,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\(int\\|string\\), mixed\\>, array\\|bool given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\<mixed\\>\\|ArrayAccess\\<\\*, \\*\\>, array\\|bool given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/inc/common_saveWikiText_test.php',

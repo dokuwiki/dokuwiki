@@ -7,6 +7,7 @@ use dokuwiki\plugin\extension\Exception as ExtensionException;
 use dokuwiki\plugin\extension\Repository;
 use DokuWikiTest;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * Tests for the repository caching of the extension plugin
@@ -22,15 +23,28 @@ class RepositoryTest extends DokuWikiTest
     {
         parent::setUp();
         // the availability flag is cached in the file system and outlives a single test
-        self::callInaccessibleMethod($this->getRepository(), 'revokeAccess', []);
+        self::callInaccessibleMethod($this->getRepositoryStub(), 'revokeAccess', []);
     }
 
     /**
      * Get a repository whose API requests are stubbed out
      *
-     * @return Repository|MockObject
+     * @return Repository&Stub
      */
-    protected function getRepository()
+    protected function getRepositoryStub()
+    {
+        return $this->getStubBuilder(Repository::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['ping', 'fetchExtensions'])
+            ->getStub();
+    }
+
+    /**
+     * Get a repository whose API requests are mocked to check expectations
+     *
+     * @return Repository&MockObject
+     */
+    protected function getRepositoryMock()
     {
         return $this->getMockBuilder(Repository::class)
             ->disableOriginalConstructor()
@@ -43,7 +57,7 @@ class RepositoryTest extends DokuWikiTest
      */
     public function testKnownMissingExtensionIsNotFetchedAgain()
     {
-        $repo = $this->getRepository();
+        $repo = $this->getRepositoryMock();
         $repo->expects($this->never())->method('fetchExtensions');
         self::callInaccessibleMethod($repo, 'storeCache', ['nosuchextension', []]);
 
@@ -55,7 +69,7 @@ class RepositoryTest extends DokuWikiTest
      */
     public function testUnknownExtensionIsFetched()
     {
-        $repo = $this->getRepository();
+        $repo = $this->getRepositoryMock();
         $repo->expects($this->once())->method('fetchExtensions');
 
         $repo->initExtensions(['neverseenextension']);
@@ -66,11 +80,11 @@ class RepositoryTest extends DokuWikiTest
      */
     public function testAccessIsRememberedBetweenRequests()
     {
-        $first = $this->getRepository();
+        $first = $this->getRepositoryMock();
         $first->expects($this->once())->method('ping')->willReturn('1');
         $this->assertTrue($first->checkAccess());
 
-        $second = $this->getRepository();
+        $second = $this->getRepositoryMock();
         $second->expects($this->never())->method('ping');
         $this->assertTrue($second->checkAccess());
     }
@@ -80,12 +94,12 @@ class RepositoryTest extends DokuWikiTest
      */
     public function testFailingRequestForgetsAccess()
     {
-        $first = $this->getRepository();
+        $first = $this->getRepositoryStub();
         $first->method('ping')->willReturn('1');
         $first->checkAccess();
         self::callInaccessibleMethod($first, 'revokeAccess', []);
 
-        $second = $this->getRepository();
+        $second = $this->getRepositoryMock();
         $second->expects($this->once())->method('ping')->willReturn('1');
         $this->assertTrue($second->checkAccess());
     }
@@ -95,7 +109,7 @@ class RepositoryTest extends DokuWikiTest
      */
     public function testUnreachableRepositoryIsNotRemembered()
     {
-        $failing = $this->getRepository();
+        $failing = $this->getRepositoryStub();
         $failing->method('ping')->willReturn(false);
         try {
             $failing->checkAccess();
@@ -104,7 +118,7 @@ class RepositoryTest extends DokuWikiTest
             $this->assertNotEmpty($e->getMessage());
         }
 
-        $second = $this->getRepository();
+        $second = $this->getRepositoryMock();
         $second->expects($this->once())->method('ping')->willReturn('1');
         $this->assertTrue($second->checkAccess());
     }

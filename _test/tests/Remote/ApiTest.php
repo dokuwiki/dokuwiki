@@ -30,7 +30,7 @@ class ApiTest extends \DokuWikiTest
         parent::setUp();
 
         // mock plugin controller to return our test plugins
-        $pluginManager = $this->createMock('dokuwiki\Extension\PluginController');
+        $pluginManager = $this->createStub('dokuwiki\Extension\PluginController');
         $pluginManager->method('getList')->willReturn(array('testplugin', 'testplugin2'));
         $pluginManager->method('load')->willReturnCallback(
             function ($type, $plugin) {

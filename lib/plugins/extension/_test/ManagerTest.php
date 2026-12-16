@@ -26,7 +26,7 @@ class ManagerTest extends DokuWikiTest
     {
         $root = io_mktmpdir();
 
-        $extension = $this->createMock(Extension::class);
+        $extension = $this->createStub(Extension::class);
         $extension->method('getInstallDir')->willReturn($root);
 
         $manager = new Manager($extension);
@@ -88,7 +88,7 @@ class ManagerTest extends DokuWikiTest
     #[DataProvider('provideCleanURL')]
     public function testCleanURL($url, $expected)
     {
-        $extension = $this->createMock(Extension::class);
+        $extension = $this->createStub(Extension::class);
         $extension->method('getInstallDir')->willReturn(io_mktmpdir());
         $manager = new Manager($extension);
 
@@ -102,7 +102,7 @@ class ManagerTest extends DokuWikiTest
     {
         $root = io_mktmpdir();
 
-        $extension = $this->createMock(Extension::class);
+        $extension = $this->createStub(Extension::class);
         $extension->method('getInstallDir')->willReturn($root);
 
         $manager = new Manager($extension);
@@ -122,7 +122,7 @@ class ManagerTest extends DokuWikiTest
         $root = io_mktmpdir();
         file_put_contents($root . '/manager.dat', "downloadurl=https://user:pass@example.com/plugin.zip?token=secret\n");
 
-        $extension = $this->createMock(Extension::class);
+        $extension = $this->createStub(Extension::class);
         $extension->method('getInstallDir')->willReturn($root);
         $manager = new Manager($extension);
 

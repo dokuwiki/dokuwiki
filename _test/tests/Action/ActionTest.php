@@ -75,6 +75,16 @@ class ActionTest extends \DokuWikiTest
     }
 
     /**
+     * The action names from dataProvider()
+     *
+     * @return array<array{mixed}>
+     */
+    public static function nameProvider(): array
+    {
+        return array_map(static fn($data) => [$data[0]], self::dataProvider());
+    }
+
+    /**
      * @param $name
      * @param $expected
      * @param $info
@@ -97,7 +107,7 @@ class ActionTest extends \DokuWikiTest
      *
      * @param $name
      */
-    #[DataProvider('dataProvider')]
+    #[DataProvider('nameProvider')]
     public function testBaseClassActionOkPermission($name)
     {
         $this->assertTrue(true); // mark as not risky
@@ -186,7 +196,7 @@ class ActionTest extends \DokuWikiTest
      *
      * @param $name
      */
-    #[DataProvider('dataProvider')]
+    #[DataProvider('nameProvider')]
     public function testBaseClassAclPermission($name)
     {
         $classname = 'dokuwiki\\Action\\' . $name;
@@ -219,7 +229,7 @@ class ActionTest extends \DokuWikiTest
      *
      * @param $name
      */
-    #[DataProvider('dataProvider')]
+    #[DataProvider('nameProvider')]
     public function testBaseClassUserPermission($name)
     {
         $classname = 'dokuwiki\\Action\\' . $name;

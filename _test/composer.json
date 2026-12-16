@@ -15,7 +15,7 @@
     "require-dev": {
         "rector/rector": "^2.3",
         "squizlabs/php_codesniffer": "^3.7",
-        "phpunit/phpunit": "^11.5",
+        "phpunit/phpunit": "^12.5",
         "phpstan/phpstan": "^2.4",
         "digitalrevolution/php-codesniffer-baseline": "^1.3"
     },
