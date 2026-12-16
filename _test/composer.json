@@ -23,6 +23,12 @@
         "test": [
             "phpunit"
         ],
+        "coverage": [
+            "@php -d pcov.directory=.. vendor/bin/phpunit --coverage-html coverage"
+        ],
+        "coverage-clover": [
+            "@php -d pcov.directory=.. vendor/bin/phpunit --coverage-clover coverage/clover.xml"
+        ],
         "autofix": [
             "vendor/bin/rector process",
             "phpcbf --standard=./phpcs_MigrationAdjustments.xml"

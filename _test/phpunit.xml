@@ -14,13 +14,23 @@
             <directory suffix=".php">../</directory>
         </include>
         <exclude>
-            <directory suffix=".php">../_cs/</directory>
             <directory suffix=".php">../_test/</directory>
             <directory suffix=".php">../lib/plugins/*/_test/</directory>
             <directory suffix=".php">../lib/tpl/*/_test/</directory>
+            <!-- third-party code and data files, kept out of the coverage report -->
+            <directory suffix=".php">../vendor/</directory>
+            <directory suffix=".php">../conf/</directory>
+            <directory suffix=".php">../data/</directory>
+            <directory suffix=".php">../docker/</directory>
+            <directory suffix=".php">../.github/</directory>
+            <directory suffix=".php">../inc/lang/</directory>
+            <directory suffix=".php">../inc/Utf8/tables/</directory>
+            <directory suffix=".php">../lib/plugins/*/lang/</directory>
+            <directory suffix=".php">../lib/plugins/*/conf/</directory>
+            <directory suffix=".php">../lib/tpl/*/lang/</directory>
+            <directory suffix=".php">../lib/tpl/*/conf/</directory>
         </exclude>
     </source>
-    <coverage includeUncoveredFiles="false"/>
     <testsuites>
         <testsuite name="DokuWiki Tests">
             <directory suffix="_test.php">tests/</directory>
