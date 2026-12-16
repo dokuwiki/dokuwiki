@@ -5,6 +5,7 @@ namespace dokuwiki\test\Remote\Mock;
 
 use dokuwiki\Remote\AccessDeniedException;
 use dokuwiki\Remote\ApiCall;
+use dokuwiki\Remote\RemoteException;
 use dokuwiki\Remote\Response\Link;
 
 class ApiCore
@@ -26,6 +27,7 @@ class ApiCore
             'wiki.getStructuredData' => (new ApiCall([$this, 'getStructuredData'])),
             'wiki.accessDeniedMethod' => new ApiCall([$this, 'accessDeniedMethod']),
             'wiki.throwingMethod' => new ApiCall([$this, 'throwingMethod']),
+            'wiki.remoteExceptionMethod' => new ApiCall([$this, 'remoteExceptionMethod']),
         ];
     }
 
@@ -92,5 +94,10 @@ class ApiCore
     function throwingMethod()
     {
         throw new \RuntimeException('kaboom');
+    }
+
+    public function remoteExceptionMethod(): never
+    {
+        throw new RemoteException('no such thing', 121);
     }
 }
