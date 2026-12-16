@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Parsing\Helpers;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Parsing\Helpers\Code;
 
 /**
@@ -51,9 +52,7 @@ class CodeTest extends \DokuWikiTest
         ];
     }
 
-    /**
-     * @dataProvider highlightOptionsProvider
-     */
+    #[DataProvider('highlightOptionsProvider')]
     function testParseHighlightOptions(string $input, ?array $expect): void
     {
         $this->assertEquals($expect, Code::parseHighlightOptions($input));

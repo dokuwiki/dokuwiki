@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\File;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\File\PageResolver;
 
 /**
@@ -89,11 +90,11 @@ class PageResolverTest extends \DokuWikiTest
     }
 
     /**
-     * @dataProvider provideResolveData
      * @param string $context
      * @param string $id
      * @param string $expected
      */
+    #[DataProvider('provideResolveData')]
     public function testResolveID($context, $id, $expected)
     {
         $resolver = new PageResolver($context);
@@ -177,10 +178,10 @@ class PageResolverTest extends \DokuWikiTest
     }
 
     /**
-     * @dataProvider provideResolveRelatives
      * @param string $input
      * @param string $expected
      */
+    #[DataProvider('provideResolveRelatives')]
     public function testResolveRelatives($input, $expected)
     {
         $resolver = new PageResolver('arbitrary');

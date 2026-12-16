@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Depends;
+
 class io_savefile_test extends DokuWikiTest {
 
     /*
@@ -36,16 +38,12 @@ class io_savefile_test extends DokuWikiTest {
         $this->_write(TMP_DIR.'/test.txt');
     }
 
-    /**
-     * @depends test_ext_zlib
-     */
+    #[Depends('test_ext_zlib')]
     function test_gzwrite(){
         $this->_write(TMP_DIR.'/test.txt.gz');
     }
 
-    /**
-     * @depends test_ext_bz2
-     */
+    #[Depends('test_ext_bz2')]
     function test_bzwrite(){
         $this->_write(TMP_DIR.'/test.txt.bz2');
     }

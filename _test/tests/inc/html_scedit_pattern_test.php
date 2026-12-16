@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class html_scedit_pattern_test extends DokuWikiTest {
 
 
@@ -42,12 +44,11 @@ class html_scedit_pattern_test extends DokuWikiTest {
     }
 
     /**
-     * @dataProvider dataProviderForTestSecEditPattern
-     *
      * @param $text
      * @param $expectedMatches
      * @param $msg
      */
+    #[DataProvider('dataProviderForTestSecEditPattern')]
     public function testSecEditPattern($text, $expectedMatches, $msg) {
         preg_match(SEC_EDIT_PATTERN, $text, $matches);
         $data = json_decode($matches[1], true);

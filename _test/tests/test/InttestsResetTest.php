@@ -1,8 +1,9 @@
 <?php
 
-/**
- * @group integration
- */
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Depends;
+
+#[Group('integration')]
 class InttestsResetTest extends DokuWikiTest {
     /**
      * It should be possible to have two test cases within one test class.
@@ -16,9 +17,7 @@ class InttestsResetTest extends DokuWikiTest {
         );
     }
 
-    /**
-     * @depends testFirstRun
-     */
+    #[Depends('testFirstRun')]
     function testSecondRun() {
         $request = new TestRequest();
         $response = $request->execute();

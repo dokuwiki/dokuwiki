@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Remote\OpenApiDoc;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Remote\OpenApiDoc\Type;
 
 class TypeTest extends \DokuWikiTest
@@ -43,13 +44,13 @@ class TypeTest extends \DokuWikiTest
     }
 
     /**
-     * @dataProvider provideBaseTypes
      * @param $typehint
      * @param $expectedJSONRPCType
      * @param $expectedXMLRPCType
      * @param $context
      * @return void
      */
+    #[DataProvider('provideBaseTypes')]
     public function testJSONBaseTypes($typehint, $expectedJSONRPCType, $expectedXMLRPCType, $context = '')
     {
         $type = new Type($typehint, $context);
@@ -57,13 +58,13 @@ class TypeTest extends \DokuWikiTest
     }
 
     /**
-     * @dataProvider provideBaseTypes
      * @param $typehint
      * @param $expectedJSONRPCType
      * @param $expectedXMLRPCType
      * @param $context
      * @return void
      */
+    #[DataProvider('provideBaseTypes')]
     public function testXMLBaseTypes($typehint, $expectedJSONRPCType, $expectedXMLRPCType, $context = '')
     {
         $type = new Type($typehint, $context);
@@ -83,12 +84,12 @@ class TypeTest extends \DokuWikiTest
     }
 
     /**
-     * @dataProvider provideSubTypes
      * @param $typehint
      * @param $expected
      * @param $context
      * @return void
      */
+    #[DataProvider('provideSubTypes')]
     public function testSubType($typehint, $expected, $context = '')
     {
         $type = new Type($typehint, $context);

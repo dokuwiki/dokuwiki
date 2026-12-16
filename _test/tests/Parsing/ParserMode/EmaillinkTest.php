@@ -2,13 +2,13 @@
 
 namespace dokuwiki\test\Parsing\ParserMode;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Parsing\ParserMode\Emaillink;
 
 /**
  * Tests for the {@see Emaillink} parser mode: bare email addresses inside `<...>` envelopes.
- *
- * @group parser_links
  */
+#[Group('parser_links')]
 class EmaillinkTest extends ParserTestBase
 {
     function testEmail() {

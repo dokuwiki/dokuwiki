@@ -1,5 +1,8 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Depends;
+
 /**
  * Class testable_auth_plugin_authpdo
  *
@@ -21,10 +24,9 @@ class testable_auth_plugin_authpdo extends auth_plugin_authpdo {
 
 /**
  * General tests for the authpdo plugin
- *
- * @group plugin_authpdo
- * @group plugins
  */
+#[Group('plugin_authpdo')]
+#[Group('plugins')]
 class sqlite_plugin_authpdo_test extends DokuWikiTest {
 
     protected $dbfile;
@@ -90,9 +92,7 @@ class sqlite_plugin_authpdo_test extends DokuWikiTest {
         unlink($this->dbfile);
     }
 
-    /**
-     * @depends test_pdo_sqlite_support
-     */
+    #[Depends('test_pdo_sqlite_support')]
     public function test_internals() {
         $auth = new testable_auth_plugin_authpdo();
 
@@ -109,9 +109,7 @@ class sqlite_plugin_authpdo_test extends DokuWikiTest {
         $this->assertEquals(4, $groups['test']['gid']);
     }
 
-    /**
-     * @depends test_pdo_sqlite_support
-     */
+    #[Depends('test_pdo_sqlite_support')]
     public function test_userinfo() {
         global $conf;
         $auth = new auth_plugin_authpdo();

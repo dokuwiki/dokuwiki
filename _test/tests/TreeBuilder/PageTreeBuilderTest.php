@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Treebuilder;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\TreeBuilder\PageTreeBuilder;
 use DokuWikiTest;
 
@@ -144,9 +145,7 @@ class PageTreeBuilderTest extends DokuWikiTest
     }
 
 
-    /**
-     * @dataProvider treeConfigProvider
-     */
+    #[DataProvider('treeConfigProvider')]
     public function testPageTreeConfigurations(string $namespace, int $depth, int $flags, array $expected)
     {
         $tree = new PageTreeBuilder($namespace, $depth);
@@ -164,9 +163,8 @@ class PageTreeBuilderTest extends DokuWikiTest
 
     /**
      * This is the same test as above, but pretending that our data directory is in our test namespace.
-     *
-     * @dataProvider treeConfigProvider
      */
+    #[DataProvider('treeConfigProvider')]
     public function testTopLevelTree(string $namespace, int $depth, int $flags, array $expected)
     {
         global $conf;
@@ -212,9 +210,7 @@ class PageTreeBuilderTest extends DokuWikiTest
         ];
     }
 
-    /**
-     * @dataProvider invalidIdFilteringProvider
-     */
+    #[DataProvider('invalidIdFilteringProvider')]
     public function testInvalidIdFiltering(int $flags, bool $expectFiltered)
     {
         global $conf;

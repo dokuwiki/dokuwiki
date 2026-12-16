@@ -1,11 +1,13 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
  * Color handling tests for the styling plugin
- *
- * @group plugin_styling
- * @group plugins
  */
+#[Group('plugin_styling')]
+#[Group('plugins')]
 class colors_plugin_styling_test extends DokuWikiTest
 {
 
@@ -28,10 +30,10 @@ class colors_plugin_styling_test extends DokuWikiTest
     /**
      * @param string $input
      * @param string $expect
-     * @dataProvider provideColorType
      * @noinspection PhpUnhandledExceptionInspection
      * @noinspection PhpDocMissingThrowsInspection
      */
+    #[DataProvider('provideColorType')]
     public function testColorType($input, $expect)
     {
         $plugin = new admin_plugin_styling();
@@ -59,10 +61,10 @@ class colors_plugin_styling_test extends DokuWikiTest
     /**
      * @param string $input
      * @param string $expect
-     * @dataProvider provideColorValue
      * @noinspection PhpUnhandledExceptionInspection
      * @noinspection PhpDocMissingThrowsInspection
      */
+    #[DataProvider('provideColorValue')]
     public function testColorValue($input, $expect)
     {
         $plugin = new admin_plugin_styling();

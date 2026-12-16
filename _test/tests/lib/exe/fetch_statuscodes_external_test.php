@@ -1,8 +1,8 @@
 <?php
 
-/**
- * @group internet
- */
+use PHPUnit\Framework\Attributes\Group;
+
+#[Group('internet')]
 class fetch_statuscodes_external_test extends DokuWikiTest {
 
     private $media = 'http://www.google.com/images/srpr/logo3w.png'; //used in media_get_from_url test too

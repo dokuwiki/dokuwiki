@@ -2,15 +2,15 @@
 
 namespace dokuwiki\plugin\extension\test;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\plugin\extension\Extension;
 use DokuWikiTest;
 
 /**
  * Tests for the extension plugin
- *
- * @group plugin_extension
- * @group plugins
  */
+#[Group('plugin_extension')]
+#[Group('plugins')]
 class ExtensionTest extends DokuWikiTest
 {
     protected $pluginsEnabled = ['extension'];

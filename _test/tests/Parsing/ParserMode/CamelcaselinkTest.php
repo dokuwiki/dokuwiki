@@ -2,13 +2,13 @@
 
 namespace dokuwiki\test\Parsing\ParserMode;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Parsing\ParserMode\Camelcaselink;
 
 /**
  * Tests for the {@see Camelcaselink} parser mode: bare CamelCase identifiers become internal page links.
- *
- * @group parser_links
  */
+#[Group('parser_links')]
 class CamelcaselinkTest extends ParserTestBase
 {
     function testCamelCase() {

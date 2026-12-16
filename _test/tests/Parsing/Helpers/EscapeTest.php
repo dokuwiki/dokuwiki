@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Parsing\Helpers;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Parsing\Helpers\Escape;
 
 /**
@@ -15,9 +16,8 @@ class EscapeTest extends \DokuWikiTest
 {
     /**
      * Every ASCII punctuation char is escapable per GFM §6.1.
-     *
-     * @dataProvider provideEscapableChars
      */
+    #[DataProvider('provideEscapableChars')]
     function testUnescapesEscapablePunctuation(string $char)
     {
         $this->assertSame(
@@ -39,9 +39,8 @@ class EscapeTest extends \DokuWikiTest
      * Backslash before any non-punctuation char stays as-is — the helper
      * must not touch it. Mirrors the lexer mode's pattern, which also
      * doesn't match these.
-     *
-     * @dataProvider provideNonEscapableTails
      */
+    #[DataProvider('provideNonEscapableTails')]
     function testKeepsBackslashBeforeNonPunctuation(string $tail)
     {
         $input = "x\\{$tail}y";

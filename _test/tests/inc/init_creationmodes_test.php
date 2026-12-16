@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class init_creationmodes_test extends DokuWikiTest
 {
 
@@ -68,9 +70,7 @@ class init_creationmodes_test extends DokuWikiTest
         }
     }
 
-    /**
-     * @dataProvider provideFilemodes
-     */
+    #[DataProvider('provideFilemodes')]
     public function testFilemodes($umask, $dmode, $fmode)
     {
         global $conf;
@@ -106,4 +106,3 @@ class init_creationmodes_test extends DokuWikiTest
     }
 
 }
-

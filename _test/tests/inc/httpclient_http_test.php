@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
+
 require_once(__DIR__ . '/httpclient_mock.php');
 
 /**
@@ -9,9 +11,7 @@ class httpclient_http_test extends DokuWikiTest
 {
     protected $server = 'http://httpbingo.org';
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_simpleget()
     {
         $http = new HTTPMockClient();
@@ -26,9 +26,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertEquals(['foo' => ['bar']], $resp['args']);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_dget()
     {
         $http = new HTTPMockClient();
@@ -43,9 +41,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertEquals(['foo' => ['bar']], $resp['args']);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_gzip()
     {
         $http = new HTTPMockClient();
@@ -60,9 +56,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertTrue($resp['gzipped']);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_simplepost()
     {
         $http = new HTTPMockClient();
@@ -77,9 +71,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertEquals(['foo' => ['bar']], $resp['form']);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_redirect()
     {
         $http = new HTTPMockClient();
@@ -94,9 +86,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertMatchesRegularExpression('/\/get$/', $resp['url']);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_relredirect()
     {
         $http = new HTTPMockClient();
@@ -111,9 +101,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertMatchesRegularExpression('/\/get$/', $resp['url']);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_redirectfail()
     {
         $http = new HTTPMockClient();
@@ -125,9 +113,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertEquals('Maximum number of redirects exceeded', $http->error);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_cookies()
     {
         $http = new HTTPMockClient();
@@ -146,9 +132,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertEquals(['cookies' => ['foo' => 'bar']], $resp);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_teapot()
     {
         $http = new HTTPMockClient();
@@ -160,9 +144,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertEquals(418, $http->status);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_maxbody()
     {
         $http = new HTTPMockClient();
@@ -187,9 +169,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertLessThanOrEqual(251, strlen($data));
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_maxbodyok()
     {
         $http = new HTTPMockClient();
@@ -207,9 +187,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertTrue($data !== false, $http->errorInfo());
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     function test_basicauth()
     {
         $http = new HTTPMockClient();
@@ -229,9 +207,7 @@ class httpclient_http_test extends DokuWikiTest
         ], $resp);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_basicauthfail()
     {
         $http = new HTTPMockClient();
@@ -245,9 +221,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertEquals(401, $http->status);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_timeout()
     {
         $http = new HTTPMockClient();
@@ -257,9 +231,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertEquals(-100, $http->status);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_headers()
     {
         $http = new HTTPMockClient();
@@ -275,9 +247,7 @@ class httpclient_http_test extends DokuWikiTest
         $this->assertEquals('bar', $http->resp_headers['foo']);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_chunked()
     {
         $http = new HTTPMockClient();
@@ -291,10 +261,9 @@ class httpclient_http_test extends DokuWikiTest
 
     /**
      * This address caused trouble with stream_select()
-     *
-     * @group internet
-     * @group flaky
      */
+    #[Group('internet')]
+    #[Group('flaky')]
     public function test_wikimatrix()
     {
         $http = new HTTPMockClient();

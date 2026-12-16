@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class auth_password_test extends DokuWikiTest {
 
     /**
@@ -42,10 +44,10 @@ class auth_password_test extends DokuWikiTest {
     }
 
     /**
-     * @dataProvider hashes
      * @param $method
      * @param $hash
      */
+    #[DataProvider('hashes')]
     function test_cryptPassword($method, $hash) {
         $this->assertEquals(
             $hash,
@@ -54,30 +56,30 @@ class auth_password_test extends DokuWikiTest {
     }
 
     /**
-     * @dataProvider hashes
      * @param $method
      * @param $hash
      */
+    #[DataProvider('hashes')]
     function test_verifyPassword($method, $hash) {
         $this->assertTrue(auth_verifyPassword('foo' . $method, $hash));
         $this->assertFalse(auth_verifyPassword('bar' . $method, $hash));
     }
 
     /**
-     * @dataProvider hashes
      * @param $method
      * @param $hash
      */
+    #[DataProvider('hashes')]
     function test_verifySelf($method, $hash) {
         $hash = auth_cryptPassword('foo' . $method, $method);
         $this->assertTrue(auth_verifyPassword('foo' . $method, $hash));
     }
 
     /**
-     * @dataProvider hashes
      * @param $method
      * @param $hash
      */
+    #[DataProvider('hashes')]
     function test_verifyUnusable($method, $hash) {
         $hash = auth_cryptPassword(null, $method);
         $this->assertFalse(auth_verifyPassword(null, $hash));

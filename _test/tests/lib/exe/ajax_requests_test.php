@@ -1,8 +1,11 @@
 <?php
 
-/**
- * @group ajax
- */
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\DataProvider;
+use dokuwiki\Input\Input;
+use dokuwiki\Draft;
+
+#[Group('ajax')]
 class ajax_requests_test extends DokuWikiTest {
 
     /**
@@ -29,11 +32,11 @@ class ajax_requests_test extends DokuWikiTest {
     }
 
     /**
-     * @dataProvider defaultCalls
      * @param string $call
      * @param array $post
      * @param string $regexp
      */
+    #[DataProvider('defaultCalls')]
     public function test_defaultCallsExist($call, $post, $regexp) {
 
         $request = new TestRequest();
@@ -79,7 +82,7 @@ class ajax_requests_test extends DokuWikiTest {
         $oldServer = $_SERVER;
         $oldInput = $INPUT;
         $_SERVER['REMOTE_USER'] = $user;
-        $INPUT = new \dokuwiki\Input\Input();
+        $INPUT = new Input();
         $token = getSecurityToken();
         $_SERVER = $oldServer;
         $INPUT = $oldInput;
@@ -115,7 +118,7 @@ class ajax_requests_test extends DokuWikiTest {
         $this->assertEquals('testuser', io_readFile(wikiLockFN($id)));
 
         // the draft is retrievable and round-trips the posted text
-        $draft = new \dokuwiki\Draft($id, 'testuser');
+        $draft = new Draft($id, 'testuser');
         $this->assertTrue($draft->isDraftAvailable());
         $this->assertStringContainsString($text, $draft->getDraftText());
     }

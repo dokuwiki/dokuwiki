@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Parsing\ParserMode;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Parsing\ParserMode\GfmEmphasisUnderscore;
 
 /**
@@ -205,9 +206,8 @@ class GfmEmphasisUnderscoreTest extends ParserTestBase
      * defined positively (matching explicit non-word chars) rather than
      * negatively (not matching a-zA-Z0-9), so multibyte UTF-8 bytes — which
      * are not in any ASCII class — are correctly treated as word-like.
-     *
-     * @dataProvider provideMultibyteIntrawordCases
      */
+    #[DataProvider('provideMultibyteIntrawordCases')]
     public function testIntrawordUnderscoreInMultibyteText(string $input)
     {
         $this->P->addMode('gfm_emphasis_underscore', new GfmEmphasisUnderscore());

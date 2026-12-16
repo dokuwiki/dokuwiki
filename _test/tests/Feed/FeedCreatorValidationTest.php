@@ -2,13 +2,12 @@
 
 namespace dokuwiki\test\Feed;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Feed\FeedCreator;
 use dokuwiki\Feed\FeedCreatorOptions;
 use dokuwiki\HTTP\DokuHTTPClient;
 
-/**
- * @group internet
- */
+#[Group('internet')]
 class FeedCreatorValidationTest extends \DokuWikiTest
 {
 

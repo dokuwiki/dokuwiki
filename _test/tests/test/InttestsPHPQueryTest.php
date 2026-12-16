@@ -1,8 +1,8 @@
 <?php
 
-/**
- * @group integration
- */
+use PHPUnit\Framework\Attributes\Group;
+
+#[Group('integration')]
 class InttestsPHPQueryTest extends DokuWikiTest {
     /**
      * Execute the simplest possible request and check the

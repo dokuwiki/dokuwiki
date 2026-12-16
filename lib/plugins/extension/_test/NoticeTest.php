@@ -2,16 +2,16 @@
 
 namespace dokuwiki\plugin\extension\test;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\plugin\extension\Extension;
 use dokuwiki\plugin\extension\Notice;
 use DokuWikiTest;
 
 /**
  * Tests for the notice generation of the extension plugin
- *
- * @group plugin_extension
- * @group plugins
  */
+#[Group('plugin_extension')]
+#[Group('plugins')]
 class NoticeTest extends DokuWikiTest
 {
     protected $pluginsEnabled = ['extension'];

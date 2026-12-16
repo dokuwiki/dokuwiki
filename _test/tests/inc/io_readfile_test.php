@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Depends;
+
 class io_readfile_test extends DokuWikiTest {
 
     /*
@@ -34,9 +36,7 @@ class io_readfile_test extends DokuWikiTest {
         $this->assertEquals(false, io_readFile(__DIR__.'/io_readfile/nope.txt'));
     }
 
-    /**
-     * @depends test_ext_zlib
-     */
+    #[Depends('test_ext_zlib')]
     function test_gzfiles(){
         $this->assertEquals("The\012Test\012", io_readFile(__DIR__.'/io_readfile/test.txt.gz'));
         $this->assertEquals("The\015\012Test\015\012", io_readFile(__DIR__.'/io_readfile/test.txt.gz', false));
@@ -44,9 +44,7 @@ class io_readfile_test extends DokuWikiTest {
         $this->assertEquals(false, io_readFile(__DIR__.'/io_readfile/corrupt.txt.gz'));
     }
 
-    /**
-     * @depends test_ext_bz2
-     */
+    #[Depends('test_ext_bz2')]
     function test_bzfiles(){
         $this->assertEquals("The\012Test\012", io_readFile(__DIR__.'/io_readfile/test.txt.bz2'));
         $this->assertEquals("The\015\012Test\015\012", io_readFile(__DIR__.'/io_readfile/test.txt.bz2', false));

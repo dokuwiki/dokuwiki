@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Depends;
+
 class io_getSizeFile_test extends DokuWikiTest {
 
     /*
@@ -34,9 +36,7 @@ class io_getSizeFile_test extends DokuWikiTest {
         $this->assertEquals(54, io_getSizeFile($plain_mb));
     }
 
-    /**
-     * @depends test_ext_zlib
-     */
+    #[Depends('test_ext_zlib')]
     function test_gzfiles(){
         $this->assertEquals(11, io_getSizeFile(__DIR__.'/io_readfile/test.txt.gz'));
         $this->assertEquals(0, io_getSizeFile(__DIR__.'/io_readfile/nope.txt.gz'));
@@ -46,9 +46,7 @@ class io_getSizeFile_test extends DokuWikiTest {
         $this->assertEquals(54, io_getSizeFile($gz_mb));
     }
 
-    /**
-     * @depends test_ext_bz2
-     */
+    #[Depends('test_ext_bz2')]
     function test_bzfiles(){
 
         $this->assertEquals(11, io_getSizeFile(__DIR__.'/io_readfile/test.txt.bz2'));

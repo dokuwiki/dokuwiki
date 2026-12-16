@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class common_clientIP_test extends DokuWikiTest {
 
     /**
@@ -81,8 +83,6 @@ class common_clientIP_test extends DokuWikiTest {
     /**
      * Test clientIP() with IPv6 addresses.
      *
-     * @dataProvider client_ip_all_provider
-     *
      * @param string $remoteAddr   The TCP/IP remote IP address.
      * @param bool   $useRealIp    True if using the X-Real-IP header is enabled in the config.
      * @param string $realIp       The X-Real-IP header.
@@ -92,6 +92,7 @@ class common_clientIP_test extends DokuWikiTest {
      *
      * @return void
      */
+    #[DataProvider('client_ip_all_provider')]
     public function test_client_ip_v4(string $remoteAddr, bool $useRealIp, string $realIp, string $forwardedFor, bool $single, string $expected) : void {
         global $conf;
 
@@ -117,8 +118,6 @@ class common_clientIP_test extends DokuWikiTest {
     /**
      * Test clientIP() with IPv6 addresses.
      *
-     * @dataProvider client_ip_all_provider
-     *
      * @param string $remoteAddr   The TCP/IP remote IP address.
      * @param bool   $useRealIp    True if using the X-Real-IP header is enabled in the config.
      * @param string $realIp       The X-Real-IP header.
@@ -128,6 +127,7 @@ class common_clientIP_test extends DokuWikiTest {
      *
      * @return void
      */
+    #[DataProvider('client_ip_all_provider')]
     public function test_client_ip_v6(string $remoteAddr, bool $useRealIp, string $realIp, string $forwardedFor, bool $single, string $expected) : void {
         global $conf;
 

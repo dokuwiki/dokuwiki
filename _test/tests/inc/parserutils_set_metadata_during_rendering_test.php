@@ -1,5 +1,8 @@
 <?php
 
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+
 class parserutils_set_metadata_during_rendering_test extends DokuWikiTest
 {
     // the id used for this test case
@@ -11,10 +14,9 @@ class parserutils_set_metadata_during_rendering_test extends DokuWikiTest
 
     /**
      * the actual test
-     *
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[PreserveGlobalState(false)]
+    #[RunInSeparateProcess]
     public function test_p_set_metadata_during_rendering()
     {
         global $EVENT_HANDLER;

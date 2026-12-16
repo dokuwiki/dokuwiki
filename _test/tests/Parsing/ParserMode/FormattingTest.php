@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Parsing\ParserMode;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Parsing\ParserMode\Deleted;
 use dokuwiki\Parsing\ParserMode\Emphasis;
 use dokuwiki\Parsing\ParserMode\Externallink;
@@ -252,14 +253,7 @@ class FormattingTest extends ParserTestBase
         $this->assertCalls($calls, $this->H->calls);
     }
 
-    /**
-     * @dataProvider provideParagraphBoundaryModes
-     *
-     * Formatting delimiters must not match across a blank line. An unclosed
-     * delimiter followed by a blank line and then an unrelated delimiter
-     * further down must stay literal — otherwise the lexer greedily swallows
-     * the paragraph break.
-     */
+    #[DataProvider('provideParagraphBoundaryModes')]
     public function testDelimitersDoNotSpanParagraphBoundary(
         string $modeName,
         $mode,
@@ -304,13 +298,7 @@ class FormattingTest extends ParserTestBase
         );
     }
 
-    /**
-     * @dataProvider provideFlankingCases
-     *
-     * Flanking rules (simplified): an opening delimiter must be followed by
-     * a non-whitespace character, and a closing delimiter must be preceded
-     * by one. Empty delimiter pairs stay literal.
-     */
+    #[DataProvider('provideFlankingCases')]
     public function testFlankingRejectsInvalidDelimiters(
         string $modeName,
         $mode,
@@ -370,9 +358,8 @@ class FormattingTest extends ParserTestBase
      * rejects the first candidate (its only potential closer is preceded
      * by whitespace, or is the very opener of the valid span) without
      * blocking the second.
-     *
-     * @dataProvider provideRejectedOpenerBeforeValidSpan
      */
+    #[DataProvider('provideRejectedOpenerBeforeValidSpan')]
     public function testRejectedOpenerBeforeValidSpanStaysLiteral(
         string $modeName,
         $mode,

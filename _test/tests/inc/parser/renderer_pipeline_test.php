@@ -16,6 +16,7 @@ class renderer_pipeline_test extends DokuWikiTest
         $ID = 'wiki:syntax';
 
         $html = p_wiki_xhtml('wiki:syntax');
+        $this->assertIsString($html);
         $this->assertNotEmpty($html, 'wiki:syntax must render to non-empty HTML');
 
         // DOMWrap needs a single root; wrap in a container.

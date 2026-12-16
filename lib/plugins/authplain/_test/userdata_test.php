@@ -1,12 +1,13 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
+
 /**
  * Class userdata_test
  *
  * Test group retrieval
- *
- * @group plugins
  */
+#[Group('plugins')]
 class userdata_test extends DokuWikiTest
 {
     /** @var  auth_plugin_authplain */

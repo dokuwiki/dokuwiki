@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\TestCase;
+use dokuwiki\Input\Input;
 use dokuwiki\Extension\PluginController;
 use dokuwiki\Extension\Event;
 use dokuwiki\Extension\EventHandler;
@@ -8,10 +10,8 @@ use dokuwiki\Search\Indexer;
 
 /**
  * Helper class to provide basic functionality for tests
- *
- * @uses PHPUnit_Framework_TestCase and thus PHPUnit 5.7+ is required
  */
-abstract class DokuWikiTest extends PHPUnit\Framework\TestCase
+abstract class DokuWikiTest extends TestCase
 {
     /**
      * tests can override this
@@ -145,7 +145,7 @@ abstract class DokuWikiTest extends PHPUnit\Framework\TestCase
         Event::createAndTrigger('INIT_LANG_LOAD', $local, 'init_lang', true);
 
         global $INPUT;
-        $INPUT = new \dokuwiki\Input\Input();
+        $INPUT = new Input();
     }
 
     /**

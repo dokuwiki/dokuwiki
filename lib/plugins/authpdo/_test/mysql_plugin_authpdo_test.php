@@ -1,11 +1,14 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
  * mysql tests for the authpdo plugin
- *
- * @group plugin_authpdo
- * @group plugins
  */
+#[Group('plugin_authpdo')]
+#[Group('plugins')]
 class mysql_plugin_authpdo_test extends DokuWikiTest {
 
     protected static $driver = 'mysql';
@@ -74,6 +77,7 @@ class mysql_plugin_authpdo_test extends DokuWikiTest {
      * remove the database
      */
     protected function dropDatabase() {
+        if (!$this->host) return; // not configured, nothing was created
         $pdo = new PDO(
             static::$driver . ":host={$this->host};port={$this->port}", $this->user, $this->pass,
             array(
@@ -278,12 +282,12 @@ class mysql_plugin_authpdo_test extends DokuWikiTest {
     /**
      * This triggers all the tests based on the dumps and configurations
      *
-     * @dataProvider data_provider
-     * @depends      test_requirements
      * @param string $dbname Name of the database to use
      * @param string $dump The path to the dump file to import
      * @param array|string $data config and test user setup. When a string is passed, test is skipped with that msg
      */
+    #[Depends('test_requirements')]
+    #[DataProvider('data_provider')]
     public function test_database($dbname, $dump, $data){
         global $conf;
 

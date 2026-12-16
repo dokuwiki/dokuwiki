@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class init_clean_id_test extends DokuWikiTest
 {
 
@@ -108,7 +110,6 @@ class init_clean_id_test extends DokuWikiTest
     }
 
     /**
-     * @dataProvider provideTestData
      * @param string $input
      * @param string $expected
      * @param bool $ascii
@@ -116,6 +117,7 @@ class init_clean_id_test extends DokuWikiTest
      * @param int $deaccent
      * @param int $useslash
      */
+    #[DataProvider('provideTestData')]
     function testCleanId($input, $expected, $ascii, $sepchar, $deaccent, $useslash)
     {
         // set dokuwiki defaults

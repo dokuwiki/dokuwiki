@@ -1,5 +1,6 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\HTTP\HTTPClient;
 
 /**
@@ -24,9 +25,7 @@ class TestMailer extends Mailer {
 
 }
 
-/**
- * @group mailer_class
- */
+#[Group('mailer_class')]
 class mailer_test extends DokuWikiTest {
 
 
@@ -210,9 +209,7 @@ class mailer_test extends DokuWikiTest {
         $this->assertEquals(0, preg_match('/(^|\n)To: (\n|$)/', $header), 'To found in headers.');
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     function test_lint(){
         // prepare a simple multipart message
         $mail = new TestMailer();

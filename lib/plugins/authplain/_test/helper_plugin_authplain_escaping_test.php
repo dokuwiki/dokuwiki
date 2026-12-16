@@ -1,5 +1,8 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
  * These tests are designed to test the capacity of pluginauth to handle
  * correct escaping of colon field delimiters and backslashes in user content.
@@ -7,12 +10,11 @@
  * (Note that these tests set some Real Names, etc. that are may not be
  * valid in the broader dokuwiki context, but the tests ensure that
  * authplain won't get unexpectedly surprised.)
- *
- * @group plugin_authplain
- * @group auth_plugins
- * @group plugins
- * @group bundled_plugins
  */
+#[Group('plugin_authplain')]
+#[Group('auth_plugins')]
+#[Group('plugins')]
+#[Group('bundled_plugins')]
 class helper_plugin_authplain_escaping_test extends DokuWikiTest {
 
     protected $pluginsEnabled = array('authplain');
@@ -113,8 +115,8 @@ class helper_plugin_authplain_escaping_test extends DokuWikiTest {
      *
      * @param string $attacker username containing a regex metacharacter
      * @param string $sibling  account an unescaped pattern would also match
-     * @dataProvider provideRegexMetacharacterUsers
      */
+    #[DataProvider('provideRegexMetacharacterUsers')]
     public function testModifyUserRegexMetacharacter($attacker, $sibling)
     {
         $this->auth->createUser($attacker, "password", "Attacker", "a@example.com");
@@ -179,8 +181,8 @@ class helper_plugin_authplain_escaping_test extends DokuWikiTest {
     /**
      * @param string $input
      * @param string $expected
-     * @dataProvider provideCleaning
      */
+    #[DataProvider('provideCleaning')]
     public function testCleaning($input, $expected)
     {
         $this->assertEquals($expected, $this->auth->cleanUser($input));

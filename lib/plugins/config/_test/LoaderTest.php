@@ -2,15 +2,14 @@
 
 namespace dokuwiki\plugin\config\test;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\plugin\config\core\ConfigParser;
 use dokuwiki\plugin\config\core\Loader;
 
-/**
- * @group plugin_config
- * @group admin_plugins
- * @group plugins
- * @group bundled_plugins
- */
+#[Group('plugin_config')]
+#[Group('admin_plugins')]
+#[Group('plugins')]
+#[Group('bundled_plugins')]
 class LoaderTest extends \DokuWikiTest {
 
     protected $pluginsEnabled = ['testing'];

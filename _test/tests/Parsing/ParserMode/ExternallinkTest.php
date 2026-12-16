@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Parsing\ParserMode;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Parsing\ParserMode\Externallink;
 use dokuwiki\Parsing\ParserMode\Internallink;
 
@@ -11,9 +12,8 @@ use dokuwiki\Parsing\ParserMode\Internallink;
  * Covers the classic DokuWiki autolink behavior (bare URLs, www./ftp. shortcuts, IPv4/IPv6,
  * scheme allow-listing), the Markdown angle-bracket autolink form (CommonMark §6.5), and the
  * GFM autolink extension trim step (paren balancing, trailing entity-ref decoding).
- *
- * @group parser_links
  */
+#[Group('parser_links')]
 class ExternallinkTest extends ParserTestBase
 {
     public function setUp(): void

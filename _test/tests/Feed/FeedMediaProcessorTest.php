@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Feed;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Feed\FeedMediaProcessor;
 use DOMWrap\Document;
 
@@ -34,9 +35,7 @@ class FeedMediaProcessorTest extends \DokuWikiTest
     }
 
 
-    /**
-     * @dataProvider provideData
-     */
+    #[DataProvider('provideData')]
     public function testProcessing($data, $expectedMtime, $expectedAuthor, $expectedSummary)
     {
         global $conf;

@@ -1,5 +1,6 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Cache\CacheRenderer;
 
 /**
@@ -35,9 +36,8 @@ class cache_use_test extends DokuWikiTest {
     /**
      * In all the following tests the cache should not be usable
      * as such, they are meaningless if test_use didn't pass.
-     *
-     * @group flaky
      */
+    #[Group('flaky')]
     function test_purge() {
         /* @var Input $INPUT */
         global $INPUT;
@@ -47,18 +47,14 @@ class cache_use_test extends DokuWikiTest {
         $this->assertNotEmpty($this->cache->depends['purge']);
     }
 
-    /**
-     * @group flaky
-     */
+    #[Group('flaky')]
     function test_filedependency() {
         // give the dependent src file the same mtime as the cache
         touch($this->cache->file, filemtime($this->cache->cache));
         $this->assertFalse($this->cache->useCache());
     }
 
-    /**
-     * @group flaky
-     */
+    #[Group('flaky')]
     function test_age() {
         // need to age both our source file & the cache
         $age = 10;
@@ -70,9 +66,7 @@ class cache_use_test extends DokuWikiTest {
         $this->assertFalse($this->cache->useCache(array('age' => $age)));
     }
 
-    /**
-     * @group flaky
-     */
+    #[Group('flaky')]
     function test_confnocaching() {
         global $conf;
         $conf['cachetime'] = -1;   // disables renderer caching

@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Parsing;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Parsing\Handler;
 use dokuwiki\Parsing\ModeRegistry;
 use dokuwiki\Parsing\Parser;
@@ -414,9 +415,8 @@ class ModeRegistryTest extends \DokuWikiTest
      * Add new mode-gating rules to {@see provideModeLoadingCases} — each
      * entry lists the four syntax settings and whether the mode should be
      * loaded there.
-     *
-     * @dataProvider provideModeLoadingCases
      */
+    #[DataProvider('provideModeLoadingCases')]
     function testModeLoadingBySyntax(string $mode, string $syntax, bool $shouldLoad): void
     {
         $modeNames = array_column((new ModeRegistry($syntax))->getModes(), 'mode');

@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class common_php_to_byte_test extends DokuWikiTest {
 
 
@@ -23,10 +25,10 @@ class common_php_to_byte_test extends DokuWikiTest {
     }
 
     /**
-     * @dataProvider data
      * @param string $value
      * @param int $bytes
      */
+    #[DataProvider('data')]
     public function test_undefined($value, $bytes) {
         $this->assertSame($bytes, php_to_byte($value));
     }

@@ -2,6 +2,9 @@
 
 namespace dokuwiki\test\Action;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use dokuwiki\ActionRouter;
+use dokuwiki\Action\AbstractAction;
 use dokuwiki\Action\AbstractAclAction;
 use dokuwiki\Action\AbstractUserAction;
 use dokuwiki\Action\Exception\ActionAclRequiredException;
@@ -72,18 +75,18 @@ class ActionTest extends \DokuWikiTest
     }
 
     /**
-     * @dataProvider dataProvider
      * @param $name
      * @param $expected
      * @param $info
      */
+    #[DataProvider('dataProvider')]
     public function testMinimumPermissions($name, $expected, $info)
     {
         global $INFO;
         $INFO = $info;
 
         $classname = 'dokuwiki\\Action\\' . $name;
-        /** @var \dokuwiki\Action\AbstractAction $class */
+        /** @var AbstractAction $class */
         $class = new $classname();
 
         $this->assertSame($expected, $class->minimumPermission());
@@ -92,16 +95,16 @@ class ActionTest extends \DokuWikiTest
     /**
      * All actions should handle the disableactions setting
      *
-     * @dataProvider dataProvider
      * @param $name
      */
+    #[DataProvider('dataProvider')]
     public function testBaseClassActionOkPermission($name)
     {
         $this->assertTrue(true); // mark as not risky
         if ($name == 'Show') return; // disabling show does not work
 
         $classname = 'dokuwiki\\Action\\' . $name;
-        /** @var \dokuwiki\Action\AbstractAction $class */
+        /** @var AbstractAction $class */
         $class = new $classname();
 
         global $conf;
@@ -115,7 +118,7 @@ class ActionTest extends \DokuWikiTest
         $INFO = ['exists' => false, 'perm' => auth_quickaclcheck($ID)];
 
         try {
-            \dokuwiki\ActionRouter::getInstance(true)->checkAction($class);
+            ActionRouter::getInstance(true)->checkAction($class);
         } catch (\Exception $e) {
             $this->assertNotSame(ActionDisabledException::class, get_class($e));
         }
@@ -123,7 +126,7 @@ class ActionTest extends \DokuWikiTest
         $conf['disableactions'] = $class->getActionName();
 
         try {
-            \dokuwiki\ActionRouter::getInstance(true)->checkAction($class);
+            ActionRouter::getInstance(true)->checkAction($class);
         } catch (\Exception $e) {
             $this->assertSame(ActionDisabledException::class, get_class($e), $e);
         }
@@ -134,7 +137,7 @@ class ActionTest extends \DokuWikiTest
      */
     public function testLoadActionAcceptedNames()
     {
-        $router = \dokuwiki\ActionRouter::getInstance(true);
+        $router = ActionRouter::getInstance(true);
 
         $this->assertInstanceOf(Media::class, $router->loadAction('media'));
         $this->assertInstanceOf(ProfileDelete::class, $router->loadAction('profile_delete'));
@@ -169,25 +172,25 @@ class ActionTest extends \DokuWikiTest
     /**
      * A disabled action may not be reached by spelling its name differently
      *
-     * @dataProvider invalidNameProvider
      * @param string $name the requested action name
      */
+    #[DataProvider('invalidNameProvider')]
     public function testLoadActionRejectedNames($name)
     {
         $this->expectException(NoActionException::class);
-        \dokuwiki\ActionRouter::getInstance(true)->loadAction($name);
+        ActionRouter::getInstance(true)->loadAction($name);
     }
 
     /**
      * Actions inheriting from AbstractAclAction should have an ACL enabled check
      *
-     * @dataProvider dataProvider
      * @param $name
      */
+    #[DataProvider('dataProvider')]
     public function testBaseClassAclPermission($name)
     {
         $classname = 'dokuwiki\\Action\\' . $name;
-        /** @var \dokuwiki\Action\AbstractAction $class */
+        /** @var AbstractAction $class */
         $class = new $classname();
         $this->assertTrue(true); // mark as not risky
         if (!is_a($class, AbstractAclAction::class)) return;
@@ -214,13 +217,13 @@ class ActionTest extends \DokuWikiTest
     /**
      * Actions inheriting from AbstractUserAction should have user check
      *
-     * @dataProvider dataProvider
      * @param $name
      */
+    #[DataProvider('dataProvider')]
     public function testBaseClassUserPermission($name)
     {
         $classname = 'dokuwiki\\Action\\' . $name;
-        /** @var \dokuwiki\Action\AbstractAction $class */
+        /** @var AbstractAction $class */
         $class = new $classname();
         $this->assertTrue(true); // mark as not risky
         if (!is_a($class, AbstractUserAction::class)) return;

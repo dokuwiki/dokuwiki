@@ -1,10 +1,10 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class init_noNS_test extends DokuWikiTest {
 
-    /**
-     * @dataProvider noNSProvider
-     */
+    #[DataProvider('noNSProvider')]
     public function test_noNS($input, $expected)
     {
         global $conf;
@@ -23,9 +23,7 @@ class init_noNS_test extends DokuWikiTest {
         ];
     }
 
-    /**
-     * @dataProvider noNSorNSProvider
-     */
+    #[DataProvider('noNSorNSProvider')]
     public function test_noNSorNS($input, $expected)
     {
         global $conf;

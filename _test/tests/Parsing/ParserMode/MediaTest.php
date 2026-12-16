@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Parsing\ParserMode;
 
+use PHPUnit\Framework\Attributes\Group;
 use Doku_Renderer_xhtml;
 use dokuwiki\Parsing\ParserMode\Media;
 
@@ -11,9 +12,9 @@ use dokuwiki\Parsing\ParserMode\Media;
  * Covers the parser-level dispatch (internalmedia/externalmedia calls with the right argument tuple),
  * audio/video rendering through the XHTML renderer, and various title / alignment / cache flag cases.
  *
- * @group parser_media
  * @author  Michael Große <grosse@cosmocode.de>
 */
+#[Group('parser_media')]
 class MediaTest extends ParserTestBase
 {
     function testInternal() {

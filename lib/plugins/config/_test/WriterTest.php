@@ -1,15 +1,14 @@
 <?php
 
 namespace dokuwiki\plugin\config\test;
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\plugin\config\core\Setting\SettingString;
 use dokuwiki\plugin\config\core\Writer;
 
-/**
- * @group plugin_config
- * @group admin_plugins
- * @group plugins
- * @group bundled_plugins
- */
+#[Group('plugin_config')]
+#[Group('admin_plugins')]
+#[Group('plugins')]
+#[Group('bundled_plugins')]
 class WriterTest extends \DokuWikiTest {
 
     public function testSave() {

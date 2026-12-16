@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Utf8\Sort;
 
 /**
@@ -209,12 +211,12 @@ class sort_with_collator_test extends DokuWikiTest
     }
 
     /**
-     * @depends      testIntlExtensionAvailability
-     * @dataProvider provideWordPairs
      * @param string $lang
      * @param string $word1
      * @param string $word2
      */
+    #[Depends('testIntlExtensionAvailability')]
+    #[DataProvider('provideWordPairs')]
     public function testStrcmp($lang, $word1, $word2)
     {
         global $conf;
@@ -224,11 +226,11 @@ class sort_with_collator_test extends DokuWikiTest
     }
 
     /**
-     * @dataProvider provideSortedCharList
-     * @depends      testIntlExtensionAvailability
      * @param string $lang
      * @param string $list
      */
+    #[Depends('testIntlExtensionAvailability')]
+    #[DataProvider('provideSortedCharList')]
     public function testSort($lang, $list)
     {
         global $conf;
@@ -242,11 +244,11 @@ class sort_with_collator_test extends DokuWikiTest
     }
 
     /**
-     * @dataProvider provideSortedCharList
-     * @depends      testIntlExtensionAvailability
      * @param string $lang
      * @param string $list
      */
+    #[Depends('testIntlExtensionAvailability')]
+    #[DataProvider('provideSortedCharList')]
     public function testKSort($lang, $list)
     {
         global $conf;
@@ -261,11 +263,11 @@ class sort_with_collator_test extends DokuWikiTest
     }
 
     /**
-     * @dataProvider provideSortedCharList
-     * @depends      testIntlExtensionAvailability
      * @param string $lang
      * @param string $list
      */
+    #[Depends('testIntlExtensionAvailability')]
+    #[DataProvider('provideSortedCharList')]
     public function testASort($lang, $list)
     {
         global $conf;
@@ -283,11 +285,11 @@ class sort_with_collator_test extends DokuWikiTest
     }
 
     /**
-     * @dataProvider provideSortedCharList
-     * @depends      testIntlExtensionAvailability
      * @param string $lang
      * @param string $list
      */
+    #[Depends('testIntlExtensionAvailability')]
+    #[DataProvider('provideSortedCharList')]
     public function testASortFnUrl($lang, $list)
     {
         global $conf;
@@ -306,11 +308,11 @@ class sort_with_collator_test extends DokuWikiTest
     }
 
     /**
-     * @dataProvider provideSortedCharList
-     * @depends      testIntlExtensionAvailability
      * @param string $lang
      * @param string $list
      */
+    #[Depends('testIntlExtensionAvailability')]
+    #[DataProvider('provideSortedCharList')]
     public function testASortFnSafe($lang, $list)
     {
         global $conf;
@@ -332,11 +334,11 @@ class sort_with_collator_test extends DokuWikiTest
     }
 
     /**
-     * @dataProvider provideSortedCharList
-     * @depends      testIntlExtensionAvailability
      * @param string $lang
      * @param string $list
      */
+    #[Depends('testIntlExtensionAvailability')]
+    #[DataProvider('provideSortedCharList')]
     public function testASortFnUtf8($lang, $list)
     {
         global $conf;

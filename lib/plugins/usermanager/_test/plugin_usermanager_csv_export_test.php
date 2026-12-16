@@ -1,13 +1,13 @@
 <?php
 
-/**
- * @group plugin_usermanager
- * @group admin_plugins
- * @group plugins
- * @group bundled_plugins
- */
+use PHPUnit\Framework\Attributes\Group;
+
 require_once(dirname(__FILE__).'/mocks.class.php');
 
+#[Group('plugin_usermanager')]
+#[Group('admin_plugins')]
+#[Group('plugins')]
+#[Group('bundled_plugins')]
 class plugin_usermanager_csv_export_test extends DokuWikiTest {
 
     protected  $usermanager;

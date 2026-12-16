@@ -2,14 +2,14 @@
 
 namespace dokuwiki\plugin\config\test\Setting;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\plugin\config\core\Setting\Setting;
 
-/**
- * @group plugin_config
- * @group admin_plugins
- * @group plugins
- * @group bundled_plugins
- */
+#[Group('plugin_config')]
+#[Group('admin_plugins')]
+#[Group('plugins')]
+#[Group('bundled_plugins')]
 class SettingTest extends AbstractSettingTestCase {
 
     /**
@@ -29,8 +29,8 @@ class SettingTest extends AbstractSettingTestCase {
      *
      * @param mixed $in The value to initialize the setting with
      * @param string $out The expected output (for conf[test])
-     * @dataProvider dataOut
      */
+    #[DataProvider('dataOut')]
     public function testOut($in, $out) {
         /** @var Setting $setting */
         $setting = new $this->class('test');
@@ -55,11 +55,11 @@ class SettingTest extends AbstractSettingTestCase {
     /**
      * Check if shouldBeSaved works as expected
      *
-     * @dataProvider dataShouldBeSaved
      * @param mixed $default The default value
      * @param mixed $local The current local value
      * @param bool $expect The expected outcome
      */
+    #[DataProvider('dataShouldBeSaved')]
     public function testShouldBeSaved($default, $local, $expect) {
         /** @var Setting $setting */
         $setting = new $this->class('test');

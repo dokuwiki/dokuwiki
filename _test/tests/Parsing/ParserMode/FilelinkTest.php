@@ -2,13 +2,13 @@
 
 namespace dokuwiki\test\Parsing\ParserMode;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Parsing\ParserMode\Filelink;
 
 /**
  * Tests for the {@see Filelink} parser mode: bare `file://...` URLs.
- *
- * @group parser_links
  */
+#[Group('parser_links')]
 class FilelinkTest extends ParserTestBase
 {
     function testFileLink() {

@@ -1,8 +1,9 @@
 <?php
 
-/**
- * @group integration
- */
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Depends;
+
+#[Group('integration')]
 class InttestsGlobalsTest extends DokuWikiTest {
 
     /**
@@ -26,9 +27,7 @@ class InttestsGlobalsTest extends DokuWikiTest {
         $request->execute();
     }
 
-    /**
-     * @depends testFirstRun
-     */
+    #[Depends('testFirstRun')]
     function testSecondRun() {
         global $EVENT_HANDLER;
 

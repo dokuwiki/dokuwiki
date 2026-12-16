@@ -1,5 +1,10 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Small;
+
+// small: test_edgecase2 (replacement line == search line) must not time out
+#[Small]
 class io_replaceinfile_test extends DokuWikiTest {
 
     protected $contents = "The\012Delete\012Delete\012Delete01\012Delete02\012Delete\012DeleteX\012Test\012";
@@ -48,16 +53,12 @@ class io_replaceinfile_test extends DokuWikiTest {
     }
 
 
-    /**
-     * @depends test_ext_zlib
-     */
+    #[Depends('test_ext_zlib')]
     function test_gzwrite(){
         $this->_write(TMP_DIR.'/test.txt.gz');
     }
 
-    /**
-     * @depends test_ext_bz2
-     */
+    #[Depends('test_ext_bz2')]
     function test_bzwrite(){
         $this->_write(TMP_DIR.'/test.txt.bz2');
     }
@@ -75,8 +76,6 @@ class io_replaceinfile_test extends DokuWikiTest {
     }
     /**
      * Test with replace all where replacement line == search line - must not timeout
-     *
-     * @small
      */
     function test_edgecase2() {
         $file = TMP_DIR.'/test.txt';

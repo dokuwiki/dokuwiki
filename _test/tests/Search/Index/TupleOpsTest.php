@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Search\Index;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Search\Index\TupleOps;
 
 class TupleOpsTest extends \DokuWikiTest
@@ -42,9 +43,7 @@ class TupleOpsTest extends \DokuWikiTest
         ];
     }
 
-    /**
-     * @dataProvider provideUpdateTuple
-     */
+    #[DataProvider('provideUpdateTuple')]
     public function testUpdateTuple($record, $key, $count, $expect)
     {
         $result = TupleOps::updateTuple($record, $key, $count);
@@ -67,9 +66,7 @@ class TupleOpsTest extends \DokuWikiTest
         ];
     }
 
-    /**
-     * @dataProvider provideAggregateTupleCounts
-     */
+    #[DataProvider('provideAggregateTupleCounts')]
     public function testAggregateTupleCounts($record, $expected)
     {
         $result = TupleOps::aggregateTupleCounts($record);
@@ -115,9 +112,7 @@ class TupleOpsTest extends \DokuWikiTest
         ];
     }
 
-    /**
-     * @dataProvider provideParseTuples
-     */
+    #[DataProvider('provideParseTuples')]
     public function testParseTuples($record, $keys, $expect)
     {
         $result = TupleOps::parseTuples($record, $keys);

@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Subscriptions;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Subscriptions\SubscriberRegexBuilder;
 use DokuWikiTest;
 
@@ -28,9 +29,7 @@ class SubscriberRegexBuilderTest extends DokuWikiTest
         ];
     }
 
-    /**
-     * @dataProvider regexTestdataProvider
-     */
+    #[DataProvider('regexTestdataProvider')]
     public function testRegexp($user, $style, $inputData, $expectedNumResults)
     {
         // data to test against

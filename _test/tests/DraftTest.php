@@ -2,13 +2,13 @@
 
 namespace dokuwiki\test;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Draft;
 
 /**
  * Tests for the draft handling of edit sessions
- *
- * @group draft
  */
+#[Group('draft')]
 class DraftTest extends \DokuWikiTest
 {
     /**

@@ -1,10 +1,13 @@
 <?php
 
+use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
  * Language file tests inspired by the script by schplurtz
  * @link https://www.dokuwiki.org/teams:i18n:translation-check
  */
-class LangTest extends \PHPUnit\Framework\TestCase
+class LangTest extends TestCase
 {
     /**
      * returen all languages except english
@@ -104,8 +107,8 @@ class LangTest extends \PHPUnit\Framework\TestCase
      * @param string $code language code of the foreign file
      * @param string $file the base file name the foreign keys came from
      * @param string $prefix sub key that is currently checked (used in recursion)
-     * @dataProvider provideLanguageFiles
      */
+    #[DataProvider('provideLanguageFiles')]
     public function testObsolete($english, $foreign, $code, $file, $prefix = '')
     {
         $this->assertGreaterThan(0, count($foreign), "$file exists but has no translations");
@@ -129,8 +132,8 @@ class LangTest extends \PHPUnit\Framework\TestCase
      * @param string $code language code of the foreign file
      * @param string $file the base file name the foreign keys came from
      * @param string $prefix sub key that is currently checked (used in recursion)
-     * @dataProvider provideLanguageFiles
      */
+    #[DataProvider('provideLanguageFiles')]
     public function testPlaceholders($english, $foreign, $code, $file, $prefix = '')
     {
         //var_dump($english, $foreign, $code, $file, $foreign);die();
@@ -230,8 +233,8 @@ class LangTest extends \PHPUnit\Framework\TestCase
      *
      * @param string $input
      * @param array $expected
-     * @dataProvider providePlaceholders
      */
+    #[DataProvider('providePlaceholders')]
     public function testParsePlaceholders($input, $expected)
     {
         $this->assertEquals($expected, $this->parsePlaceholders($input));

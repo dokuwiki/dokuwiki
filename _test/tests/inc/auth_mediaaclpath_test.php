@@ -1,5 +1,6 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\test\mock\AuthPlugin;
 
 /**
@@ -26,9 +27,7 @@ class auth_mediaaclpath_test extends DokuWikiTest
         ];
     }
 
-    /**
-     * @dataProvider provideMediaIds
-     */
+    #[DataProvider('provideMediaIds')]
     public function test_mediaAclPath_transform($id, $expected)
     {
         $this->assertSame($expected, mediaAclPath($id));

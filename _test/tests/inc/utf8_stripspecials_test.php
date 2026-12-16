@@ -1,5 +1,8 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use dokuwiki\Utf8\Clean;
+
 class utf8_stripspecials_test extends DokuWikiTest
 {
 
@@ -28,11 +31,11 @@ class utf8_stripspecials_test extends DokuWikiTest
      * @param string $replacement
      * @param string $additional
      * @param string $expected
-     * @dataProvider provideGivens
      */
+    #[DataProvider('provideGivens')]
     function testGivens($string, $replacement, $additional, $expected)
     {
-        $this->assertEquals($expected, \dokuwiki\Utf8\Clean::stripspecials($string, $replacement, $additional));
+        $this->assertEquals($expected, Clean::stripspecials($string, $replacement, $additional));
     }
 
 }

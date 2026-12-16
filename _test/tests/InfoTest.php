@@ -2,6 +2,9 @@
 
 namespace dokuwiki\test;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use dokuwiki\Info;
+
 class InfoTest extends \DokuWikiTest
 {
 
@@ -47,12 +50,10 @@ class InfoTest extends \DokuWikiTest
         ];
     }
 
-    /**
-     * @dataProvider provideVersions
-     */
+    #[DataProvider('provideVersions')]
     public function testParseVersionString($version, $expected)
     {
-        $this->assertEquals($expected, \dokuwiki\Info::parseVersionString($version));
+        $this->assertEquals($expected, Info::parseVersionString($version));
     }
 
 }

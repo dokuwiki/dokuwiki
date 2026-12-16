@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Treebuilder;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\TreeBuilder\ControlPageBuilder;
 use DokuWikiTest;
 
@@ -104,11 +105,11 @@ class ControlPageBuilderTest extends DokuWikiTest
     }
 
     /**
-     * @dataProvider complexProvider
      * @param int $flags
      * @param array $expected
      * @return void
      */
+    #[DataProvider('complexProvider')]
     public function testComplexParsing(int $flags, array $expected)
     {
         $control = new ControlPageBuilder('foo:complex');

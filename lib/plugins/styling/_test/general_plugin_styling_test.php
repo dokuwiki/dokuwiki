@@ -1,12 +1,12 @@
 <?php
-/**
- * General tests for the styling plugin
- *
- * @group plugin_styling
- * @group plugins
- */
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\MailUtils;
 
+/**
+ * General tests for the styling plugin
+ */
+#[Group('plugin_styling')]
+#[Group('plugins')]
 class general_plugin_styling_test extends DokuWikiTest {
 
     /**

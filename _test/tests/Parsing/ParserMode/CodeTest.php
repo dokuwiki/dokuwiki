@@ -2,13 +2,13 @@
 
 namespace dokuwiki\test\Parsing\ParserMode;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Parsing\ParserMode\Code;
 
 /**
  * Tests to ensure functionality of the <code> syntax tag.
- *
- * @group parser_code
  */
+#[Group('parser_code')]
 class CodeTest extends ParserTestBase
 {
 

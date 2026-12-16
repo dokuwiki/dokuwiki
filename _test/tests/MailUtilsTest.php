@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\MailUtils;
 
 class MailUtilsTest extends \DokuWikiTest
@@ -245,9 +246,7 @@ class MailUtilsTest extends \DokuWikiTest
         ];
     }
 
-    /**
-     * @dataProvider provideAddresses
-     */
+    #[DataProvider('provideAddresses')]
     public function testIsValid(string $input, bool $valid): void
     {
         $this->assertSame($valid, MailUtils::isValid($input));

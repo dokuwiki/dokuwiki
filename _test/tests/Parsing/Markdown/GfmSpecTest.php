@@ -2,6 +2,8 @@
 
 namespace dokuwiki\test\Parsing\Markdown;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
  * Roundtrip tests driven by GFM's spec.txt.
  *
@@ -36,9 +38,7 @@ class GfmSpecTest extends \DokuWikiTest
         }
     }
 
-    /**
-     * @dataProvider specProvider
-     */
+    #[DataProvider('specProvider')]
     public function testExample(string $md, string $expected, ?string $skipReason): void
     {
         if ($skipReason !== null) {

@@ -2,6 +2,8 @@
 
 namespace dokuwiki\plugin\extension\test;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\plugin\extension\Exception;
 use dokuwiki\plugin\extension\Extension;
 use dokuwiki\plugin\extension\Installer;
@@ -9,10 +11,9 @@ use DokuWikiTest;
 
 /**
  * Installer tests for the extension plugin
- *
- * @group plugin_extension
- * @group plugins
  */
+#[Group('plugin_extension')]
+#[Group('plugins')]
 class InstallerTest extends DokuWikiTest
 {
     protected $pluginsEnabled = ['extension'];
@@ -50,10 +51,10 @@ class InstallerTest extends DokuWikiTest
     /**
      * Test finding extensions in given directories
      *
-     * @dataProvider provideFindExtensionsData
      * @param string $dir
      * @param array $expected
      */
+    #[DataProvider('provideFindExtensionsData')]
     public function testFindExtensions($dir, $expected)
     {
         $installer = new Installer();
@@ -94,11 +95,11 @@ class InstallerTest extends DokuWikiTest
     /**
      * A Major.Minor phpmax includes all patch releases of that version (#4812)
      *
-     * @dataProvider provideMaxPhpData
      * @param string $max the phpmax value of the extension
      * @param string $php the PHP version to check against
      * @param bool $expected true if the extension is expected to be compatible
      */
+    #[DataProvider('provideMaxPhpData')]
     public function testEnsurePhpCompatibilityMax($max, $php, $expected)
     {
         $extension = Extension::createFromRemoteData(['plugin' => 'phpmaxtest', 'phpmax' => $max]);

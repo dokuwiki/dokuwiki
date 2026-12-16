@@ -1,10 +1,10 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
+
 class media_get_from_url_test extends DokuWikiTest {
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_cache(){
         global $conf;
         $conf['fetchsize'] = 500*1024; //500kb
@@ -29,9 +29,7 @@ class media_get_from_url_test extends DokuWikiTest {
         unlink($local);
     }
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     public function test_nocache(){
         global $conf;
         $conf['fetchsize'] = 500*1024; //500kb
@@ -40,10 +38,8 @@ class media_get_from_url_test extends DokuWikiTest {
         $this->assertFalse($local);
     }
 
-    /**
-     * @group internet
-     * @group slow
-     */
+    #[Group('internet')]
+    #[Group('slow')]
     public function test_recache(){
         global $conf;
         $conf['fetchsize'] = 500*1024; //500kb

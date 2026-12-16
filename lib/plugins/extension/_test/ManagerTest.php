@@ -2,6 +2,8 @@
 
 namespace dokuwiki\plugin\extension\test;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\plugin\extension\Extension;
 use dokuwiki\plugin\extension\Manager;
 use DokuWikiTest;
@@ -9,10 +11,9 @@ use org\bovigo\vfs\vfsStream;
 
 /**
  * Tests for the Manager class
- *
- * @group plugin_extension
- * @group plugins
  */
+#[Group('plugin_extension')]
+#[Group('plugins')]
 class ManagerTest extends DokuWikiTest
 {
     protected $pluginsEnabled = ['extension'];
@@ -81,10 +82,10 @@ class ManagerTest extends DokuWikiTest
     /**
      * Credentials, query and fragment are removed from URLs
      *
-     * @dataProvider provideCleanURL
      * @param string $url
      * @param string $expected
      */
+    #[DataProvider('provideCleanURL')]
     public function testCleanURL($url, $expected)
     {
         $extension = $this->createMock(Extension::class);

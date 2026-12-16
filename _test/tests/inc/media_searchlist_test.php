@@ -1,5 +1,6 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use DOMWrap\Document;
 
 class media_searchlist_test extends DokuWikiTest
@@ -88,11 +89,11 @@ class media_searchlist_test extends DokuWikiTest
     }
 
     /**
-     * @dataProvider provideSearch
      * @param string $query The query to use
      * @param string[] $expected The expected media IDs in the result HTML
      * @throws Exception
      */
+    #[DataProvider('provideSearch')]
     public function testSearch($query, $expected)
     {
         $result = $this->media_searchlist($query, $this->upload_ns);

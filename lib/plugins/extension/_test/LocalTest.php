@@ -2,16 +2,16 @@
 
 namespace dokuwiki\plugin\extension\test;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\plugin\extension\Extension;
 use dokuwiki\plugin\extension\Local;
 use DokuWikiTest;
 
 /**
  * Tests for the Local class
- *
- * @group plugin_extension
- * @group plugins
  */
+#[Group('plugin_extension')]
+#[Group('plugins')]
 class LocalTest extends DokuWikiTest
 {
 

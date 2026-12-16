@@ -2,6 +2,7 @@
 
 namespace dokuwiki\plugin\usermanager\test;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Remote\AccessDeniedException;
 use dokuwiki\Remote\Api;
 use dokuwiki\Remote\RemoteException;
@@ -9,10 +10,9 @@ use DokuWikiTest;
 
 /**
  * Remote API tests for the usermanager plugin
- *
- * @group plugin_usermanager
- * @group plugins
  */
+#[Group('plugin_usermanager')]
+#[Group('plugins')]
 class RemoteApiTest extends DokuWikiTest
 {
     /** @var  Api */

@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Utf8;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Utf8\Clean;
 
 /**
@@ -28,9 +29,7 @@ class CleanTest extends \DokuWikiTest
         ];
     }
 
-    /**
-     * @dataProvider provideReplaceBadBytes
-     */
+    #[DataProvider('provideReplaceBadBytes')]
     public function testReplaceBadBytes($input, $replace, $expected)
     {
         $this->assertSame($expected, Clean::replaceBadBytes($input, $replace));

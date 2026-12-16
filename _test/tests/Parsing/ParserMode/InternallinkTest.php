@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Parsing\ParserMode;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Parsing\ParserMode\Internallink;
 
 /**
@@ -10,9 +11,8 @@ use dokuwiki\Parsing\ParserMode\Internallink;
  * Covers internal pages, namespaces, section refs, interwiki labels, and the cases where the target
  * dispatches to externallink (URL inside [[ ]]), emaillink (email inside [[ ]]), windowssharelink, or
  * a media payload as the link title.
- *
- * @group parser_links
  */
+#[Group('parser_links')]
 class InternallinkTest extends ParserTestBase
 {
     function testOneChar() {

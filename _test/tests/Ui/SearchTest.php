@@ -2,6 +2,9 @@
 
 namespace dokuwiki\test\Ui;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use dokuwiki\Ui\Search;
+
 class SearchTest extends \DokuWikiTest
 {
 
@@ -143,15 +146,14 @@ class SearchTest extends \DokuWikiTest
     }
 
     /**
-     * @dataProvider dataProvider
-     *
      * @param $inputParsedQuery
      * @param $expectedPageName
      * @param $msg
      */
+    #[DataProvider('dataProvider')]
     function test_simpleshort($inputParsedQuery, $expectedPageName, $msg)
     {
-        $search = new \dokuwiki\Ui\Search([], [], []);
+        $search = new Search([], [], []);
 
         $actualPageName = $search->createPagenameFromQuery($inputParsedQuery);
 

@@ -2,15 +2,15 @@
 
 namespace dokuwiki\test\Parsing\ParserMode;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Parsing\ParserMode\Internallink;
 use dokuwiki\Parsing\ParserMode\Windowssharelink;
 
 /**
  * Tests for the {@see Windowssharelink} parser mode: `\\server\share` UNC paths,
  * both as bare text and as the target of an internal `[[ ]]` link.
- *
- * @group parser_links
  */
+#[Group('parser_links')]
 class WindowssharelinkTest extends ParserTestBase
 {
     function testBare() {

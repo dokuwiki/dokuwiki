@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
+
 require_once(__DIR__ . '/httpclient_mock.php');
 
 class httpclient_http_proxy_test extends DokuWikiTest
@@ -26,9 +28,7 @@ class httpclient_http_proxy_test extends DokuWikiTest
     }
 
 
-    /**
-     * @group internet
-     */
+    #[Group('internet')]
     function testSimpleGet()
     {
         $http = new HTTPMockClient();

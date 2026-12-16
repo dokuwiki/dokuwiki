@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Parsing\ParserMode;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Parsing\ParserMode\GfmBacktickSingle;
 use dokuwiki\Parsing\ParserMode\GfmEmphasis;
 use dokuwiki\Parsing\ParserMode\GfmEscape;
@@ -21,9 +22,8 @@ class GfmEscapeTest extends ParserTestBase
 
     /**
      * Every ASCII punctuation character is escapable per GFM §6.1.
-     *
-     * @dataProvider provideEscapableChars
      */
+    #[DataProvider('provideEscapableChars')]
     function testEscapableAsciiPunctuationProducesLiteral(string $char)
     {
         $this->P->addMode('gfm_escape', new GfmEscape());
@@ -49,9 +49,8 @@ class GfmEscapeTest extends ParserTestBase
      * Backslash before non-ASCII-punctuation stays literal — letters,
      * digits, multibyte chars, spaces, and tabs are not escapable. The
      * pattern simply doesn't match, so the bytes flow through as cdata.
-     *
-     * @dataProvider provideNonEscapableChars
      */
+    #[DataProvider('provideNonEscapableChars')]
     function testNonEscapableCharsKeepBackslash(string $tail)
     {
         $this->P->addMode('gfm_escape', new GfmEscape());
@@ -174,9 +173,8 @@ class GfmEscapeTest extends ParserTestBase
      * or newline must defer to DW's Linebreak mode. GfmEscape would
      * otherwise consume those two bytes first (sort 5 vs Linebreak's 140)
      * and the forced linebreak would never fire.
-     *
-     * @dataProvider provideDwLoadedSyntaxes
      */
+    #[DataProvider('provideDwLoadedSyntaxes')]
     function testDoubleBackslashBeforeNewlineDefersToLinebreakWhenDwLoaded(string $syntax)
     {
         $this->setSyntax($syntax);
@@ -193,9 +191,8 @@ class GfmEscapeTest extends ParserTestBase
     /**
      * Same deferral applies for `\\` before a literal space — the
      * canonical DW forced-linebreak form.
-     *
-     * @dataProvider provideDwLoadedSyntaxes
      */
+    #[DataProvider('provideDwLoadedSyntaxes')]
     function testDoubleBackslashBeforeSpaceDefersToLinebreakWhenDwLoaded(string $syntax)
     {
         $this->setSyntax($syntax);
@@ -215,9 +212,8 @@ class GfmEscapeTest extends ParserTestBase
      * UNC-style paths like `\\\\host\\share` would otherwise become a
      * surprise of literal double-backslashes for a user who typed two
      * GFM-escapes back-to-back.
-     *
-     * @dataProvider provideDwLoadedSyntaxes
      */
+    #[DataProvider('provideDwLoadedSyntaxes')]
     function testMidLineDoubleBackslashStillEscapesWhenDwLoaded(string $syntax)
     {
         $this->setSyntax($syntax);

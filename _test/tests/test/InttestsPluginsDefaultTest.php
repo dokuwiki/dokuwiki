@@ -1,8 +1,8 @@
 <?php
 
-/**
- * @group integration
- */
+use PHPUnit\Framework\Attributes\Group;
+
+#[Group('integration')]
 class InttestsPluginsDefaultTest extends DokuWikiTest {
 
     function testTestingPluginDisabledDefault() {

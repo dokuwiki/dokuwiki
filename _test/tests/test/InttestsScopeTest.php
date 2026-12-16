@@ -1,8 +1,9 @@
 <?php
 
-/**
- * @group integration
- */
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Depends;
+
+#[Group('integration')]
 class InttestsScopeTest extends DokuWikiTest {
 
     public $triggered = false;
@@ -23,9 +24,7 @@ class InttestsScopeTest extends DokuWikiTest {
         $this->assertTrue($this->triggered);
     }
 
-    /**
-     * @depends testFirstRun
-     */
+    #[Depends('testFirstRun')]
     function testSecondRun(){
         global $conf;
         $this->assertFalse(isset($conf['foo']), 'conf setting');

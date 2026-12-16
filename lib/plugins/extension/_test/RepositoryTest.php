@@ -2,6 +2,7 @@
 
 namespace dokuwiki\plugin\extension\test;
 
+use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\plugin\extension\Exception as ExtensionException;
 use dokuwiki\plugin\extension\Repository;
 use DokuWikiTest;
@@ -9,10 +10,9 @@ use PHPUnit\Framework\MockObject\MockObject;
 
 /**
  * Tests for the repository caching of the extension plugin
- *
- * @group plugin_extension
- * @group plugins
  */
+#[Group('plugin_extension')]
+#[Group('plugins')]
 class RepositoryTest extends DokuWikiTest
 {
     protected $pluginsEnabled = ['extension'];

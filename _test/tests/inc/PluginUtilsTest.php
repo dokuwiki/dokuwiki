@@ -1,10 +1,10 @@
 <?php
 
+use PHPUnit\Framework\Attributes\CoversFunction;
+
+#[CoversFunction('plugin_list')]
 class PluginUtilsTest extends DokuWikiTest
 {
-    /**
-     * @covers ::plugin_list()
-     */
     public function test_cache_cleaning_cleanToUnclean()
     {
         $expectedListOfPlugins = [

@@ -1,10 +1,13 @@
 <?php
 
+use PHPUnit\Framework\Attributes\Group;
+use dokuwiki\HTTP\DokuHTTPClient;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 /**
  * Check some page output for validity
- *
- * @group internet
  */
+#[Group('internet')]
 class general_html_test extends DokuWikiTest
 {
     /** @var string[] we consider these hits shortcomings in the validator and not errors */
@@ -41,7 +44,7 @@ class general_html_test extends DokuWikiTest
      */
     protected function validate($html)
     {
-        $http = new \dokuwiki\HTTP\DokuHTTPClient();
+        $http = new DokuHTTPClient();
         $http->headers['Content-Type'] = 'text/html; charset=utf-8';
         $result = $http->post('https://validator.w3.org/nu/?out=json&level=error', $html);
 
@@ -90,12 +93,12 @@ class general_html_test extends DokuWikiTest
     }
 
     /**
-     * @dataProvider requestProvider
      * @param string $url
      * @param string $method
      * @param array $data
-     * @group internet
      */
+    #[Group('internet')]
+    #[DataProvider('requestProvider')]
     public function test_Validity($url, $method, $data)
     {
         $request = new TestRequest();

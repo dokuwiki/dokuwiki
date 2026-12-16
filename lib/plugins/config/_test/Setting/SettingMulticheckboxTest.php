@@ -2,14 +2,14 @@
 
 namespace dokuwiki\plugin\config\test\Setting;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\plugin\config\core\Setting\SettingMulticheckbox;
 
-/**
- * @group plugin_config
- * @group admin_plugins
- * @group plugins
- * @group bundled_plugins
- */
+#[Group('plugin_config')]
+#[Group('admin_plugins')]
+#[Group('plugins')]
+#[Group('bundled_plugins')]
 class SettingMulticheckboxTest extends SettingTest {
 
     /**
@@ -31,10 +31,10 @@ class SettingMulticheckboxTest extends SettingTest {
     /**
      * Check that the submitted checkboxes and the other field are combined, also when no other field is sent
      *
-     * @dataProvider dataUpdate
      * @param array $input The submitted form values
      * @param string $expect The expected local value
      */
+    #[DataProvider('dataUpdate')]
     public function testUpdate($input, $expect) {
         /** @var SettingMulticheckbox $setting */
         $setting = new $this->class('test', ['_choices' => ['foo', 'bar'], '_other' => 'never']);

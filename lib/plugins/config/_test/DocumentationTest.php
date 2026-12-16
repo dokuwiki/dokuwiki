@@ -2,6 +2,8 @@
 
 namespace dokuwiki\plugin\config\test;
 
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\HTTP\DokuHTTPClient;
 use dokuwiki\plugin\config\core\Configuration;
 use dokuwiki\plugin\config\core\Setting\SettingFieldset;
@@ -9,13 +11,12 @@ use dokuwiki\plugin\config\core\Setting\SettingHidden;
 
 /**
  * Ensure config options have documentation at dokuwiki.org
- *
- * @group plugin_config
- * @group admin_plugins
- * @group plugins
- * @group bundled_plugins
- * @group internet
  */
+#[Group('plugin_config')]
+#[Group('admin_plugins')]
+#[Group('plugins')]
+#[Group('bundled_plugins')]
+#[Group('internet')]
 class DocumentationTest extends \DokuWikiTest
 {
     /**
@@ -39,10 +40,10 @@ class DocumentationTest extends \DokuWikiTest
     }
 
     /**
-     * @dataProvider provideSettings
      * @param string $key Settingskey
      * @param string $url Documentation URL
      */
+    #[DataProvider('provideSettings')]
     public function testDocs($key, $url)
     {
         $http = new DokuHTTPClient();

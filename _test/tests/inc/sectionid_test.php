@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class sectionid_test extends Dokuwikitest
 {
     /**
@@ -17,9 +19,9 @@ class sectionid_test extends Dokuwikitest
     }
 
     /**
-     * @dataProvider provideTestData
      * @param array $titles
      */
+    #[DataProvider('provideTestData')]
     function testSectionidsAreUnique($titles)
     {
         $check = array();

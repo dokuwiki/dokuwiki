@@ -2,12 +2,12 @@
 
 namespace dokuwiki\plugin\config\test\Setting;
 
-/**
- * @group plugin_config
- * @group admin_plugins
- * @group plugins
- * @group bundled_plugins
- */
+use PHPUnit\Framework\Attributes\Group;
+
+#[Group('plugin_config')]
+#[Group('admin_plugins')]
+#[Group('plugins')]
+#[Group('bundled_plugins')]
 class SettingOnoffTest extends SettingTest {
 
     /** @inheritdoc */

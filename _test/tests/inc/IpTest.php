@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use dokuwiki\Input\Input;
 use dokuwiki\Ip;
 
@@ -45,8 +46,6 @@ class IpTest extends \DokuWikiTest {
     /**
      * Test ipToNumber().
      *
-     * @dataProvider ip_to_number_provider
-     *
      * @param string $ip The IP address to convert.
      * @param int    $version The IP version, either 4 or 6.
      * @param int    $upper   The upper 64 bits of the IP.
@@ -57,6 +56,7 @@ class IpTest extends \DokuWikiTest {
      * Note: $upper and $lower are likley 'float' instead of 'int' for large values.
      * The more accurate hint 'int|float' is not supported in php7.4.
      */
+    #[DataProvider('ip_to_number_provider')]
     public function test_ip_to_number(string $ip, int $version, $upper, $lower): void
     {
         $result = Ip::ipToNumber($ip);
@@ -109,14 +109,13 @@ class IpTest extends \DokuWikiTest {
     /**
      * Test ipInRange().
      *
-     * @dataProvider ip_in_range_provider
-     *
      * @param string $ip The IP to test.
      * @param string $range The IP range to test against.
      * @param bool $expected The expected result from ipInRange().
      *
      * @return void
      */
+    #[DataProvider('ip_in_range_provider')]
     public function test_ip_in_range(string $ip, string $range, bool $expected): void
     {
         $result = Ip::ipInRange($ip, $range);
@@ -146,13 +145,12 @@ class IpTest extends \DokuWikiTest {
      * Test that ipInRange() rejects an invalid mask with an Exception rather
      * than a TypeError or an over-broad match.
      *
-     * @dataProvider ip_in_range_invalid_mask_provider
-     *
      * @param string $ip    The IP to test.
      * @param string $range The IP range with the invalid mask.
      *
      * @return void
      */
+    #[DataProvider('ip_in_range_invalid_mask_provider')]
     public function test_ip_in_range_invalid_mask(string $ip, string $range): void
     {
         $this->expectException(\Exception::class);
@@ -198,14 +196,13 @@ class IpTest extends \DokuWikiTest {
     /**
      * Test ipMatches().
      *
-     * @dataProvider ip_matches_provider
-     *
      * @param string $ip        The IP to test.
      * @param string $ipOrRange The IP or IP range to test against.
      * @param bool   $expected  The expeced result from ipMatches().
      *
      * @return void
      */
+    #[DataProvider('ip_matches_provider')]
     public function test_ip_matches(string $ip, string $ipOrRange, bool $expected): void
     {
         $result = Ip::ipMatches($ip, $ipOrRange);
@@ -263,12 +260,11 @@ class IpTest extends \DokuWikiTest {
     /**
      * Test proxyIsTrusted().
      *
-     * @dataProvider proxy_is_trusted_provider
-     *
      * @param string|string[] $config   The value for $conf[trustedproxies].
      * @param string          $ip       The proxy IP to test.
      * @param bool            $expected The expected result from proxyIsTrusted().
      */
+    #[DataProvider('proxy_is_trusted_provider')]
     public function test_proxy_is_trusted($config, string $ip, bool $expected): void
     {
         global $conf;
@@ -345,8 +341,6 @@ class IpTest extends \DokuWikiTest {
     /**
      * Test forwardedFor().
      *
-     * @dataProvider forwarded_for_provider
-     *
      * @param string|string[] $config     The trustedproxies config value.
      * @param string          $header     The X-Forwarded-For header value.
      * @param string          $remoteAddr The TCP/IP peer address.
@@ -354,6 +348,7 @@ class IpTest extends \DokuWikiTest {
      *
      * @return void
      */
+    #[DataProvider('forwarded_for_provider')]
     public function test_forwarded_for($config, string $header, string $remoteAddr, array $expected): void
     {
         /* @var Input $INPUT */
@@ -420,8 +415,6 @@ class IpTest extends \DokuWikiTest {
     /**
      * Test isSsl().
      *
-     * @dataProvider is_ssl_provider
-     *
      * @param string|string[] $config           The trustedproxies config value.
      * @param string          $remoteAddr       The REMOTE_ADDR value.
      * @param string          $https            The HTTPS value.
@@ -430,6 +423,7 @@ class IpTest extends \DokuWikiTest {
      *
      * @return void
      */
+    #[DataProvider('is_ssl_provider')]
     public function test_is_ssl($config, string $remoteAddr, string $https, string $forwardedProto, bool $expected): void
     {
         /* @var Input $INPUT */
@@ -478,8 +472,6 @@ class IpTest extends \DokuWikiTest {
     /**
      * Test hostName().
      *
-     * @dataProvider host_name_provider
-     *
      * @param string|string[] $config           The trustedproxies config value.
      * @param string          $remoteAddr       The REMOTE_ADDR value.
      * @param string          $forwardedHost    The HTTP_X_FORWARDED_HOST value.
@@ -489,6 +481,7 @@ class IpTest extends \DokuWikiTest {
      *
      * @return void
      */
+    #[DataProvider('host_name_provider')]
     public function test_host_name($config, string $remoteAddr, string $forwardedHost, string $httpHost, string $serverName, string $expected): void
     {
         /* @var Input $INPUT */
@@ -525,9 +518,7 @@ class IpTest extends \DokuWikiTest {
         ];
     }
 
-    /**
-     * @dataProvider client_ip_provider
-     */
+    #[DataProvider('client_ip_provider')]
     public function test_client_ip($client_ip_header, array $server, string $expected): void
     {
         /* @var Input $INPUT */
