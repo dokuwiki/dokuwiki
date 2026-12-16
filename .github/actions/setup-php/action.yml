@@ -9,7 +9,10 @@ runs:
   steps:
     - id: ext
       shell: bash
-      run: echo "list=$(paste --serial --delimiters=, docker/php/extensions)" >> "$GITHUB_OUTPUT"
+      # pcntl (PHPUnit time limits) does not exist on Windows
+      run: |
+        exts=$(if [ "$RUNNER_OS" = Windows ]; then grep --invert-match --line-regexp pcntl docker/php/extensions; else cat docker/php/extensions; fi)
+        echo "list=$(echo "$exts" | paste --serial --delimiters=,)" >> "$GITHUB_OUTPUT"
     - uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ inputs.php-version }}

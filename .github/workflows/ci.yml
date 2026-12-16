@@ -78,7 +78,8 @@ jobs:
       - name: Install
         shell: bash
         run: composer --working-dir=_test install --no-interaction --no-progress --prefer-dist
-      - run: composer --working-dir=_test test
+      # no pcntl on Windows, so PHPUnit warns that it cannot enforce time limits
+      - run: composer --working-dir=_test test -- --do-not-fail-on-phpunit-warning
 
   e2e:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

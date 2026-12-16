@@ -8,3 +8,4 @@ pdo_mysql
 pdo_pgsql
 pdo_sqlite
 opcache
+pcntl
