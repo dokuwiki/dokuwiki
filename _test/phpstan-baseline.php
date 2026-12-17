@@ -1064,6 +1064,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/../inc/Ajax.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Access to deprecated property \\$_event of class dokuwiki\\\\Cache\\\\Cache\\:
+since 2019\\-02\\-02 use the respective getters instead\\!$#',
+	'identifier' => 'property.deprecated',
+	'count' => 2,
+	'path' => __DIR__ . '/../inc/Cache/Cache.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method dokuwiki\\\\Cache\\\\Cache\\:\\:__get\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -4430,6 +4437,34 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/../inc/Form/LabelElement.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Access to property \\$_content of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'property.deprecatedClass',
+	'count' => 3,
+	'path' => __DIR__ . '/../inc/Form/LegacyForm.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to property \\$_hidden of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'property.deprecatedClass',
+	'count' => 2,
+	'path' => __DIR__ . '/../inc/Form/LegacyForm.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to property \\$params of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'property.deprecatedClass',
+	'count' => 1,
+	'path' => __DIR__ . '/../inc/Form/LegacyForm.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method __construct\\(\\) of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'method.deprecatedClass',
+	'count' => 1,
+	'path' => __DIR__ . '/../inc/Form/LegacyForm.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'_elem\' on array\\|dokuwiki\\\\Form\\\\InputElement\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -4532,6 +4567,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/../inc/Form/LegacyForm.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Instantiation of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'new.deprecatedClass',
+	'count' => 1,
+	'path' => __DIR__ . '/../inc/Form/LegacyForm.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method dokuwiki\\\\Form\\\\LegacyForm\\:\\:parseLegacyAttr\\(\\) has parameter \\$legacy with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -4540,6 +4582,20 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method dokuwiki\\\\Form\\\\LegacyForm\\:\\:parseLegacyAttr\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/../inc/Form/LegacyForm.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\$oldform of method dokuwiki\\\\Form\\\\LegacyForm\\:\\:__construct\\(\\) has typehint with deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'parameter.deprecatedClass',
+	'count' => 2,
+	'path' => __DIR__ . '/../inc/Form/LegacyForm.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Return type of method dokuwiki\\\\Form\\\\LegacyForm\\:\\:toLegacy\\(\\) has typehint with deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'return.deprecatedClass',
 	'count' => 1,
 	'path' => __DIR__ . '/../inc/Form/LegacyForm.php',
 ];
@@ -8190,6 +8246,18 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/../inc/PrefCookie.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method getMethods\\(\\) of deprecated class dokuwiki\\\\Remote\\\\LegacyApiCore\\.$#',
+	'identifier' => 'method.deprecatedClass',
+	'count' => 1,
+	'path' => __DIR__ . '/../inc/Remote/Api.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Instantiation of deprecated class dokuwiki\\\\Remote\\\\LegacyApiCore\\.$#',
+	'identifier' => 'new.deprecatedClass',
+	'count' => 1,
+	'path' => __DIR__ . '/../inc/Remote/Api.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method dokuwiki\\\\Remote\\\\Api\\:\\:call\\(\\) has parameter \\$args with no value type specified in iterable type array\\.$#',
@@ -12536,6 +12604,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/../inc/common.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to deprecated function clientismobile\\(\\)\\:
+2018\\-04\\-27 you probably want media queries instead anyway$#',
+	'identifier' => 'function.deprecated',
+	'count' => 1,
+	'path' => __DIR__ . '/../inc/common.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-list\\<string\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
@@ -14156,6 +14231,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/../inc/html.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to method addElement\\(\\) of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'method.deprecatedClass',
+	'count' => 3,
+	'path' => __DIR__ . '/../inc/html.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'hid\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
@@ -14458,6 +14540,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$search of method Doku_Renderer_xhtml\\:\\:internallink\\(\\) expects string\\|null, array\\|string given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/../inc/html.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\$form of function html_sizechange\\(\\) has typehint with deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'parameter.deprecatedClass',
 	'count' => 1,
 	'path' => __DIR__ . '/../inc/html.php',
 ];
@@ -18652,6 +18741,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$fields$#',
 	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/../inc/template.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Use of constant DATE_ISO8601 is deprecated\\.$#',
+	'identifier' => 'constant.deprecated',
 	'count' => 1,
 	'path' => __DIR__ . '/../inc/template.php',
 ];
@@ -25508,6 +25603,34 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/mock/MailerMock.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Access to constant on deprecated class Rector\\\\CodingStyle\\\\Rector\\\\Catch_\\\\CatchExceptionNameMatchingTypeRector\\:
+This rule is deprecated, as naming of the catch variable is a coding standard job, and long exception names make the catch body harder to read\\. Use a coding standard tool instead\\.$#',
+	'identifier' => 'classConstant.deprecatedClass',
+	'count' => 1,
+	'path' => __DIR__ . '/rector.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to constant on deprecated class Rector\\\\CodingStyle\\\\Rector\\\\ClassLike\\\\NewlineBetweenClassLikeStmtsRector\\:
+This rule is deprecated, as adding empty lines is a coding standard job, out of Rector scope\\. Use a coding standard tool instead\\.$#',
+	'identifier' => 'classConstant.deprecatedClass',
+	'count' => 1,
+	'path' => __DIR__ . '/rector.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to constant on deprecated class Rector\\\\CodingStyle\\\\Rector\\\\Stmt\\\\NewlineAfterStatementRector\\:
+This rule is deprecated, as newlines between statements are coding standard concern and its definition is too vague\\. Use coding standard tool like ECS or PHP CS Fixer instead\\.$#',
+	'identifier' => 'classConstant.deprecatedClass',
+	'count' => 1,
+	'path' => __DIR__ . '/rector.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to constant on deprecated class Rector\\\\Set\\\\ValueObject\\\\LevelSetList\\:
+Use withPhpSets\\(\\) or withPhpLevel\\(\\) instead$#',
+	'identifier' => 'classConstant.deprecatedClass',
+	'count' => 1,
+	'path' => __DIR__ . '/rector.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$sets of method Rector\\\\Config\\\\RectorConfig\\:\\:sets\\(\\) expects array\\<string\\>, array\\<int, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -26310,6 +26433,13 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Feed/FeedPageProcessorTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to deprecated method set_file\\(\\) of class SimplePie\\\\SimplePie\\:
+since SimplePie 1\\.9\\.0, use \\\\SimplePie\\\\SimplePie\\:\\:set_http_client\\(\\) or \\\\SimplePie\\\\SimplePie\\:\\:set_raw_data\\(\\) instead\\.$#',
+	'identifier' => 'method.deprecated',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/Feed/FeedParserTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method get_permalink\\(\\) on SimplePie\\\\Item\\|null\\.$#',
@@ -35846,6 +35976,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to deprecated function clientismobile\\(\\)\\:
+2018\\-04\\-27 you probably want media queries instead anyway$#',
+	'identifier' => 'function.deprecated',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/inc/common_pageinfo_test.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method common_pageinfo_test\\:\\:get_expected_pageinfo\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -36198,6 +36335,55 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/inc/events_nested_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method __construct\\(\\) of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'method.deprecatedClass',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/inc/form_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method addElement\\(\\) of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'method.deprecatedClass',
+	'count' => 8,
+	'path' => __DIR__ . '/tests/inc/form_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method addHidden\\(\\) of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'method.deprecatedClass',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/inc/form_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method endFieldset\\(\\) of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'method.deprecatedClass',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/form_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method printForm\\(\\) of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'method.deprecatedClass',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/inc/form_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method startFieldset\\(\\) of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'method.deprecatedClass',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/inc/form_test.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Instantiation of deprecated class Doku_Form\\:
+2019\\-07\\-14$#',
+	'identifier' => 'new.deprecatedClass',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/inc/form_test.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method form_test\\:\\:_ignoreTagWS\\(\\) has no return type specified\\.$#',
