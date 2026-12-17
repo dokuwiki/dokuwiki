@@ -308,6 +308,8 @@ class CommonTest extends DokuWikiTest
         io_saveFile($conf['datadir'] . '/__template.txt', 'root template for @ID@');
 
         $this->assertSame('root template for any:ns:page', pageTemplate('any:ns:page'));
+        // it would apply to every page of the other tests
+        unlink($conf['datadir'] . '/__template.txt');
     }
 
     public function testPageTemplateEventCanProvideTheTemplate(): void

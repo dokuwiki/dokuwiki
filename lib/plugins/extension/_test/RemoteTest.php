@@ -2,6 +2,7 @@
 
 namespace dokuwiki\plugin\extension\test;
 
+use dokuwiki\Logger;
 use dokuwiki\plugin\extension\Extension;
 use dokuwiki\plugin\extension\ExtensionApiResponse;
 use dokuwiki\Remote\AccessDeniedException;
@@ -97,6 +98,7 @@ class RemoteTest extends ExtensionTestCase
     {
         $this->expectException(RemoteException::class);
         $this->expectExceptionMessage('Extension dwtestbeta is not installed');
+        Logger::getInstance()->expect('Extension dwtestbeta is not installed');
         $this->api->call('plugin.extension.uninstall', ['extension' => 'dwtestbeta']);
     }
 

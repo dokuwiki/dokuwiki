@@ -1,5 +1,7 @@
 <?php
 
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+
 class template_pagetitle_test extends DokuWikiTest {
 
     function test_localID() {
@@ -31,7 +33,10 @@ class template_pagetitle_test extends DokuWikiTest {
         $this->assertEquals('Admin', tpl_pagetitle(null, true));
     }
 
-    function test_adminPluginTitle() {
+    // plugin_getRequestAdminPlugin() keeps the loaded plugin in a static variable
+    #[RunInSeparateProcess]
+    public function testAdminPluginTitle(): void
+    {
         global $ID,$ACT,$INPUT,$conf,$USERINFO;
 
         if (!plugin_load('admin','revert')) {

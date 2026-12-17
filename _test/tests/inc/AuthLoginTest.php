@@ -25,6 +25,9 @@ class AuthLoginTest extends DokuWikiTest
         $this->authPlugin = new AuthRecordingPlugin();
         $auth = $this->authPlugin;
 
+        // tests before may have closed the session (send_redirect), auth_logoff() would reload it from storage
+        if (session_status() === PHP_SESSION_NONE && !headers_sent()) session_start();
+
         unset($_SERVER['REMOTE_USER'], $_COOKIE[DOKU_COOKIE], $_SESSION[DOKU_COOKIE]);
         $_SERVER['REMOTE_ADDR'] = '192.168.10.20';
         $_SERVER['HTTP_USER_AGENT'] = 'TestBrowser/1.0';

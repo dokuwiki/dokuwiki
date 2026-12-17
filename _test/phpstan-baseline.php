@@ -38420,12 +38420,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/inc/styleutils_cssstyleini_test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method template_pagetitle_test\\:\\:test_adminPluginTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/inc/template_pagetitle_test.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method template_pagetitle_test\\:\\:test_adminTitle\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,

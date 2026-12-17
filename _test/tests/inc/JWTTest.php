@@ -7,7 +7,12 @@ use dokuwiki\Logger;
 
 class JWTTest extends \DokuWikiTest
 {
-
+    public function setUp(): void
+    {
+        parent::setUp();
+        // the tests store tokens for the same user, start every test without them
+        self::setupDataDir();
+    }
 
     public function testCreation()
     {

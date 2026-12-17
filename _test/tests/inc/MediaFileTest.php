@@ -163,11 +163,11 @@ class MediaFileTest extends DokuWikiTest
     public function testXhrUploadRejectsIncompleteBodies(): void
     {
         global $INPUT;
-        $INPUT->get->set('qqfile', 'xhr.vtt');
+        $INPUT->get->set('qqfile', 'incomplete.vtt');
         $_SERVER['CONTENT_LENGTH'] = '100';
 
         $this->assertFalse(media_upload_xhr('media'));
-        $this->assertFileDoesNotExist(mediaFN('media:xhr.vtt'));
+        $this->assertFileDoesNotExist(mediaFN('media:incomplete.vtt'));
     }
 
     public function testXhrUploadSavesTheRequestBody(): void

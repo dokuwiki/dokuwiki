@@ -11,6 +11,13 @@ use dokuwiki\plugin\config\core\Writer;
 #[Group('bundled_plugins')]
 class WriterTest extends \DokuWikiTest {
 
+    public function setUp(): void
+    {
+        // the tests write local.php and its backup
+        self::setupConfDir();
+        parent::setUp();
+    }
+
     public function testSave() {
         global $config_cascade;
         $config = end($config_cascade['main']['local']);

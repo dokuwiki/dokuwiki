@@ -15,6 +15,8 @@ class BulkSubscriptionsSenderTest extends DokuWikiTest
     public function setUp() : void
     {
         parent::setUp();
+        // the tests add subscriptions and pages, start every test without them
+        self::setupDataDir();
         global $conf;
         $this->originalSubscriptionConfig = $conf['subscribers'];
         $conf['subscribers'] = true;

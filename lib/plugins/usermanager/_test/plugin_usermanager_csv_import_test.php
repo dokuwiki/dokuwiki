@@ -21,6 +21,8 @@ class plugin_usermanager_csv_import_test extends DokuWikiTest
 
     public function setUp() : void
     {
+        // the tests import users into users.auth.php
+        self::setupConfDir();
         $this->importfile = tempnam(TMP_DIR, 'csv');
 
         $this->old_files = $_FILES;
@@ -121,6 +123,9 @@ importuser,"Ford Prefect",ford@example.com,user
                 'orig'   => 'importuser,"Ford Prefect",ford@example.com,user'.NL,
             ),
         );
+
+        global $auth;
+        $auth->createUser('importuser', 'secret', 'Ford Prefect', 'ford@example.com', ['user']);
 
         $this->doImportTest($csv, true, array(), $failures);
     }

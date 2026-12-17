@@ -8,6 +8,8 @@ class pageutils_findnearest_test extends DokuWikiTest {
 
     function setUp() : void {
         parent::setUp();
+        // the tests create sidebars, start every test without them
+        self::setupDataDir();
         global $AUTH_ACL;
         global $auth;
         global $conf;
