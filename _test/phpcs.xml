@@ -47,6 +47,13 @@
         <exclude name="PSR1.Classes.ClassDeclaration.MissingNamespace"/>
     </rule>
 
+    <!-- no @ error suppression -->
+    <rule ref="Generic.PHP.NoSilencedErrors">
+        <properties>
+            <property name="error" value="true"/>
+        </properties>
+    </rule>
+
     <!-- disable some rules for certain paths, for legacy support -->
     <rule ref="Squiz.Classes.ValidClassName.NotCamelCaps">
         <exclude-pattern>*/inc/Plugin.php</exclude-pattern>
