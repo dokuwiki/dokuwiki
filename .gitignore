@@ -107,4 +107,5 @@ _test/.phpunit.cache/
 /docker-compose.override.yml
 /compose.override.yaml
 _test/coverage/
+_test/infection/
 /_test/phpstan.neon

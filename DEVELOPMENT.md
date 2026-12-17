@@ -33,6 +33,7 @@ docker compose exec php composer --working-dir=_test coverage-clover  # -> _test
 docker compose exec php composer --working-dir=_test check    # phpcs (autofix: rector + phpcbf)
 docker compose exec php composer --working-dir=_test check-baseline  # regenerate _test/phpcs.baseline.xml
 docker compose exec php composer --working-dir=_test phpstan  # PHPStan, config _test/phpstan.neon.dist + baseline
+docker compose exec php composer --working-dir=_test infection -- /var/www/dokuwiki/lib/plugins/acl/  # mutation testing (only code in classes), report in _test/infection/
 ```
 
 Local PHPStan overrides go to the gitignored `_test/phpstan.neon` (`includes: [phpstan.neon.dist]`, e.g. `parameters: parallel: maximumNumberOfProcesses: 4`).

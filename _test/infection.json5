@@ -1,0 +1,38 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": ["../inc", "../lib"],
+        // tests and code we plan to remove
+        "excludes": [
+            "_test/",
+            "plugins/testing/",
+            // DokuCssFile lives in an entry script, Infection can't load it without running the script
+            "exe/css.php",
+            "Remote/LegacyApiCore.php",
+            "Form/LegacyForm.php",
+            "/^form\\.php$/",
+            "Search/LegacyIndexer.php",
+            "deprecated.php",
+            "/^utf8\\.php$/",
+            "Feed/",
+            "Subscriptions/",
+            "Subscribe.php",
+            "Mailer.class.php",
+            "plugins/authpdo/"
+        ]
+    },
+    "bootstrap": "infection-bootstrap.php",
+    "tmpDir": "/tmp/infection",
+    "threads": 4,
+    "logs": {
+        "text": "infection/infection.log",
+        "html": "infection/infection.html",
+        "summary": "infection/summary.log"
+    },
+    "phpUnit": {
+        "configDir": "."
+    },
+    "mutators": {
+        "@default": true
+    }
+}

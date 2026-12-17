@@ -8,7 +8,8 @@
             "php": "8.3"
         },
         "allow-plugins": {
-            "digitalrevolution/php-codesniffer-baseline": true
+            "digitalrevolution/php-codesniffer-baseline": true,
+            "infection/extension-installer": false
         }
     },
     "prefer-stable": true,
@@ -18,7 +19,8 @@
         "phpunit/phpunit": "^12.5",
         "phpstan/phpstan": "^2.4",
         "digitalrevolution/php-codesniffer-baseline": "^1.3",
-        "phpstan/phpstan-deprecation-rules": "^2.0"
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "infection/infection": "^0.35.16"
     },
     "scripts": {
         "test": [
@@ -42,6 +44,10 @@
         ],
         "phpstan": [
             "phpstan analyse --memory-limit=2G"
+        ],
+        "infection": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -d auto_prepend_file= -d memory_limit=4G vendor/bin/infection"
         ]
     }
 }
