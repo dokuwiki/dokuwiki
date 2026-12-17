@@ -1,4 +1,5 @@
 # Push to main and pull requests (drafts too): code style, PHPStan and PHPUnit on PHP 8.4 (the Docker default).
+# PHPUnit is skipped there when only lint configs/baselines or *.md files change.
 # Manual: also code style and PHPStan.
 # Nightly and manual: PHPUnit on 8.3-8.6 (8.6 may fail), PHPUnit on Windows (8.4) + Playwright E2E.
 # PHP extensions and ini come from docker/php, same as the local Docker image.
@@ -16,6 +17,31 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      # nightly and manual runs always test
+      tests: ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && steps.filter.outputs.tests || 'true' }}
+    steps:
+      - if: github.event_name == 'push'
+        uses: actions/checkout@v7
+      - id: filter
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          # true if any changed file is none of these
+          predicate-quantifier: every
+          filters: |
+            tests:
+              - '!_test/phpcs.xml'
+              - '!_test/phpcs.baseline.xml'
+              - '!_test/phpstan*.neon*'
+              - '!_test/phpstan-baseline.php'
+              - '!**/*.md'
+
   lint:
     name: Code style and PHPStan
     if: github.event_name != 'schedule'
@@ -33,6 +59,8 @@ jobs:
 
   phpunit:
     name: PHPUnit ${{ matrix.php }}
+    needs: changes
+    if: needs.changes.outputs.tests == 'true'
     runs-on: ubuntu-latest
     continue-on-error: ${{ matrix.php == '8.6' }}
     strategy:
