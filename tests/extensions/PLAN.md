@@ -1,6 +1,6 @@
 # Regression tests for plugins and templates: plan
 
-As of 2026-12-18. Of the 41 plugins we use, 10 are bundled and 31 are external. None of the external ones needs a database, all are GPL-2, and 24 of 31 extend the legacy `DokuWiki_*_Plugin` classes, so the legacy adapter must keep them. Every plugin gets a smoke E2E test in the nightly and manual runs. Deeper tests cover move, include, tag and discussion. The templates dokuwiki, Bootstrap3 and white are tested the same way.
+As of 2026-12-18. Of the 40 plugins we use, 10 are bundled and 30 are external. None of the external ones needs a database, all are GPL-2, and 22 of 30 extend the legacy `DokuWiki_*_Plugin` classes, so the legacy adapter must keep them. Every plugin gets a smoke E2E test in the nightly and manual runs. Deeper tests cover move, tag and discussion. The templates dokuwiki, Bootstrap3 and white are tested the same way.
 
 Plugins and templates together are called [extensions](https://www.dokuwiki.org/extensions) in DokuWiki (hence the [Extension Manager](https://www.dokuwiki.org/plugin:extension)), so files, the volume and the service use that name.
 
@@ -18,19 +18,19 @@ Only the list, the scripts and example pages are in the repo. The external exten
 **Smoke test for every plugin** (one test per plugin in `extensions.txt`):
 
 - The example pages cover each plugin's syntax with the parameters and plugin combinations we really use (see below). Each one is rendered. The test checks for a selector the plugin produces (e.g. `div.wrap_info`) and that the syntax did not stay as raw text.
+- Plugins the production wiki does not use (marked `unused in production` in `extensions.txt`, found by `usage.php`) get only a minimal test: the page renders and the log stays clean.
 - Plugins with an admin component (discussion, loadskin, move, searchindex, searchstats, upgrade and the bundled ones) get a test that the admin page loads. Nothing is submitted for `upgrade`.
 - Plugins without syntax (copy2clipboard, shortcutkey, dropfiles, mcp) are checked for their JS loading without console errors; `mcp` with one API call.
 - After every test, `data/log/error` is checked. A line pointing into `lib/plugins/<name>/` or `lib/tpl/<name>/` fails the test. `data/log/deprecated` does not fail tests but goes into the report as a map of what the legacy adapter has to cover.
 
 **Real usage as the source of the examples:** a local script reads the production wiki data once and counts which plugins, parameters and combinations are used, for example `{{nspages}}` 40 times, 12 of them with `-exclude`. Only these counts leave the machine; no page content is copied, and the production data is not used by the tests themselves.
 
-**Deeper E2E** for the four plugins that reach deepest into the core (metadata, indexer, locks, events):
+**Deeper E2E** for the three plugins that reach deepest into the core (metadata, indexer, locks, events):
 
 | Plugin | Scenario |
 | --- | --- |
 | move | rename a page and a namespace, links in other pages get rewritten, history is kept |
-| include | nested include, editing the included page invalidates the cache of the including page |
-| tag + pagelist + tagfilter | tag a page, it appears in `{{topic>}}`, the filter shows and hides it |
+| tag + pagelist | tag a page, it appears in `{{topic>}}` and in the tag cloud |
 | discussion | a logged-in user adds a comment, it shows up and stays after a reload |
 
 External plugins are tested only by E2E, not by PHPUnit.
@@ -53,7 +53,7 @@ Each step is reviewed on its own.
 2. Usage analysis of the production data.
 3. Example pages and the plugin smoke tests under the default template, with the log checks.
 4. Templates: switching and the smoke tests under all three.
-5. Deeper E2E for move, include, tag and discussion.
+5. Deeper E2E for move, tag and discussion.
 6. The nightly workflow.
 
 ## Templates

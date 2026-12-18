@@ -63,6 +63,8 @@ docker compose --profile e2e run --rm --no-deps --publish 9323:9323 --entrypoint
 ```sh
 docker compose --profile extensions run --rm extensions-install  # pinned ones from tests/extensions/extensions.txt
 DOKUWIKI_EXTENSIONS=1 docker compose --profile e2e run --rm e2e  # wiki-e2e with them
+docker compose run --rm --no-deps --volume /path/to/data/pages:/pages:ro --entrypoint php php \
+    tests/extensions/usage.php /pages                         # which plugin syntax a wiki uses (counts only)
 ```
 
 - They go to the `extensions` volume (or `EXTENSIONS_DIR` in `.env`, outside the repo), so phpcs, PHPStan and the dev wiki never see them.
