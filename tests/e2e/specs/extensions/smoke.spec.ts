@@ -1,10 +1,10 @@
-import { expect, test, type Page } from '@playwright/test';
-import { readFileSync, readdirSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { logEntries, login, watchConsole } from './helpers';
 
 // Smoke tests for the external plugins in tests/extensions/extensions.txt,
 // against example pages from tests/extensions/data. Needs DOKUWIKI_EXTENSIONS=1.
 const LIST = '/extensions-tests/extensions.txt';
-const LOG = '/wiki-log';
 
 test.skip(process.env.DOKUWIKI_EXTENSIONS !== '1', 'needs DOKUWIKI_EXTENSIONS=1');
 
@@ -56,35 +56,6 @@ const scripts: Record<string, string> = {
 
 // Raw syntax that must not survive rendering.
 const RAW = /<\/?(box|note|WRAP|wrap|todo|columns|newcolumn|blockquote|nspages|pagelist)[\s>|]|~~[A-Z]+[^~]*~~|\{\{(NEWPAGE|tag>|topic>|gallery>|page>|navi>|pagehere)/;
-
-/** First lines of the log entries whose message or stack trace points into the extension. */
-function logEntries(dir: string, path: string): string[] {
-  let files: string[];
-  try {
-    files = readdirSync(`${LOG}/${dir}`);
-  } catch {
-    return [];
-  }
-  return files
-    .flatMap((f) => readFileSync(`${LOG}/${dir}/${f}`, 'utf8').split(/\n(?=\d{4}-\d\d-\d\d )/))
-    .filter((entry) => entry.includes(path))
-    .map((entry) => entry.split('\n')[0]);
-}
-
-function watchConsole(page: Page): string[] {
-  const errors: string[] = [];
-  page.on('console', (msg) => msg.type() === 'error' && errors.push(msg.text()));
-  page.on('pageerror', (err) => errors.push(err.message));
-  return errors;
-}
-
-async function login(page: Page) {
-  await page.goto('/doku.php?do=login');
-  await page.locator('input[name="u"]').fill('testuser');
-  await page.locator('input[name="p"]').fill('testpass');
-  await page.locator('#dw__login button[type="submit"]').click();
-  await expect(page.locator('.user')).toBeVisible();
-}
 
 for (const ext of extensions().filter((e) => e.type === 'plugin')) {
   test(`plugin ${ext.name}`, async ({ page, request }) => {

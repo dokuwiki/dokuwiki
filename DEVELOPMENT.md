@@ -71,6 +71,8 @@ docker compose run --rm --no-deps --volume /path/to/data/pages:/pages:ro --entry
 - `wiki-e2e` has `lib/plugins` and `lib/tpl` in tmpfs too, seeded from the repo plus the volume, and gets the example pages
   and conf from `tests/extensions/{data,conf}`. `specs/extensions/` tests each plugin on its page and fails on errors in
   `data/log` that point into it. A plugin marked `broken` in `extensions.txt` is expected to fail.
+- With `DOKUWIKI_EXTENSIONS=1` every test runs once per template (Playwright projects `dokuwiki`, `bootstrap3`, `white`,
+  picked by the `X-E2E-Template` header). Use `--project white` for one template.
 
 ## PHP version, Xdebug, Mail
 
