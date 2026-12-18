@@ -67,4 +67,40 @@ class MediaFileTest extends \DokuWikiTest
         // non-JPEG: display dims equal raw dims
         $this->assertSame([$mf->getWidth(), $mf->getHeight()], $mf->getDisplayDimensions(0, 0, false));
     }
+
+    public function testFileProperties(): void
+    {
+        $mf = new MediaFile($this->unrotated);
+        $path = mediaFN($this->unrotated);
+
+        $this->assertSame($path, $mf->getPath());
+        $this->assertSame('png', $mf->getExtension());
+        $this->assertSame('png', $mf->getIcoClass());
+        $this->assertSame(filesize($path), $mf->getFileSize());
+        $this->assertSame(filemtime($path), $mf->getLastModified());
+        $this->assertSame(is_writable($path), $mf->isWritable());
+        $this->assertSame(auth_quickaclcheck('wiki:*'), $mf->userPermission());
+        $this->assertSame([128, 128], $mf->getDisplayDimensions());
+    }
+
+    public function testHeightIsReadOnDemand(): void
+    {
+        $this->assertSame(128, (new MediaFile($this->unrotated))->getHeight());
+    }
+
+    public function testNonImageHasNoSize(): void
+    {
+        $mf = new MediaFile('wiki:kind_zu_katze.ogv');
+
+        $this->assertSame(0, $mf->getHeight());
+        $this->assertSame(0, $mf->getWidth());
+    }
+
+    public function testUnknownExtension(): void
+    {
+        $mf = new MediaFile('wiki:archive.tar.xyz');
+
+        $this->assertSame('xyz', $mf->getExtension());
+        $this->assertSame('application/octet-stream', $mf->getMime());
+    }
 }

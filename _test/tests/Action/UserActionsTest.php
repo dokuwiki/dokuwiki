@@ -313,4 +313,108 @@ class UserActionsTest extends ActionTestCase
         $this->assertSame(['For admins only'], $this->messages);
         $this->assertStringNotContainsString('id="acl_manager"', $this->content());
     }
+
+    public function testDeniedFinishesEvent(): void
+    {
+        global $EVENT_HANDLER;
+        $after = false;
+        $EVENT_HANDLER->register_hook('ACTION_DENIED_TPLCONTENT', 'AFTER', null, function () use (&$after) {
+            $after = true;
+        });
+
+        $this->dispatch('show', ['id' => 'private:page']);
+        $this->content();
+        $this->assertTrue($after);
+    }
+
+    public function testProfileMessagesAreSuccess(): void
+    {
+        $this->login();
+        $this->post('profile', ['save' => '1', 'fullname' => 'Jane Smith', 'email' => 'jane@example.com']);
+        $this->post('profile_delete', ['delete' => '1', 'confirm_delete' => '1']);
+
+        $this->assertSame(['success', 'success'], $this->messageLevels);
+    }
+
+    public function testAuthTokenReplacesStoredToken(): void
+    {
+        $this->login();
+        $file = JWT::getStorageFile('jane');
+        $old = JWT::fromUser('jane')->getToken();
+        // pretend the stored token is from yesterday
+        $payload = base64_encode(json_encode(
+            ['iss' => 'dokuwiki', 'sub' => 'jane', 'iat' => time() - 86400],
+            JSON_THROW_ON_ERROR
+        ));
+        $header = explode('.', $old)[0];
+        $signature = base64_encode(hash_hmac('sha256', "$header.$payload", auth_cookiesalt(false, true), true));
+        io_saveFile($file, "$header.$payload.$signature");
+
+        $this->dispatch('authtoken', ['sectok' => getSecurityToken()]);
+
+        $this->assertGreaterThan(time() - 60, JWT::validate(io_readFile($file))->getIssued());
+    }
+
+    public function testAuthTokenWithBadSecurityTokenCreatesNothing(): void
+    {
+        $this->login();
+        $file = JWT::getStorageFile('jane');
+        if (file_exists($file)) unlink($file);
+
+        $this->dispatch('authtoken', ['sectok' => 'wrong']);
+        $this->assertFileDoesNotExist($file);
+    }
+
+    public function testAuthTokenIsCreated(): void
+    {
+        $this->login();
+        $file = JWT::getStorageFile('jane');
+        if (file_exists($file)) unlink($file);
+
+        $this->dispatch('authtoken', ['sectok' => getSecurityToken()]);
+        $this->assertFileExists($file);
+    }
+
+    public function testResendPasswordDisabledByLegacyOption(): void
+    {
+        global $conf;
+        $conf['resendpasswd'] = 0;
+
+        $this->assertSame('show', $this->dispatch('resendpwd'));
+    }
+
+    public function testResendPasswordTokenExpiresAfterThreeDays(): void
+    {
+        $valid = $this->createResetToken('jane', 3 * 24 * 3600 - 60);
+        $expired = $this->createResetToken('jane', 3 * 24 * 3600 + 60);
+
+        $this->assertSame('resendpwd', $this->dispatch('resendpwd', ['pwauth' => $valid]));
+        $this->assertSame([], $this->messages);
+
+        $this->assertSame('resendpwd', $this->dispatch('resendpwd', ['pwauth' => $expired]));
+        $this->assertSame(['error'], $this->messageLevels);
+        // the form asks for the login again
+        $this->assertStringNotContainsString('pwauth=', $this->content());
+    }
+
+    public function testResendPasswordWithUnknownTokenAsksForLogin(): void
+    {
+        $this->post('resendpwd', ['pwauth' => bin2hex(random_bytes(16))]);
+
+        $this->assertSame(['error'], $this->messageLevels);
+        $this->assertStringNotContainsString('pwauth=', $this->content());
+    }
+
+    public function testResendPasswordErrorsAreErrors(): void
+    {
+        $this->post('resendpwd', ['save' => '1']);
+        $this->post('resendpwd', ['save' => '1', 'login' => 'ghost']);
+        $token = $this->createResetToken('jane');
+        $this->post('resendpwd', ['pwauth' => $token, 'pass' => 'a', 'passchk' => 'b']);
+        $this->authPlugin->modResult = false;
+        $this->post('resendpwd', ['pwauth' => $token, 'pass' => 'a', 'passchk' => 'a']);
+        $this->post('resendpwd', ['pwauth' => $this->createResetToken('ghost'), 'pass' => 'a', 'passchk' => 'a']);
+
+        $this->assertSame(['error', 'error', 'error', 'error', 'error'], $this->messageLevels);
+    }
 }

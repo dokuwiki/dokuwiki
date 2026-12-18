@@ -219,6 +219,7 @@ class ViewActionsTest extends ActionTestCase
             'limited to namespace' => ['foo', 'a:b:c:page', ['search_nslimit' => 2], 'foo @a:b'],
             'namespace limit at top level' => ['foo', 'page', ['search_nslimit' => 2], 'foo'],
             'namespace given' => ['foo @x', 'a:page', ['search_nslimit' => 1], 'foo @x'],
+            'no namespace limit' => ['foo', 'a:page', ['search_nslimit' => 0], 'foo'],
         ];
     }
 
@@ -246,5 +247,43 @@ class ViewActionsTest extends ActionTestCase
         // the advanced search tools send the query as it should be used
         $this->dispatch('search', ['id' => $conf['start'], 'q' => 'foo', 'sf' => '1']);
         $this->assertSame('foo', $QUERY);
+    }
+
+    public function testDiffShowsIntro(): void
+    {
+        $this->dispatch('diff', ['id' => 'wiki:syntax']);
+
+        $this->assertStringContainsString('This shows you the differences between two versions', $this->content());
+    }
+
+    public function testRevisionsListStartsWithCurrentVersion(): void
+    {
+        $this->dispatch('revisions', ['id' => 'wiki:syntax']);
+
+        $this->assertStringContainsString('(current)', $this->content());
+    }
+
+    public function testSitemapNeedsNumericSetting(): void
+    {
+        global $conf;
+        $conf['sitemap'] = 'daily';
+        http_response_code(200);
+
+        try {
+            $this->dispatch('sitemap');
+            $this->fail('No FatalException thrown');
+        } catch (FatalException $e) {
+            $this->assertSame(404, $e->getCode());
+            $this->assertSame(404, http_response_code());
+        }
+    }
+
+    public function testSearchWithQueryIsNotRedirected(): void
+    {
+        $_SERVER['QUERY_STRING'] = 'do=search&id=wiki:syntax&q=foo';
+
+        $redirects = $this->redirects(fn() => $this->dispatch('search', ['id' => 'wiki:syntax', 'q' => 'foo']));
+
+        $this->assertSame([], $redirects);
     }
 }

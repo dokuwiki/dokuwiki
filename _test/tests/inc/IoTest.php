@@ -252,8 +252,9 @@ class IoTest extends DokuWikiTest
     public function testExecPipesInputAndOutput(): void
     {
         $output = '';
+        // no double quotes in the code, escapeshellarg() replaces them on Windows
         $command = escapeshellarg(PHP_BINARY) . ' -r ' .
-            escapeshellarg('echo strtoupper(stream_get_contents(STDIN)); fwrite(STDERR, "ignored"); exit(3);');
+            escapeshellarg('echo strtoupper(stream_get_contents(STDIN)); fwrite(STDERR, PHP_EOL); exit(3);');
 
         $this->assertSame(3, io_exec($command, 'piped', $output));
         $this->assertSame('PIPED', $output);

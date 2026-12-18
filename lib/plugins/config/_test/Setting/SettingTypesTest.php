@@ -347,4 +347,20 @@ class SettingTypesTest extends DokuWikiTest
         $this->assertSame('Test prompt', (new Setting('test'))->prompt($this->plugin));
         $this->assertSame('plugin foo some key', (new Setting('plugin____foo____some_key'))->prompt($this->plugin));
     }
+
+    public function testOutputEscapesBackslashesAndQuotes(): void
+    {
+        $setting = $this->setting(SettingString::class, '', [], "C:\\it's");
+
+        $this->assertSame("\$conf['test'] = 'C:\\\\it\\'s';\n", $setting->out('conf'));
+    }
+
+    public function testEmailPlaceholdersAndLists(): void
+    {
+        $setting = $this->setting(SettingEmail::class, '', ['placeholders' => true]);
+        $this->assertTrue($setting->update('@NAME@ <@MAIL@>'));
+
+        $multiple = $this->setting(SettingEmail::class, '', ['multiple' => true]);
+        $this->assertTrue($multiple->update('a@example.com, ,b@example.com'));
+    }
 }

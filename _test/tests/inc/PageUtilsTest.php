@@ -290,12 +290,17 @@ class PageUtilsTest extends DokuWikiTest
     {
         global $conf;
         $id = 'dated:file.txt';
-        $rev = time() - 100;
+        $now = time();
+        $rev = $now - 100;
         io_saveFile(mediaFN($id), 'current');
         io_saveFile(mediaFN($id, $rev), 'old');
+        // the current file must match the last log entry, or it counts as an external edit
+        touch(mediaFN($id), $now);
+        touch(mediaFN($id, $rev), $rev);
+        clearstatcache();
         $conf['mediarevisions'] = 1;
         addMediaLogEntry($rev, $id, DOKU_CHANGE_TYPE_CREATE, 'created');
-        addMediaLogEntry(time(), $id, DOKU_CHANGE_TYPE_EDIT, 'changed');
+        addMediaLogEntry($now, $id, DOKU_CHANGE_TYPE_EDIT, 'changed');
 
         $this->assertTrue(media_exists($id));
         $this->assertFalse(media_exists($id, $rev + 1));

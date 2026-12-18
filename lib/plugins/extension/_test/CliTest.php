@@ -41,7 +41,9 @@ class CliTest extends ExtensionTestCase
 
     public function testCommandsAreRegistered(): void
     {
-        $options = new Options(new Colors());
+        $colors = new Colors();
+        $colors->disable(); // colored help on a TTY would not match the patterns
+        $options = new Options($colors);
         self::callInaccessibleMethod($this->cli, 'setup', [$options]);
 
         $help = $options->help();

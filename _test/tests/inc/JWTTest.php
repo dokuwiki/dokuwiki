@@ -116,4 +116,61 @@ class JWTTest extends \DokuWikiTest
             unset($_SERVER['HTTP_AUTHORIZATION']);
         }
     }
+
+    public function testTokenIsSignedWithCookieSalt(): void
+    {
+        [$header, $payload, $signature] = explode('.', JWT::fromUser('test')->getToken());
+
+        $this->assertSame(
+            base64_encode(hash_hmac('sha256', "$header.$payload", auth_cookiesalt(false, true), true)),
+            $signature
+        );
+    }
+
+    public function testTrailingTokenPartIsRejected(): void
+    {
+        $token = JWT::fromUser('test')->getToken();
+
+        $this->expectException(\Exception::class);
+        JWT::validate($token . '.extra');
+    }
+
+    public function testTokenWithFutureExpiryIsValid(): void
+    {
+        $token = $this->storeToken(['iss' => 'dokuwiki', 'sub' => 'test', 'iat' => 1000, 'exp' => time() + 3600]);
+
+        $this->assertSame(1000, JWT::validate($token)->getIssued());
+    }
+
+    public function testExpiredTokenIsRejected(): void
+    {
+        $token = $this->storeToken(['iss' => 'dokuwiki', 'sub' => 'test', 'iat' => 1000, 'exp' => time() - 3600]);
+
+        $this->expectException(\Exception::class);
+        JWT::validate($token);
+    }
+
+    public function testFromUserLoadsStoredToken(): void
+    {
+        $token = $this->storeToken(['iss' => 'dokuwiki', 'sub' => 'test', 'iat' => 1000]);
+
+        $jwt = JWT::fromUser('test');
+        $this->assertSame(1000, $jwt->getIssued());
+        $this->assertSame($token, $jwt->getToken());
+    }
+
+    /**
+     * Sign a token with the given payload and store it as the user's token
+     *
+     * @param array{iss: string, sub: string, iat: int, exp?: int} $payload
+     */
+    private function storeToken(array $payload): string
+    {
+        $header = base64_encode(json_encode(['alg' => 'HS256', 'typ' => 'JWT'], JSON_THROW_ON_ERROR));
+        $payload = base64_encode(json_encode($payload, JSON_THROW_ON_ERROR));
+        $signature = base64_encode(hash_hmac('sha256', "$header.$payload", auth_cookiesalt(false, true), true));
+        $token = "$header.$payload.$signature";
+        io_saveFile(JWT::getStorageFile('test'), $token);
+        return $token;
+    }
 }

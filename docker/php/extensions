@@ -9,3 +9,4 @@ pdo_pgsql
 pdo_sqlite
 opcache
 pcntl
+bcmath

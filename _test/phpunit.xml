@@ -8,6 +8,7 @@
          defaultTimeLimit="0"
          failOnRisky="true"
          cacheDirectory=".phpunit.cache"
+         executionOrder="random"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd">
     <source>
         <include>

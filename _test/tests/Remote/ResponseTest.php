@@ -2,6 +2,7 @@
 
 namespace dokuwiki\test\Remote;
 
+use dokuwiki\Remote\Response\Page;
 use dokuwiki\Remote\AccessDeniedException;
 use dokuwiki\Remote\Response\Link;
 use dokuwiki\Remote\Response\Media;
@@ -110,5 +111,25 @@ class ResponseTest extends DokuWikiTest
         $media->retrieveAuthor();
 
         $this->assertSame('', $media->author);
+    }
+
+    public function testGivenPageDataIsKept(): void
+    {
+        $page = new Page('wiki:syntax', 5, 10, 'Title', 0, 0);
+
+        $this->assertSame(5, $page->revision);
+        $this->assertSame(0, $page->size);
+        $this->assertSame(0, $page->permission);
+        $this->assertSame(10, (new Page('wiki:syntax', 0, 10, 'Title'))->revision);
+    }
+
+    public function testGivenMediaDataIsKept(): void
+    {
+        $media = new Media('wiki:dokuwiki-128.png', 5, 0, 1, 0);
+
+        $this->assertSame(0, $media->permission);
+        $this->assertTrue($media->isimage);
+        $this->assertFalse((new Media('wiki:image.png.txt', 5, 0, 1, 0))->isimage);
+        $this->assertFalse((new Media('wiki:dokuwiki-128.png', 5, 0, 1, 0, false))->isimage);
     }
 }

@@ -248,4 +248,31 @@ class RemoteApiTest extends DokuWikiTest
         $this->expectExceptionMessageMatches('/can\'t do delUser/');
         $this->remote->call('plugin.usermanager.deleteUser', ['user' => 'user1']);
     }
+
+    public function testCreateUserCleansInputAndGeneratesPassword(): void
+    {
+        global $auth;
+        $auth = new AuthPlugin();
+        $_SERVER['REMOTE_USER'] = 'admin';
+
+        $this->assertTrue($this->remote->call('plugin.usermanager.createUser', [
+            'user' => ' user1 ',
+            'name' => ' user one ',
+            'mail' => ' user1@localhost ',
+            'groups' => [],
+            'password' => 'password1',
+        ]));
+        $this->assertSame(
+            ['pass' => md5('password1'), 'name' => 'user one', 'mail' => 'user1@localhost', 'grps' => []],
+            $auth->users['user1']
+        );
+
+        $this->assertTrue($this->remote->call('plugin.usermanager.createUser', [
+            'user' => 'user2',
+            'name' => 'user two',
+            'mail' => 'user2@localhost',
+            'groups' => [],
+        ]));
+        $this->assertNotSame(md5(''), $auth->users['user2']['pass']);
+    }
 }

@@ -132,8 +132,8 @@ class CommonTest extends DokuWikiTest
     {
         return [
             'no rewrite' => [0, DOKU_SCRIPT . '?do=export_raw&id=ns:page&a=b'],
-            '.htaccess rewrite' => [1, '_export/raw/ns:page?a=b'],
-            'internal rewrite' => [2, DOKU_SCRIPT . '/ns:page?do=export_raw&a=b'],
+            '.htaccess rewrite' => [1, '_export/raw/{id}?a=b'],
+            'internal rewrite' => [2, DOKU_SCRIPT . '/{id}?do=export_raw&a=b'],
         ];
     }
 
@@ -142,6 +142,8 @@ class CommonTest extends DokuWikiTest
     {
         global $conf;
         $conf['userewrite'] = $rewrite;
+        // with URL rewriting on Windows, idfilter() uses ; instead of :
+        $expected = str_replace('{id}', idfilter('ns:page'), $expected);
 
         $this->assertSame(DOKU_BASE . $expected, exportlink('ns:page', 'raw', ['a' => 'b'], false, '&'));
         $this->assertSame(constant('DOKU_URL') . $expected, exportlink('ns:page', 'raw', 'a=b', true, '&'));
@@ -153,9 +155,9 @@ class CommonTest extends DokuWikiTest
     public static function mlProvider(): array
     {
         return [
-            'direct, .htaccess rewrite' => [1, true, '', '_media/ns:img.png'],
-            'direct, internal rewrite' => [2, true, 'cache=nocache', 'lib/exe/fetch.php/ns:img.png?cache=nocache'],
-            'detail, .htaccess rewrite' => [1, false, 'cache=nocache', '_detail/ns:img.png?cache=nocache'],
+            'direct, .htaccess rewrite' => [1, true, '', '_media/{id}'],
+            'direct, internal rewrite' => [2, true, 'cache=nocache', 'lib/exe/fetch.php/{id}?cache=nocache'],
+            'detail, .htaccess rewrite' => [1, false, 'cache=nocache', '_detail/{id}?cache=nocache'],
             'detail, no rewrite' => [0, false, 'cache=nocache', 'lib/exe/detail.php?cache=nocache&media=ns:img.png'],
             'detail, no rewrite, no params' => [0, false, '', 'lib/exe/detail.php?media=ns:img.png'],
         ];
@@ -166,6 +168,7 @@ class CommonTest extends DokuWikiTest
     {
         global $conf;
         $conf['userewrite'] = $rewrite;
+        $expected = str_replace('{id}', idfilter('ns:img.png'), $expected);
 
         $this->assertSame(DOKU_BASE . $expected, ml('ns:img.png', $more, $direct, '&'));
     }

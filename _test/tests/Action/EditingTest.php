@@ -388,4 +388,24 @@ class EditingTest extends ActionTestCase
         $this->assertSame('clean', rawWiki(self::PAGE));
         $this->assertSame([$lang['wordblock']], $this->messages);
     }
+
+    public function testLockedPageShowsExpiry(): void
+    {
+        global $conf, $lang;
+        $this->lockByOther();
+        // locked 10 minutes ago
+        $locktime = time() - 600;
+        touch(wikiLockFN(self::PAGE), $locktime);
+        clearstatcache();
+
+        $this->dispatch('edit', ['id' => self::PAGE]);
+
+        $this->assertStringContainsString(
+            '<li><div class="li"><strong>' . $lang['lockedby'] . '</strong> ' . editorinfo('john') . '</div></li>' .
+            '<li><div class="li"><strong>' . $lang['lockexpire'] . '</strong> ' .
+            dformat($locktime + $conf['locktime']) . ' (' . round(($conf['locktime'] - 600) / 60) . ' min)</div></li>' .
+            '</ul>' . DOKU_LF,
+            $this->content()
+        );
+    }
 }

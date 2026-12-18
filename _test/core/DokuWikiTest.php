@@ -67,6 +67,11 @@ abstract class DokuWikiTest extends TestCase
             set_time_limit(90);
         }
 
+        // a previous test may have left the session open (auth_logoff() starts it and never closes it)
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+
         // reload config
         global $conf, $config_cascade;
         $conf = array();

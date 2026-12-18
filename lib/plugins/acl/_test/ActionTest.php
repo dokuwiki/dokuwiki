@@ -108,4 +108,19 @@ class ActionTest extends AclTestCase
 
         $this->assertStringEndsWith("wiki:*\tjane\t1\n", $this->aclFileContent());
     }
+
+    public function testTreeForNestedNamespace(): void
+    {
+        saveWikiText('acltree:sub:page', 'text', 'test');
+
+        $output = $this->ajax(['ajax' => 'tree', 'sectok' => getSecurityToken(), 'ns' => 'acltree:sub']);
+
+        $this->assertStringContainsString('<li class="level3 open">', $output);
+        $this->assertStringContainsString('class="wikilink1">page</a>', $output);
+    }
+
+    public function testIgnoresUnknownAjaxCall(): void
+    {
+        $this->assertSame('', $this->ajax(['ajax' => 'unknown', 'sectok' => getSecurityToken(), 'ns' => 'wiki']));
+    }
 }

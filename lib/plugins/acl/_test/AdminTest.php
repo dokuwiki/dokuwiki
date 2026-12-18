@@ -2,6 +2,7 @@
 
 namespace dokuwiki\plugin\acl\test;
 
+use dokuwiki\test\mock\AuthRecordingPlugin;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -426,5 +427,218 @@ class AdminTest extends AclTestCase
     {
         $acl = new \admin_plugin_acl();
         $this->assertSame($expected, $acl->treeSort($a, $b) <=> 0);
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function provideCleanedUser(): array
+    {
+        return [
+            'user' => ['Jane', 'jane'],
+            'user wildcard' => ['%USER%', '%USER%'],
+            'group wildcard' => ['%GROUP%', '%GROUP%'],
+        ];
+    }
+
+    #[DataProvider('provideCleanedUser')]
+    public function testUserIsCleanedExceptWildcards(string $input, string $who): void
+    {
+        $this->useCleaningAuth();
+        $acl = $this->handle(['acl_t' => '__u__', 'acl_w' => $input]);
+        $html = $this->render($acl->html(...));
+
+        $this->assertStringContainsString('<input type="hidden" name="acl_w" value="' . $who . '" />', $html);
+    }
+
+    public function testUpdateCleansNamesAndKeepsOnlyLeadingHeader(): void
+    {
+        $this->useCleaningAuth();
+        file_put_contents($this->aclFile, "# comment between rules\n", FILE_APPEND);
+
+        $this->handle([
+            'cmd' => ['update' => 'Update'],
+            'sectok' => getSecurityToken(),
+            'acl' => [
+                'wiki:*' => ['@ALL' => '1', '@Editors' => '16', 'Jane' => '8x', '%GROUP%' => '2'],
+            ],
+        ]);
+
+        $this->assertSame(
+            self::HEADER .
+            "wiki:*\t@ALL\t1\n" .
+            "wiki:*\t@Editors\t16\n" .
+            "wiki:*\tjane\t8\n" .
+            "wiki:*\t%GROUP%\t2\n",
+            $this->aclFileContent()
+        );
+    }
+
+    public function testDeleteIgnoresPermission(): void
+    {
+        $this->handle([
+            'cmd' => ['del' => 'Delete'],
+            'sectok' => getSecurityToken(),
+            'acl_t' => '__u__',
+            'acl_w' => 'jane',
+            'acl' => '1',
+        ]);
+
+        $this->assertStringNotContainsString("\tjane\t", $this->aclFileContent());
+    }
+
+    public function testUpdateIgnoresSelectedUser(): void
+    {
+        $this->handle([
+            'cmd' => ['update' => 'Update'],
+            'sectok' => getSecurityToken(),
+            'acl_t' => '__u__',
+            'acl_w' => 'jane',
+            'acl' => ['wiki:syntax' => ['jane' => '1']],
+        ]);
+
+        $this->assertSame(self::HEADER . "wiki:syntax\tjane\t1\n", $this->aclFileContent());
+    }
+
+    public function testExplorerOpensNamespaceOfCurrentPage(): void
+    {
+        $acl = $this->handle([]);
+        $html = $this->render($acl->html(...));
+
+        $this->assertStringContainsString('<li class="level0 open">', $html);
+        $this->assertStringContainsString('>[root]</a>', $html);
+        $this->assertStringContainsString('class="wikilink1 cur">syntax</a>', $html);
+    }
+
+    /**
+     * @return array<string, array{string, string, string}>
+     */
+    public static function provideExplorerNamespace(): array
+    {
+        return [
+            'root' => ['*', 'class="idx_dir">wiki</a>', '>syntax</a>'],
+            'namespace' => ['wiki', 'class="wikilink1">syntax</a>', '>page</a>'],
+            'nested namespace' => ['acltree:sub', 'class="wikilink1">page</a>', '>syntax</a>'],
+        ];
+    }
+
+    #[DataProvider('provideExplorerNamespace')]
+    public function testExplorerOpensSelectedNamespace(string $ns, string $shown, string $hidden): void
+    {
+        saveWikiText('acltree:sub:page', 'text', 'test');
+        $acl = $this->handle(['ns' => $ns]);
+        $html = $this->render($acl->html(...));
+
+        $this->assertStringContainsString($shown, $html);
+        $this->assertStringNotContainsString($hidden, $html);
+    }
+
+    public function testTreeItemLinks(): void
+    {
+        $acl = $this->handle([]);
+
+        $dir = $acl->makeTreeItem(['id' => 'wiki', 'type' => 'd', 'open' => true, 'level' => 1]);
+        $this->assertStringContainsString('do=admin&amp;page=acl&amp;ns=wiki&amp;sectok=', $dir);
+
+        $page = $acl->makeTreeItem(['id' => 'wiki:syntax', 'type' => 'f', 'open' => false, 'level' => 2]);
+        $this->assertStringContainsString('do=admin&amp;page=acl&amp;id=wiki%3Asyntax&amp;ns=&amp;sectok=', $page);
+    }
+
+    public function testMakeTreeKeepsPageAndNamespaceOfSameName(): void
+    {
+        saveWikiText('acltree:same', 'text', 'test');
+        saveWikiText('acltree:same:page', 'text', 'test');
+        io_saveFile(mediaFN('acltree:image.png'), 'png');
+
+        $acl = $this->handle([]);
+        $items = array_map(
+            static fn($item) => $item['type'] . ':' . $item['id'],
+            array_values($acl->makeTree('acltree'))
+        );
+
+        $this->assertContains('d:acltree:same', $items);
+        $this->assertContains('f:acltree:same', $items);
+        $this->assertSame([], preg_grep('/image/', $items));
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function provideExactPermission(): array
+    {
+        return [
+            'delete' => ['editors', 'Read, Edit, Create, Upload, Delete'],
+            'create' => ['creators', 'Read, Edit, Create'],
+        ];
+    }
+
+    #[DataProvider('provideExactPermission')]
+    public function testInfoNamesExactPermission(string $group, string $names): void
+    {
+        file_put_contents($this->aclFile, "wiki:*\t@creators\t4\n", FILE_APPEND);
+        $acl = $this->handle(['ns' => 'wiki', 'acl_t' => '__g__', 'acl_w' => $group]);
+        $html = $this->render($acl->printInfo(...));
+
+        $this->assertStringContainsString('<i>' . $names . '</i>', $html);
+    }
+
+    public function testInitAclConfigSortsAndDeduplicates(): void
+    {
+        global $conf;
+        $conf['manager'] = ' boss, @mgrs ,,boss';
+        file_put_contents($this->aclFile, "start\tanna\t1\nwiki:*\tjane\t1\n", FILE_APPEND);
+
+        $acl = $this->handle([]);
+
+        $this->assertSame(['anna' => '1', 'john.doe' => '1'], $acl->acl['start']);
+        $specials = self::getInaccessibleProperty($acl, 'specials');
+        $this->assertIsArray($specials);
+        $this->assertSame(['@ALL', '@mgrs', '@user', 'boss'], array_values($specials));
+        $usersgroups = self::getInaccessibleProperty($acl, 'usersgroups');
+        $this->assertIsArray($usersgroups);
+        $this->assertSame(['@editors', 'anna', 'jane', 'john.doe'], array_values($usersgroups));
+    }
+
+    public function testRulesTableRadioButtons(): void
+    {
+        $acl = $this->handle([]);
+        $html = $this->render($acl->html(...));
+
+        $this->assertStringContainsString('<input type="radio" id="pbox', $html);
+        // page rules keep a lower permission, but can't get more than edit
+        $this->assertMatchesRegularExpression('/name="acl\[start\]\[john\.doe\]" value="0" \/>/', $html);
+        $this->assertMatchesRegularExpression(
+            '/name="acl\[start\]\[john\.doe\]" value="1" checked="checked" \/>/',
+            $html
+        );
+        $this->assertMatchesRegularExpression('/name="acl\[start\]\[john\.doe\]" value="2" \/>/', $html);
+        // namespace rules keep a lower permission and allow everything
+        $this->assertMatchesRegularExpression('/name="acl\[\*\]\[@ALL\]" value="1" checked="checked" \/>/', $html);
+        $this->assertMatchesRegularExpression('/name="acl\[\*\]\[@ALL\]" value="16" \/>/', $html);
+    }
+
+    public function testSelectMarksGroupsAndUsers(): void
+    {
+        $acl = $this->handle([]);
+        $html = $this->render($acl->html(...));
+
+        $this->assertStringContainsString('<option value="@user" class="aclgroup">', $html);
+        $this->assertStringContainsString('<option value="boss" class="acluser">', $html);
+        $this->assertStringContainsString('<option value="@editors" class="aclgroup">', $html);
+        $this->assertStringContainsString('<option value="jane" class="acluser">', $html);
+    }
+
+    /**
+     * Use an auth backend that lowercases user names like many real backends do
+     */
+    private function useCleaningAuth(): void
+    {
+        global $auth;
+        $auth = new class extends AuthRecordingPlugin {
+            public function cleanUser($user)
+            {
+                return strtolower($user);
+            }
+        };
     }
 }

@@ -48,4 +48,44 @@ class DocBlockClassTest extends \DokuWikiTest
         $this->assertEquals('Tests don\'t return anything', $methodReturn['description']);
     }
 
+    public function testOnlyPublicMembersAreListed(): void
+    {
+        $object = new class {
+            private string $hidden = ''; // @phpstan-ignore property.onlyWritten
+
+            /** @var string    The visible one */
+            public string $visible = '';
+
+            public function __construct()
+            {
+            }
+
+            private function secret(): void // @phpstan-ignore method.unused
+            {
+            }
+
+            /**
+             * A public method
+             */
+            public function open(): void
+            {
+            }
+
+            public function __destruct()
+            {
+            }
+
+            /**
+             * Another public method
+             */
+            public function last(): void
+            {
+            }
+        };
+        $doc = new DocBlockClass(new \ReflectionClass($object));
+
+        $this->assertSame(['open', 'last'], array_keys($doc->getMethodDocs()));
+        $this->assertSame(['visible'], array_keys($doc->getPropertyDocs()));
+        $this->assertSame('The visible one', $doc->getPropertyDocs()['visible']->getSummary());
+    }
 }

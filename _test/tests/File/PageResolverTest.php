@@ -208,4 +208,15 @@ class PageResolverTest extends \DokuWikiTest
         $actual = $this->callInaccessibleMethod($resolver, 'resolveAutoPlural', [$singular, '', false]);
         $this->assertEquals($singular, $actual); // requested singular has preference
     }
+
+    public function testAutoPluralFindsSingular(): void
+    {
+        $resolver = new PageResolver('arbitrary');
+        saveWikiText('some:cat', 'singular', 'singular');
+
+        $this->assertSame(
+            'some:cat',
+            $this->callInaccessibleMethod($resolver, 'resolveAutoPlural', ['some:cats', '', false])
+        );
+    }
 }

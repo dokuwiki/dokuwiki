@@ -7,6 +7,10 @@ use dokuwiki\Extension\Event;
 use dokuwiki\Remote\AccessDeniedException;
 use dokuwiki\Remote\Api;
 use dokuwiki\Remote\RemoteException;
+use dokuwiki\Remote\Response\Media;
+use dokuwiki\Remote\Response\Page;
+use dokuwiki\Remote\Response\PageChange;
+use dokuwiki\Remote\Response\User;
 use dokuwiki\Search\Indexer;
 use dokuwiki\test\mock\AuthRecordingPlugin;
 use DokuWikiTest;
@@ -391,5 +395,189 @@ class ApiCoreCallsTest extends DokuWikiTest
         $this->assertSame(233, $error->getCode());
         $this->assertSame('Failed to delete media file', $error->getMessage());
         $this->assertFileExists(mediaFN('wiki:keep.vtt'));
+    }
+
+    /**
+     * @param mixed $items list of Page or Media responses
+     * @return string[]
+     */
+    private function ids(mixed $items): array
+    {
+        $this->assertIsArray($items);
+        /** @var array<Page|Media> $items */
+        return array_map(static fn(Page|Media $item) => $item->id, $items);
+    }
+
+    public function testListPagesDefaultDepth(): void
+    {
+        saveWikiText('apitoplevel', 'text', 'create');
+        saveWikiText('apins:sub:page', 'text', 'create');
+
+        $ids = $this->ids($this->api->call('core.listPages', []));
+
+        // in the root namespace depth 1 also lists the pages of the first level namespaces
+        $this->assertContains('apitoplevel', $ids);
+        $this->assertContains('wiki:syntax', $ids);
+        $this->assertNotContains('apins:sub:page', $ids);
+    }
+
+    public function testListPagesInNestedNamespace(): void
+    {
+        saveWikiText('apins:sub:page', 'text', 'create');
+        saveWikiText('apins:sub:deep:page', 'text', 'create');
+
+        $pages = $this->api->call('core.listPages', ['namespace' => 'apins:sub']);
+
+        $this->assertSame(['apins:sub:page'], $this->ids($pages));
+        $this->assertIsArray($pages);
+        $this->assertInstanceOf(Page::class, $pages[0]);
+        $this->assertSame('', $pages[0]->hash);
+        $this->assertSame(
+            ['apins:sub:deep:page', 'apins:sub:page'],
+            $this->ids($this->api->call('core.listPages', ['namespace' => 'apins:sub', 'depth' => 2]))
+        );
+    }
+
+    public function testListAllPagesFromIndex(): void
+    {
+        global $conf, $AUTH_ACL;
+        $conf['hidepages'] = '^:hidden:';
+        $AUTH_ACL[] = "zread:*\t@user\t1";
+        foreach (['zread:page', 'apiall:b', 'apiall:a', 'hidden:page', 'private:page'] as $id) {
+            saveWikiText($id, 'text', 'create');
+            (new Indexer())->addPage($id);
+        }
+
+        $ids = $this->ids($this->api->call('core.listPages', ['depth' => 0]));
+
+        $listed = array_values(array_intersect($ids, [
+            'apiall:a', 'apiall:b', 'hidden:page', 'private:page', 'zread:page',
+        ]));
+        sort($listed);
+        $this->assertSame(['apiall:a', 'apiall:b', 'zread:page'], $listed);
+    }
+
+    public function testPageHistorySkipsMissingRevisions(): void
+    {
+        $id = 'apihistory';
+        $revs = [];
+        foreach (['one', 'two', 'three', 'four'] as $text) {
+            $this->waitForTick(true);
+            saveWikiText($id, $text, $text);
+            $revs[] = (int)filemtime(wikiFN($id));
+        }
+        unlink(wikiFN($id, $revs[1]));
+
+        $history = $this->api->call('core.getPageHistory', ['page' => $id]);
+        $this->assertIsArray($history);
+        /** @var PageChange[] $history */
+        $this->assertSame(
+            [$revs[3], $revs[2], $revs[0]],
+            array_map(static fn($change) => $change->revision, $history)
+        );
+    }
+
+    public function testLockAndUnlockPages(): void
+    {
+        global $AUTH_ACL;
+        $AUTH_ACL[] = "editonly:*\t@user\t2";
+        $pages = ['', 'readonly:page', 'editonly:page', 'apilock'];
+
+        $this->assertSame(['editonly:page', 'apilock'], $this->api->call('core.lockPages', ['pages' => $pages]));
+        $this->assertSame(['editonly:page', 'apilock'], $this->api->call('core.unlockPages', ['pages' => $pages]));
+    }
+
+    public function testSavePageSummaries(): void
+    {
+        global $lang;
+        $id = 'apisummary';
+
+        $this->api->call('core.savePage', ['page' => $id, 'text' => 'first']);
+        $this->waitForTick(true);
+        $this->api->call('core.savePage', ['page' => $id, 'text' => 'second']);
+        $this->waitForTick(true);
+        $this->api->call('core.savePage', ['page' => $id, 'text' => '']);
+
+        $changelog = new PageChangeLog($id);
+        $sums = array_map(
+            static fn($rev) => ($changelog->getRevisionInfo($rev) ?: [])['sum'] ?? null,
+            $changelog->getRevisions(-1, 3)
+        );
+        $this->assertSame([$lang['deleted'], '', $lang['created']], $sums);
+    }
+
+    public function testSavePageUnlocksAndIndexes(): void
+    {
+        $this->api->call('core.savePage', ['page' => 'apiindexed', 'text' => 'text']);
+
+        $this->assertFileDoesNotExist(wikiLockFN('apiindexed'));
+        $this->assertContains('apiindexed', (new Indexer())->getAllPages());
+    }
+
+    public function testListMediaDefaults(): void
+    {
+        io_saveFile(mediaFN('apiroot.png'), 'png');
+        io_saveFile(mediaFN('apimedia:sub:img.png'), 'png');
+        io_saveFile(mediaFN('apimedia:sub:deep:img.png'), 'png');
+
+        $root = $this->ids($this->api->call('core.listMedia', []));
+        $this->assertContains('apiroot.png', $root);
+        $this->assertNotContains('wiki:dokuwiki-128.png', $root);
+
+        $media = $this->api->call('core.listMedia', ['namespace' => 'apimedia:sub']);
+        $this->assertSame(['apimedia:sub:img.png'], $this->ids($media));
+        $this->assertIsArray($media);
+        $this->assertInstanceOf(Media::class, $media[0]);
+        $this->assertSame('', $media[0]->hash);
+    }
+
+    public function testMediaNeedsOnlyReadPermission(): void
+    {
+        global $AUTH_ACL;
+        $this->login('admin');
+        $this->api->call('core.saveMedia', ['media' => 'readonly:file.vtt', 'base64' => base64_encode("WEBVTT\n")]);
+        $this->login('jane');
+        $AUTH_ACL[] = "readonly:*\t@user\t1";
+
+        $this->assertSame(
+            base64_encode("WEBVTT\n"),
+            $this->api->call('core.getMedia', ['media' => 'readonly:file.vtt'])
+        );
+        $this->assertIsObject($this->api->call('core.getMediaInfo', ['media' => 'readonly:file.vtt']));
+        $this->assertSame([], $this->api->call('core.getMediaUsage', ['media' => 'readonly:file.vtt']));
+        $this->assertIsArray($this->api->call('core.getMediaHistory', ['media' => 'readonly:file.vtt']));
+    }
+
+    public function testLoginWithoutAcl(): void
+    {
+        global $conf, $auth;
+        $conf['useacl'] = 0;
+        $this->assertFalse((bool)$this->api->call('core.login', ['user' => 'jane', 'pass' => 'secret']));
+
+        $conf['useacl'] = 1;
+        $auth = null;
+        $this->assertFalse((bool)$this->api->call('core.login', ['user' => 'jane', 'pass' => 'secret']));
+    }
+
+    public function testWhoAmI(): void
+    {
+        $user = $this->api->call('core.whoAmI', []);
+
+        $this->assertInstanceOf(User::class, $user);
+        $this->assertSame('jane', $user->login);
+    }
+
+    public function testAclCheckForOwnNameIgnoresCase(): void
+    {
+        global $auth;
+        $auth = new class extends AuthRecordingPlugin {
+            public function isCaseSensitive()
+            {
+                return false;
+            }
+        };
+
+        // allowed without admin rights, the groups are not looked up
+        $this->assertSame(AUTH_READ, $this->api->call('core.aclCheck', ['page' => 'wiki:syntax', 'user' => 'JANE']));
     }
 }

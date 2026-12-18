@@ -62,4 +62,20 @@ class ConfigParserTest extends \DokuWikiTest {
         $this->assertTrue($conf['onoff9'] == true); //string
     }
 
+    public function testMissingFileIsEmpty(): void
+    {
+        $this->assertSame([], (new ConfigParser())->parse(__DIR__ . '/data/missing.php'));
+    }
+
+    public function testEscapedBackslashesAndEmbeddedArrayText(): void
+    {
+        $file = DOKU_TMP_DATA . 'config-parser-test.php';
+        file_put_contents($file, "<?php\n\$conf['path'] = 'C:\\\\wiki\\\\data';\n\$conf['text'] = 'no array(1, 2)';\n");
+
+        $conf = (new ConfigParser())->parse($file);
+        unlink($file);
+
+        $this->assertSame('C:\\wiki\\data', $conf['path']);
+        $this->assertSame('no array(1, 2)', $conf['text']);
+    }
 }

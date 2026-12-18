@@ -161,4 +161,49 @@ EOD;
             $this->server->output
         );
     }
+
+    /**
+     * @param string $method the method to call
+     */
+    private function request(string $method): string
+    {
+        return '<?xml version="1.0"?><methodCall><methodName>' . $method . '</methodName></methodCall>';
+    }
+
+    public function testContentTypeIsCaseInsensitiveAndIgnoresCharset(): void
+    {
+        $_SERVER['CONTENT_TYPE'] = 'Application/XML; charset=utf-8';
+        $this->server->serve($this->request('wiki.stringTestMethod'));
+
+        $this->assertStringContainsString('<methodResponse>', (string)$this->server->output);
+    }
+
+    public function testOtherContentTypesAreRejected(): void
+    {
+        $_SERVER['CONTENT_TYPE'] = 'application/json';
+
+        $this->expectException(\IXR\Exception\ServerException::class);
+        $this->expectExceptionCode(-32606);
+        $this->server->serve($this->request('wiki.stringTestMethod'));
+    }
+
+    public function testAccessDeniedWithoutLogin(): void
+    {
+        unset($_SERVER['REMOTE_USER']);
+        http_response_code(200);
+        $_SERVER['CONTENT_TYPE'] = 'text/xml';
+        $this->server->serve($this->request('wiki.accessDeniedMethod'));
+
+        $this->assertSame(401, http_response_code());
+        $this->assertStringContainsString('<int>-32603</int>', (string)$this->server->output);
+    }
+
+    public function testRemoteExceptionBecomesFault(): void
+    {
+        $_SERVER['CONTENT_TYPE'] = 'text/xml';
+        $this->server->serve($this->request('wiki.remoteExceptionMethod'));
+
+        $this->assertStringContainsString('<int>121</int>', (string)$this->server->output);
+        $this->assertStringContainsString('no such thing', (string)$this->server->output);
+    }
 }

@@ -4,6 +4,7 @@ namespace dokuwiki\test;
 
 use PHPUnit\Framework\Attributes\Group;
 use dokuwiki\Draft;
+use dokuwiki\Extension\Event;
 
 /**
  * Tests for the draft handling of edit sessions
@@ -167,5 +168,43 @@ class DraftTest extends \DokuWikiTest
 
         $fresh = new Draft($id, 'tester');
         $this->assertTrue($fresh->isDraftAvailable());
+    }
+
+    public function testDraftFileContents(): void
+    {
+        global $conf, $EVENT_HANDLER;
+        $conf['usedraft'] = 1;
+        $after = null;
+        $EVENT_HANDLER->register_hook('DRAFT_SAVE', 'AFTER', null, function (Event $event) use (&$after) {
+            $after = $event->data;
+        });
+
+        $this->setEditPost("line\r\nbreak", "PRE\n", 'SUF', 1234);
+        $draft = new Draft('draft:contents', 'tester');
+        $this->assertTrue($draft->saveDraft());
+
+        $data = unserialize((string)file_get_contents($draft->getDraftFilename()));
+        $this->assertIsArray($data);
+        $this->assertSame('draft:contents', $data['id']);
+        $this->assertSame('PRE', $data['prefix']);
+        $this->assertSame(1234, $data['date']);
+        $this->assertSame('tester', $data['client']);
+        $this->assertIsArray($after);
+        $this->assertTrue($after['hasBeenSaved']);
+        $this->assertSame("PRE\nline\nbreak\nSUF", $draft->getDraftText());
+    }
+
+    public function testDraftDate(): void
+    {
+        global $conf, $lang;
+        $conf['usedraft'] = 1;
+        $this->setEditPost('text');
+        $draft = new Draft('draft:date', 'tester');
+        $draft->saveDraft();
+        touch($draft->getDraftFilename(), 1000000);
+        clearstatcache();
+
+        $this->assertSame(1000000, $draft->getDraftDate());
+        $this->assertSame($lang['draftdate'] . ' ' . dformat(1000000), $draft->getDraftMessage());
     }
 }

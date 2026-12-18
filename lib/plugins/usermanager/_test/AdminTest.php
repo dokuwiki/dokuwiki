@@ -274,6 +274,7 @@ class AdminTest extends DokuWikiTest
         ]);
 
         $this->assertSame([$this->lang('add_ok')], $this->messages);
+        $this->assertSame(['success'], $this->messageLevels);
         $this->assertSame(
             ['name' => 'Ford Prefect', 'mail' => 'ford@example.com', 'grps' => ['user', 'hitch_hiker']],
             array_diff_key((array)$this->storedUser('ford'), ['pass' => ''])
@@ -311,14 +312,15 @@ class AdminTest extends DokuWikiTest
         ];
 
         foreach ($cases as $error => $change) {
-            $this->messages = [];
+            $this->resetMessages();
             $this->add(array_merge($valid, $change));
             $this->assertContains($this->lang($error), $this->messages, $error);
             $this->assertContains($this->lang('add_fail'), $this->messages, $error);
+            $this->assertSame(array_fill(0, count($this->messages), 'error'), $this->messageLevels, $error);
         }
         $this->assertFalse($this->storedUser('ford'));
 
-        $this->messages = [];
+        $this->resetMessages();
         $this->add(['userid' => 'testuser'] + $valid);
         $this->assertSame(
             [
@@ -348,13 +350,14 @@ class AdminTest extends DokuWikiTest
             'addUser_error_modMail_disabled' => ['usermail' => 'ford@example.com'],
         ];
         foreach ($cases as $error => $fields) {
-            $this->messages = [];
+            $this->resetMessages();
             $this->add(['userid' => 'ford'] + $fields);
             $this->assertSame([$this->lang('add_fail'), $this->lang($error)], $this->messages, $error);
+            $this->assertSame(['error', 'error'], $this->messageLevels, $error);
         }
         $this->assertSame([], $auth->calls);
 
-        $this->messages = [];
+        $this->resetMessages();
         $this->add(['userid' => 'ford']);
         $this->assertSame([$this->lang('add_ok')], $this->messages);
         $this->assertSame([['create', ['ford', '', '', '']]], $auth->calls);
@@ -391,6 +394,7 @@ class AdminTest extends DokuWikiTest
         $this->request(['fn' => ['delete' => ''], 'delete' => ['ford' => 'on', 'zaphod' => 'on']]);
 
         $this->assertSame([str_replace('%d', '2', $this->lang('delete_ok')) . '.'], $this->messages);
+        $this->assertSame(['success'], $this->messageLevels);
         $this->assertFalse($this->storedUser('ford'));
         $this->assertFalse($this->storedUser('zaphod'));
         $this->assertNotFalse($this->storedUser('testuser'));
@@ -409,6 +413,7 @@ class AdminTest extends DokuWikiTest
             ],
             $this->messages
         );
+        $this->assertSame(['error'], $this->messageLevels);
         $this->assertFalse($this->storedUser('testuser'));
     }
 
@@ -417,9 +422,10 @@ class AdminTest extends DokuWikiTest
         $_SERVER['REMOTE_USER'] = 'testuser';
         $this->request(['fn' => ['delete' => ''], 'delete' => ['testuser' => 'on']]);
         $this->assertSame([$this->lang('delete_fail_self')], $this->messages);
+        $this->assertSame(['error'], $this->messageLevels);
 
         $_SERVER['REMOTE_USER'] = 'admin';
-        $this->messages = [];
+        $this->resetMessages();
         $this->request(['fn' => ['delete' => '']]);
         $this->request(['fn' => ['delete' => ''], 'delete' => ['testuser' => 'on'], 'sectok' => 'wrong']);
         $this->assertNotFalse($this->storedUser('testuser'));
@@ -473,6 +479,7 @@ class AdminTest extends DokuWikiTest
         $html = $this->html($this->request(['fn' => ['edit' => ['nobody' => '1']]]));
 
         $this->assertSame([$this->lang('edit_usermissing')], $this->messages);
+        $this->assertSame(['error'], $this->messageLevels);
         $this->assertStringNotContainsString('name="fn[modify]"', $html);
     }
 
@@ -493,6 +500,7 @@ class AdminTest extends DokuWikiTest
         ]);
 
         $this->assertSame([$this->lang('update_ok')], $this->messages);
+        $this->assertSame(['success'], $this->messageLevels);
         $this->assertSame(
             ['name' => 'Arthur Philip Dent', 'mail' => 'arthur@earth.example.com', 'grps' => ['user', 'earthling']],
             array_diff_key((array)$this->storedUser('testuser'), ['pass' => ''])
@@ -529,6 +537,7 @@ class AdminTest extends DokuWikiTest
         ]));
 
         $this->assertSame([sprintf($this->lang('update_exists'), 'ford'), $this->lang('update_ok')], $this->messages);
+        $this->assertSame(['error', 'success'], $this->messageLevels);
         $this->assertSame('Arthur Philip Dent', ((array)$this->storedUser('testuser'))['name']);
         $this->assertSame('Ford Prefect', ((array)$this->storedUser('ford'))['name']);
         // the edit form is shown again for the old user
@@ -548,6 +557,7 @@ class AdminTest extends DokuWikiTest
         ]);
 
         $this->assertSame([$lang['regbadpass']], $this->messages);
+        $this->assertSame(['error'], $this->messageLevels);
         $this->assertSame('Arthur Dent', ((array)$this->storedUser('testuser'))['name']);
         $this->assertTrue((new auth_plugin_authplain())->checkPass('testuser', 'testpass'));
     }
@@ -578,11 +588,13 @@ class AdminTest extends DokuWikiTest
 
         $this->request($modify);
         $this->assertSame([$this->lang('update_fail')], $this->messages);
+        $this->assertSame(['error'], $this->messageLevels);
 
         // renaming without modLogin
-        $this->messages = [];
+        $this->resetMessages();
         $this->request(['userid' => 'janet'] + $modify);
         $this->assertSame([$this->lang('update_fail')], $this->messages);
+        $this->assertSame(['error'], $this->messageLevels);
 
         $this->request(['sectok' => 'wrong'] + $modify);
         $this->request(['userid' => ''] + $modify);
@@ -605,5 +617,24 @@ class AdminTest extends DokuWikiTest
             "User,\"Real Name\",Email,Groups\nford,\"Ford Prefect\",ford@example.com,\"user,crew\"\n",
             $csv
         );
+    }
+
+    public function testAddFormMarksRequiredFields(): void
+    {
+        $html = $this->html($this->request());
+
+        $fields = [
+            'userid' => true,
+            'userpass' => false,
+            'userpass2' => false,
+            'username' => true,
+            'usermail' => true,
+            'usergroups' => false,
+        ];
+        foreach ($fields as $field => $required) {
+            $this->assertMatchesRegularExpression('/<input [^>]*id="add_' . $field . '"[^>]*>/', $html, $field);
+            preg_match('/<input [^>]*id="add_' . $field . '"[^>]*>/', $html, $match);
+            $this->assertSame($required, str_contains($match[0] ?? '', 'required="required"'), $field);
+        }
     }
 }

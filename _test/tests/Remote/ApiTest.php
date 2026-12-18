@@ -361,4 +361,19 @@ class ApiTest extends \DokuWikiTest
         $remoteApi = new Api();
         $remoteApi->call('plugin.testplugin.methodString');
     }
+
+    public function testAccessDeniedCodeForRemoteUser(): void
+    {
+        global $conf, $USERINFO;
+        $conf['useacl'] = 1;
+        $conf['remoteuser'] = '@grp';
+        $USERINFO['grps'] = ['other'];
+
+        try {
+            $this->remote->ensureAccessIsAllowed(new ApiCall('time'));
+            $this->fail('No AccessDeniedException thrown');
+        } catch (AccessDeniedException $e) {
+            $this->assertSame(-32604, $e->getCode());
+        }
+    }
 }

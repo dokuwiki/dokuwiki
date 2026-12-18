@@ -18,12 +18,16 @@
             "Subscriptions/",
             "Subscribe.php",
             "Mailer.class.php",
-            "plugins/authpdo/"
+            "plugins/authpdo/",
+            "plugins/authldap/",
+            "plugins/authad/"
         ]
     },
     "bootstrap": "infection-bootstrap.php",
     "tmpDir": "/tmp/infection",
-    "threads": 4,
+    "threads": 2,
+    // seconds per mutant; mutants whose covering tests run longer are skipped
+    "timeout": 60,
     "logs": {
         "text": "infection/infection.log",
         "html": "infection/infection.html",

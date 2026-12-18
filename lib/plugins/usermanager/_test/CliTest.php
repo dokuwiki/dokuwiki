@@ -6,9 +6,11 @@ use admin_plugin_usermanager;
 use auth_plugin_authplain;
 use dokuwiki\test\mock\AuthRecordingPlugin;
 use DokuWikiTest;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use splitbrain\phpcli\Colors;
+use splitbrain\phpcli\Exception;
 use splitbrain\phpcli\Options;
 
 /**
@@ -62,7 +64,9 @@ class CliTest extends DokuWikiTest
 
     public function testCommandsAreRegistered(): void
     {
-        $options = new Options(new Colors());
+        $colors = new Colors();
+        $colors->disable(); // colored help on a TTY would not match the patterns
+        $options = new Options($colors);
         self::callInaccessibleMethod($this->cli, 'setup', [$options]);
 
         $help = $options->help();
@@ -240,5 +244,114 @@ class CliTest extends DokuWikiTest
 
         $this->assertSame(['error', 'plugin says no'], $this->cli->log[0]);
         $this->assertNotContains(['error', 'ignored'], $this->cli->log);
+    }
+
+    /**
+     * Parse a command line with the options the plugin registers
+     *
+     * @param string[] $args
+     */
+    private function parse(array $args): Options
+    {
+        global $argv;
+        $saved = $argv;
+        $argv = array_merge(['plugin.php'], $args);
+        try {
+            $colors = new Colors();
+            $colors->disable();
+            $options = new Options($colors);
+            self::callInaccessibleMethod($this->cli, 'setup', [$options]);
+            $options->parseOptions();
+        } finally {
+            $argv = $saved;
+        }
+        return $options;
+    }
+
+    /**
+     * @return array<string, array{string[], bool}>
+     */
+    public static function provideCommandLines(): array
+    {
+        return [
+            'add with login and mail' => [['add', 'ford', 'ford@example.com'], true],
+            'add without mail' => [['add', 'ford'], false],
+            'add without login' => [['add'], false],
+            'delete' => [['delete', 'ford'], true],
+            'delete without name' => [['delete'], false],
+            'addtogroup' => [['addtogroup', 'ford', 'crew'], true],
+            'addtogroup without group' => [['addtogroup', 'ford'], false],
+            'addtogroup without name' => [['addtogroup'], false],
+            'removefromgroup' => [['removefromgroup', 'ford', 'crew'], true],
+            'removefromgroup without group' => [['removefromgroup', 'ford'], false],
+            'removefromgroup without name' => [['removefromgroup'], false],
+            'list' => [['list'], true],
+        ];
+    }
+
+    /**
+     * @param string[] $args
+     */
+    #[DataProvider('provideCommandLines')]
+    public function testRequiredArguments(array $args, bool $valid): void
+    {
+        $options = $this->parse($args);
+
+        if (!$valid) $this->expectException(Exception::class);
+        $options->checkArguments();
+        $this->assertSame($args[0], $options->getCmd());
+    }
+
+    public function testOptions(): void
+    {
+        $this->assertTrue($this->parse(['list', '-v'])->getOpt('verbose'));
+        $add = $this->parse(['add', '-n', 'ford', 'ford@example.com']);
+        $this->assertTrue($add->getOpt('notify'));
+        $this->assertSame(['ford', 'ford@example.com'], $add->getArgs());
+    }
+
+    public function testHelp(): void
+    {
+        $help = $this->parse([])->help();
+
+        $this->assertStringContainsString('Manage users for this DokuWiki instance', $help);
+        foreach (['<name>', '<groups>', '<password>'] as $argument) {
+            $this->assertStringContainsString($argument, $help);
+        }
+    }
+
+    public function testGroupListsIgnoreEmptyEntries(): void
+    {
+        $this->assertSame(
+            0,
+            $this->command('cmdAdd', false, ['ford', 'ford@example.com', 'Ford', 'user,, crew,', 'towel'])
+        );
+        $this->assertSame(['user', 'crew'], ((array)$this->storedUser('ford'))['grps']);
+
+        global $auth;
+        $recording = new AuthRecordingPlugin(['modGroups' => true]);
+        $auth = $recording;
+        $this->assertSame(0, $this->command('cmdAddToGroup', ['jane', 'crew, ,']));
+        $this->assertSame([['modify', ['jane', ['grps' => ['user', 'crew']]]]], $recording->calls);
+    }
+
+    public function testGroupChangeFailuresPrintPluginMessages(): void
+    {
+        global $MSG, $auth;
+        $recording = new AuthRecordingPlugin(['modGroups' => true]);
+        $recording->modResult = false;
+        $recording->users['jane']['grps'] = ['user', 'crew'];
+        $auth = $recording;
+
+        foreach (['cmdAddToGroup', 'cmdRemoveFromGroup'] as $command) {
+            $MSG = [['lvl' => 'error', 'msg' => 'plugin says no']];
+            $this->cli->log = [];
+            try {
+                $this->command($command, ['jane', $command === 'cmdAddToGroup' ? 'towel' : 'crew']);
+            } finally {
+                $MSG = [];
+            }
+            $this->assertContains(['error', 'plugin says no'], $this->cli->log, $command);
+        }
     }
 }

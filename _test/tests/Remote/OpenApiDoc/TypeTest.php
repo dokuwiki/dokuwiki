@@ -102,4 +102,9 @@ class TypeTest extends \DokuWikiTest
         $this->assertEquals($expected, $result);
     }
 
+    public function testDoubleIsNumber(): void
+    {
+        $this->assertSame('number', (new Type('double'))->getOpenApiType());
+        $this->assertSame('number', (new Type('float'))->getOpenApiType());
+    }
 }

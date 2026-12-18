@@ -5,6 +5,7 @@ namespace dokuwiki\test\Action;
 use dokuwiki\Action\Exception\ActionException;
 use dokuwiki\Action\Exception\FatalException;
 use dokuwiki\Action\Plugin;
+use dokuwiki\ActionRouter;
 use dokuwiki\Extension\Event;
 use dokuwiki\test\mock\AuthRecordingPlugin;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -228,5 +229,112 @@ class PermissionsTest extends ActionTestCase
 
         $this->assertSame('', $this->content());
         $this->assertSame(['Failed to handle action: myplugin'], $this->messages);
+    }
+
+    public function testMessagesAreErrors(): void
+    {
+        global $conf;
+        $conf['disableactions'] = 'index';
+
+        $this->dispatch('index');
+        $this->dispatch('nonsense');
+        $this->assertSame(['error', 'error'], $this->messageLevels);
+    }
+
+    public function testLoginNeedsAcl(): void
+    {
+        global $conf;
+        $conf['useacl'] = 0;
+
+        $this->assertSame('show', $this->dispatch('login', ['id' => 'wiki:syntax']));
+    }
+
+    public function testAuthTokenNeedsNoPagePermission(): void
+    {
+        $this->login();
+
+        $this->assertSame(
+            'profile',
+            $this->dispatch('authtoken', ['id' => 'private:page', 'sectok' => getSecurityToken()])
+        );
+        $this->assertSame([], $this->messages);
+    }
+
+    public function testFatalLoopsAnswerWithServerError(): void
+    {
+        global $conf;
+        $conf['disableactions'] = 'show';
+
+        try {
+            $this->dispatch('show');
+            $this->fail('No FatalException thrown');
+        } catch (FatalException $e) {
+            $this->assertSame(500, $e->getCode());
+        }
+    }
+
+    public function testTooManyTransitionsAnswerWithServerError(): void
+    {
+        global $EVENT_HANDLER;
+        $EVENT_HANDLER->register_hook('ACTION_ACT_PREPROCESS', 'BEFORE', null, function (Event $event) {
+            throw new ActionException($event->data === 'recent' ? 'index' : 'recent');
+        });
+
+        $this->expectException(FatalException::class);
+        $this->expectExceptionCode(500);
+        $this->dispatch('recent');
+    }
+
+    public function testUnhandledPluginActionFinishesEvent(): void
+    {
+        global $EVENT_HANDLER;
+        $after = false;
+        $EVENT_HANDLER->register_hook('ACTION_ACT_PREPROCESS', 'BEFORE', null, function (Event $event) {
+            $event->preventDefault();
+        });
+        $EVENT_HANDLER->register_hook('TPL_ACT_UNKNOWN', 'AFTER', null, function () use (&$after) {
+            $after = true;
+        });
+        $this->dispatch('myplugin');
+        $this->content();
+
+        $this->assertTrue($after);
+        $this->assertSame(['error'], $this->messageLevels);
+    }
+
+    public function testRouterIsKeptUntilReinitialized(): void
+    {
+        $this->dispatch('recent');
+
+        $this->assertSame($this->router, ActionRouter::getInstance());
+        $this->assertNotSame($this->router, ActionRouter::getInstance(true));
+    }
+
+    public function testPreprocessEventIsFinished(): void
+    {
+        global $EVENT_HANDLER;
+        $after = [];
+        $EVENT_HANDLER->register_hook('ACTION_ACT_PREPROCESS', 'AFTER', null, function (Event $event) use (&$after) {
+            $after[] = $event->data;
+        });
+
+        $this->dispatch('recent');
+        $this->assertSame(['recent'], $after);
+    }
+
+    public function testUnexpectedErrorsAnswerWithServerError(): void
+    {
+        global $EVENT_HANDLER;
+        $EVENT_HANDLER->register_hook('ACTION_ACT_PREPROCESS', 'BEFORE', null, function () {
+            throw new \RuntimeException('broken plugin');
+        });
+        http_response_code(200);
+
+        try {
+            $this->dispatch('recent');
+            $this->fail('No exception thrown');
+        } catch (\RuntimeException) {
+            $this->assertSame(500, http_response_code());
+        }
     }
 }
