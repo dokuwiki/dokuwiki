@@ -56,6 +56,18 @@ docker compose --profile e2e run --rm --no-deps --publish 9323:9323 --entrypoint
 - When a test fails, its trace, screenshot and video land in `tests/e2e/test-results/`.
 - Keep the `@playwright/test` version in `package.json` equal to the image tag in `docker-compose.yml`.
 
+### External extensions (plugins and templates)
+
+[Extensions](https://www.dokuwiki.org/extensions) is DokuWiki's name for plugins and templates together.
+
+```sh
+docker compose --profile extensions run --rm extensions-install  # pinned ones from tests/extensions/extensions.txt
+DOKUWIKI_EXTENSIONS=1 docker compose --profile e2e run --rm e2e  # wiki-e2e with them
+```
+
+- They go to the `extensions` volume (or `EXTENSIONS_DIR` in `.env`, outside the repo), so phpcs, PHPStan and the dev wiki never see them.
+- `wiki-e2e` has `lib/plugins` and `lib/tpl` in tmpfs too, seeded from the repo plus the volume.
+
 ## PHP version, Xdebug, Mail
 
 ```sh

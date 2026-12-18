@@ -42,21 +42,42 @@ services:
 
   # Throwaway wiki for the E2E tests: data/ and conf/ live in tmpfs and are
   # filled on every start the same way the PHPUnit bootstrap does it:
-  # conf/ defaults + _test/conf, data from _test/data.
+  # conf/ defaults + _test/conf, data from _test/data. lib/plugins and lib/tpl
+  # are tmpfs copies of the repo ones, plus the external ones from the
+  # extensions volume with DOKUWIKI_EXTENSIONS=1.
   wiki-e2e:
     <<: *php
     profiles: [e2e]
     environment:
       DOKUWIKI_SEED: "1"
+      DOKUWIKI_EXTENSIONS: ${DOKUWIKI_EXTENSIONS:-0}
       MAIL_HOST: mailpit
     volumes:
       - .:/var/www/dokuwiki
       - ./conf:/seed/conf:ro
       - ./_test/conf:/seed/test-conf:ro
       - ./_test/data:/seed/data:ro
+      - ./lib/plugins:/seed/plugins:ro
+      - ./lib/tpl:/seed/tpl:ro
+      - ${EXTENSIONS_DIR:-extensions}:/extensions:ro
     tmpfs:
       - /var/www/dokuwiki/data
       - /var/www/dokuwiki/conf
+      - /var/www/dokuwiki/lib/plugins
+      - /var/www/dokuwiki/lib/tpl
+
+  # Installs the pinned external plugins and templates (tests/extensions/extensions.txt)
+  # into the extensions volume, outside the repo tree.
+  extensions-install:
+    <<: *php
+    profiles: [extensions]
+    entrypoint: ["sh", "/tests/extensions/install.sh"]
+    command: []
+    healthcheck:
+      test: ["NONE"]
+    volumes:
+      - ./tests/extensions:/tests/extensions:ro
+      - ${EXTENSIONS_DIR:-extensions}:/extensions
 
   e2e:
     image: mcr.microsoft.com/playwright:v1.66.0-noble
@@ -78,3 +99,4 @@ services:
 volumes:
   composer:
   e2e-node-modules:
+  extensions:

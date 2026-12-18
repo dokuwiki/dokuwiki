@@ -1,0 +1,35 @@
+# External extensions (plugins and templates, https://www.dokuwiki.org/extensions) for the regression tests, see PLAN.md.
+# type      name            repo                                                            commit (full SHA)                         status
+plugin      addnewpage      https://github.com/dregad/dokuwiki-plugin-addnewpage            b28746fe09cea86455ad32c95438b0b385f3f010  ok      # 2026-11-21; strftime
+plugin      blockquote      https://github.com/dokufreaks/plugin-blockquote                 6f344fda24ca4ef687503864a6ec5ea63addeb92  ok      # v2016-04-03
+plugin      box             https://github.com/Chris--S/dokuwiki-plugin-box                 8002d06f9a266d87d030b41d294b41d00ea90468  ok
+plugin      cloud           https://github.com/dokufreaks/plugin-cloud                      6829ca053b247c9ec3fe45ee3b99bcbbaa2f8d3f  ok      # 2023-02-11
+plugin      columns         https://github.com/dwp-forge/columns                            291ba82bc4e469fde0a1e8298addcaebd57b46db  ok      # v.2023-06-16
+plugin      copy2clipboard  https://github.com/schplurtz/dokuwiki-plugin-copy2clipboard     dd3954092f6284e71d385a25245c2ec53c56f56e  ok      # JS only
+plugin      dir             https://github.com/lupo49/dokuwiki-plugin-dir                   340f617ddfabc88b2aea84c0de01d3f876c7793c  broken  # partly broken, to be reimplemented; strftime; needs pagelist
+plugin      discussion      https://github.com/dokufreaks/plugin-discussion                 576d61eb37d41fa8452dda9cd29ea27e06ceadbe  ok      # 2025-07-04; strftime; needs pagelist
+plugin      dropfiles       https://github.com/cosmocode/dokuwiki-plugin-dropfiles          03855a5b6d12552e72b56c6e63c08ea13a5fc59f  ok      # 2020-03-18; unchanged since 2020, works on Mort (checked by hand 2026-12-17)
+plugin      folded          https://github.com/dokufreaks/plugin-folded                     d61f21a7112c52d6b52624fe1d2b02eaa8af3dcd  ok      # 2023-07-22
+plugin      gallery         https://github.com/splitbrain/dokuwiki-plugin-gallery           ddde5b9bd0b27690a055c5db580249b1ccc614b2  ok      # 2026-09-02
+plugin      include         https://github.com/dokufreaks/plugin-include                    0d9939dd70aa193f1c08b39218202d3c5104984e  ok      # 2026-11-19
+plugin      loadskin        https://github.com/selfthinker/dokuwiki-plugin-loadskin         c97741050640114271ad7730d8c96099744b07fa  ok      # v2017-01-15, to be bundled
+plugin      mcp             https://github.com/cosmocode/dokuwiki-plugin-mcp                c44faefa170c63435ccd19c3a25e84e2e2a24c53  ok      # 2026-08-04; remote API only
+plugin      move            https://github.com/michitux/dokuwiki-plugin-move                5316a909509f2fe5e8b1df181bcf88781a787dfe  ok      # 2026-06-16
+plugin      navi            https://github.com/cosmocode/navi                               81ec3b033f6016604fba4777beb5ea42d628ea1c  ok      # 2023-02-15
+plugin      note            https://github.com/AnaelMobilia/dokuwiki-plugin-note            f41cd6594f563b198bd113a39a7e17667c3e3ceb  ok
+plugin      nspages         https://codeberg.org/gturri/nspages                             424574c6dc7f45bd196bcea7805ef16a0e8d0236  ok      # no release tags
+plugin      orphanswanted   https://github.com/lupo49/dokuwiki-plugin-orphanswanted         54262becefb1608379094928a7776d8db4e215d3  ok      # 2023-05-30
+plugin      pagehere        https://github.com/cosmocode/dokuwiki-plugin-pagehere           e7ba4b2e2209d98d0941a71130cf787fcf18135f  ok
+plugin      pagelist        https://github.com/dokufreaks/plugin-pagelist                   53f63e4842a91d5f1bc5eb1259d0cffc33fe110a  ok      # 2023-08-27; needed by dir, discussion, tag, tagfilter
+plugin      s5              https://github.com/splitbrain/dokuwiki-plugin-s5                2e4ef7e2d9784137d710381e9855c272ffaf4482  ok      # 2026-03-08; strftime
+plugin      searchindex     https://github.com/splitbrain/dokuwiki-plugin-searchindex       7a8685e43baaff8dc20a84087b96aaf43e7eeb90  ok      # 2026-11-10; admin page over the indexer
+plugin      searchstats     https://github.com/LMS235/dokuwiki-plugin-searchstats           56b0bf87c22ee2b5f0bddbdc84a148a027fc5548  ok      # 2026-12-11
+plugin      shortcutkey     https://github.com/dryoo/dokuwiki-plugin-shortcutkey            4d2e05ee7eea8fbcf86af3b1cc407434c9bd67d7  ok      # JS only
+plugin      svgembed        https://github.com/restlessminded/dokuwiki-plugin-svgEmbed      7bf00540225e86959e0d65ab8b58b49e53ae4b76  ok
+plugin      tag             https://github.com/dokufreaks/plugin-tag                        6c862059cc41df6938a24ad9a49fc4812b467b21  ok      # 2023-10-17; needs pagelist
+plugin      tagfilter       https://github.com/lisps/tagfilter                              2892cd25f13131e09dc6b5dc55c9ebfc93370905  ok      # 2020-02-21; needs pagelist and tag; utf8_strtolower
+plugin      todo            https://github.com/leibler/dokuwiki-plugin-todo                 71f7c1d5193457358fdc04d7d7d7cf63edc0d56a  ok      # tag latest
+plugin      upgrade         https://github.com/splitbrain/dokuwiki-plugin-upgrade           49de7b2498b5d292dc2c494a80c82242d1f014f5  ok      # 2026-07-23, admin page only until forked
+plugin      wrap            https://github.com/selfthinker/dokuwiki_plugin_wrap             0fe74b4d407fca551e2bc1aefb19a5279d5cdd0d  ok      # v2026-06-02
+template    bootstrap3      https://github.com/giterlizzi/dokuwiki-template-bootstrap3      1870c6441deb8df4ec0e43bd208caae0deeae95b  ok      # v2026-10-28; own integration with tag, discussion and other plugins
+template    white           https://github.com/ipari/dokuwiki-template-white                92aa842daa68291c5091a6e8c6ff9eecffe22931  ok      # v2026-07-21

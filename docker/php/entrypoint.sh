@@ -12,10 +12,19 @@ DEFAULT_CONF="acronyms.conf dokuwiki.php entities.conf interwiki.conf license.ph
 
 # E2E mode: data/ and conf/ are empty tmpfs mounts, fill them like the
 # PHPUnit bootstrap does: conf defaults + _test/conf, data from _test/data.
+# lib/plugins and lib/tpl get the repo ones and, with DOKUWIKI_EXTENSIONS=1,
+# the external ones from tests/extensions/install.sh.
 if [ "${DOKUWIKI_SEED:-0}" = 1 ]; then
     for f in $DEFAULT_CONF; do cp /seed/conf/$f "$DW/conf/"; done
     cp --archive "$TEST_CONF/." "$DW/conf/"
     cp --archive /seed/data/. "$DW/data/"
+    for d in plugins tpl; do
+        cp --archive "/seed/$d/." "$DW/lib/$d/"
+        if [ "${DOKUWIKI_EXTENSIONS:-0}" = 1 ]; then
+            [ -d "/extensions/$d" ] || { echo "dokuwiki-entrypoint: /extensions/$d is missing, run extensions-install" >&2; exit 1; }
+            cp --archive "/extensions/$d/." "$DW/lib/$d/"
+        fi
+    done
 fi
 
 owner_uid=$(stat --format=%u "$DW/data")
