@@ -1,0 +1,7 @@
+====== columns ======
+
+<columns 100% 50% ->
+Left column.
+<newcolumn>
+Right column.
+</columns>

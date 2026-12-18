@@ -1,0 +1,7 @@
+====== svgembed ======
+
+{{extensions:circle.svg}}
+
+{{extensions:circle.svg?200}}
+
+{{tag>svgembed}}

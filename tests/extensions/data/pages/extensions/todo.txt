@@ -1,0 +1,8 @@
+====== todo ======
+
+  * <todo>Open item</todo>
+  * <todo #>Done item</todo>
+
+<note>Notes and todos together.</note>
+
+{{tag>todo}}

@@ -1,0 +1,5 @@
+====== copy2clipboard ======
+
+<code bash>
+echo "copy me"
+</code>

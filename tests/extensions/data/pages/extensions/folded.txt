@@ -1,0 +1,7 @@
+====== folded ======
+
+Inline: ++ Show more | hidden inline text ++
+
+++++ Folded block |
+Hidden block text.
+++++

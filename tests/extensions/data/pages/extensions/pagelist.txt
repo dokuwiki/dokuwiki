@@ -1,0 +1,6 @@
+====== pagelist ======
+
+<pagelist>
+  * [[extensions:note]]
+  * [[extensions:box]]
+</pagelist>

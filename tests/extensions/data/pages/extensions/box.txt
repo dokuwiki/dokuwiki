@@ -1,0 +1,17 @@
+====== box ======
+
+<box left red|Red box>
+Text in a red box on the left.
+</box>
+
+<box orange>
+Text in an orange box.
+</box>
+
+<box 50% round blue|Blue box>
+Half-width round box with a **tag** inside: {{tag>box}}
+</box>
+
+<box green right>
+<note>A note inside a box.</note>
+</box>

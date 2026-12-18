@@ -1,6 +1,6 @@
 # Regression tests for plugins and templates: plan
 
-As of 2026-12-18. Of the 40 plugins we use, 10 are bundled and 30 are external. None of the external ones needs a database, all are GPL-2, and 22 of 30 extend the legacy `DokuWiki_*_Plugin` classes, so the legacy adapter must keep them. Every plugin gets a smoke E2E test in the nightly and manual runs. Deeper tests cover move, tag and discussion. The templates dokuwiki, Bootstrap3 and white are tested the same way.
+As of 2026-12-18. Of the 40 plugins we use, 10 are bundled and 30 are external. None of the external ones needs a database, all have GPL-compatible licenses, and 22 of 30 extend the legacy `DokuWiki_*_Plugin` classes, so the legacy adapter must keep them. Every plugin gets a smoke E2E test in the nightly and manual runs. Deeper tests cover move, tag and discussion. The templates dokuwiki, Bootstrap3 and white are tested the same way.
 
 Plugins and templates together are called [extensions](https://www.dokuwiki.org/extensions) in DokuWiki (hence the [Extension Manager](https://www.dokuwiki.org/plugin:extension)), so files, the volume and the service use that name.
 

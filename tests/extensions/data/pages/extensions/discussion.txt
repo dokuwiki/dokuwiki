@@ -1,0 +1,5 @@
+====== discussion ======
+
+Page with comments. {{tag>discussion}}
+
+~~DISCUSSION~~

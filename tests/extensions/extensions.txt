@@ -10,9 +10,9 @@ plugin      dir             https://github.com/lupo49/dokuwiki-plugin-dir       
 plugin      discussion      https://github.com/dokufreaks/plugin-discussion                 576d61eb37d41fa8452dda9cd29ea27e06ceadbe  ok      # 2025-07-04; strftime; needs pagelist
 plugin      dropfiles       https://github.com/cosmocode/dokuwiki-plugin-dropfiles          03855a5b6d12552e72b56c6e63c08ea13a5fc59f  ok      # 2020-03-18; unchanged since 2020, works on Mort (checked by hand 2026-12-17)
 plugin      folded          https://github.com/dokufreaks/plugin-folded                     d61f21a7112c52d6b52624fe1d2b02eaa8af3dcd  ok      # 2023-07-22; unused in production
-plugin      gallery         https://github.com/splitbrain/dokuwiki-plugin-gallery           ddde5b9bd0b27690a055c5db580249b1ccc614b2  ok      # 2026-09-02
+plugin      gallery         https://github.com/splitbrain/dokuwiki-plugin-gallery           ddde5b9bd0b27690a055c5db580249b1ccc614b2  broken  # E_WARNING Array to string: passes an array title to internalmedia(); 2026-09-02
 plugin      include         https://github.com/dokufreaks/plugin-include                    0d9939dd70aa193f1c08b39218202d3c5104984e  ok      # 2026-11-19; unused in production
-plugin      loadskin        https://github.com/selfthinker/dokuwiki-plugin-loadskin         c97741050640114271ad7730d8c96099744b07fa  ok      # v2017-01-15, to be bundled
+plugin      loadskin        https://github.com/selfthinker/dokuwiki-plugin-loadskin         c97741050640114271ad7730d8c96099744b07fa  broken  # E_WARNING undefined REMOTE_USER for anonymous users; v2017-01-15, to be bundled
 plugin      mcp             https://github.com/cosmocode/dokuwiki-plugin-mcp                c44faefa170c63435ccd19c3a25e84e2e2a24c53  ok      # 2026-08-04; remote API only
 plugin      move            https://github.com/michitux/dokuwiki-plugin-move                5316a909509f2fe5e8b1df181bcf88781a787dfe  ok      # 2026-06-16
 plugin      navi            https://github.com/cosmocode/navi                               81ec3b033f6016604fba4777beb5ea42d628ea1c  ok      # 2023-02-15; unused in production
@@ -25,7 +25,7 @@ plugin      s5              https://github.com/splitbrain/dokuwiki-plugin-s5    
 plugin      searchindex     https://github.com/splitbrain/dokuwiki-plugin-searchindex       7a8685e43baaff8dc20a84087b96aaf43e7eeb90  ok      # 2026-11-10; admin page over the indexer
 plugin      searchstats     https://github.com/LMS235/dokuwiki-plugin-searchstats           56b0bf87c22ee2b5f0bddbdc84a148a027fc5548  ok      # 2026-12-11
 plugin      shortcutkey     https://github.com/dryoo/dokuwiki-plugin-shortcutkey            4d2e05ee7eea8fbcf86af3b1cc407434c9bd67d7  ok      # JS only
-plugin      svgembed        https://github.com/restlessminded/dokuwiki-plugin-svgEmbed      7bf00540225e86959e0d65ab8b58b49e53ae4b76  ok
+plugin      svgembed        https://github.com/restlessminded/dokuwiki-plugin-svgEmbed      7bf00540225e86959e0d65ab8b58b49e53ae4b76  broken  # E_WARNING undefined variables and keys in syntax.php
 plugin      tag             https://github.com/dokufreaks/plugin-tag                        6c862059cc41df6938a24ad9a49fc4812b467b21  ok      # 2023-10-17; needs pagelist
 plugin      todo            https://github.com/leibler/dokuwiki-plugin-todo                 71f7c1d5193457358fdc04d7d7d7cf63edc0d56a  ok      # tag latest
 plugin      upgrade         https://github.com/splitbrain/dokuwiki-plugin-upgrade           49de7b2498b5d292dc2c494a80c82242d1f014f5  ok      # 2026-07-23, admin page only until forked

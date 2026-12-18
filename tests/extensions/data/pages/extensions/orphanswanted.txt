@@ -1,0 +1,13 @@
+====== orphanswanted ======
+
+<note>Lists below.</note>
+
+<WRAP half column>
+~~ORPHANSWANTED:orphans~~
+</WRAP>
+
+<WRAP half column>
+~~ORPHANSWANTED:wanted~~
+</WRAP>
+
+{{tag>orphanswanted}}

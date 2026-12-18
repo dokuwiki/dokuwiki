@@ -1,0 +1,13 @@
+====== wrap ======
+
+<WRAP half column>
+Left half.
+</WRAP>
+
+<WRAP center round todo 60%>
+Centered todo box.
+</WRAP>
+
+<WRAP group>
+Group with a <wrap hi>highlighted</wrap> word. {{tag>wrap}}
+</WRAP>

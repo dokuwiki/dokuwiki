@@ -1,0 +1,5 @@
+====== tag ======
+
+Tagged page. {{tag>e2e-tag second}}
+
+{{topic>e2e-tag}}

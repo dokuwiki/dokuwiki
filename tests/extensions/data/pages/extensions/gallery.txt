@@ -1,0 +1,3 @@
+====== gallery ======
+
+{{gallery>extensions:gallery?lightbox&showname&showtitle}}

@@ -68,7 +68,9 @@ docker compose run --rm --no-deps --volume /path/to/data/pages:/pages:ro --entry
 ```
 
 - They go to the `extensions` volume (or `EXTENSIONS_DIR` in `.env`, outside the repo), so phpcs, PHPStan and the dev wiki never see them.
-- `wiki-e2e` has `lib/plugins` and `lib/tpl` in tmpfs too, seeded from the repo plus the volume.
+- `wiki-e2e` has `lib/plugins` and `lib/tpl` in tmpfs too, seeded from the repo plus the volume, and gets the example pages
+  and conf from `tests/extensions/{data,conf}`. `specs/extensions/` tests each plugin on its page and fails on errors in
+  `data/log` that point into it. A plugin marked `broken` in `extensions.txt` is expected to fail.
 
 ## PHP version, Xdebug, Mail
 

@@ -1,0 +1,7 @@
+====== note ======
+
+<note>A classic note with a [[extensions:box|link]].</note>
+
+<note>Second note on the same page.</note>
+
+{{tag>note}}

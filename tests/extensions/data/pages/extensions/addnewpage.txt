@@ -1,0 +1,5 @@
+====== addnewpage ======
+
+{{NEWPAGE}}
+
+{{NEWPAGE>extensions}}
