@@ -88,9 +88,19 @@ class AdminTest extends ConfigTestCase
         global $conf;
         $conf['allowdebug'] = 1;
 
-        $html = $this->html($this->admin());
+        $admin = $this->admin();
+        $html = $this->html($admin);
 
-        $this->assertStringContainsString('<h1 id="undefined_settings">', $html);
+        // html() declares a named function for this list, so a second call in the same process is fatal
+        $this->assertStringContainsString(
+            '</table></div></fieldset><h1 id="undefined_settings">' . $admin->getLang('_header_undefined') . '</h1>'
+            . '<fieldset><div class="table"><table class="inline"><tr><td class="label">',
+            $html
+        );
+        $this->assertStringContainsString(
+            '</table></div></fieldset><p><input type="hidden" name="do"     value="admin" />',
+            $html
+        );
         $this->assertStringContainsString('$conf[\'dwtest_unknown\']', $html);
         $this->assertStringContainsString('$conf[\'plugin\'][\'dwtestconf\'][\'nodefault\']', $html);
     }
@@ -184,5 +194,61 @@ class AdminTest extends ConfigTestCase
         $this->assertContains(['#plugin_settings', 1], $toc);
         $this->assertContains(['#' . self::PREFIX . 'plugin_settings_name', 2], $toc);
         $this->assertSame(['#undefined_settings', 1], end($toc));
+    }
+
+    public function testFormHtml(): void
+    {
+        global $lang;
+        $admin = $this->admin();
+        $html = $this->html($admin);
+        $outkey = static fn($key) => '<span class="outkey"><a href="https://www.dokuwiki.org/config:' . $key . '">';
+
+        $this->assertStringContainsString(
+            '<div id="config__manager"><form id="dw__configform" action="' . script()
+                . '" method="post" autocomplete="off">'
+            . '<div class="no"><input type="hidden" name="id" value="start" /></div>'
+            . '<div class="no"><input type="hidden" name="sectok" value="' . getSecurityToken() . '" /></div>' . "\n"
+            . '<h1 id="dokuwiki_settings">' . $admin->getLang('_header_dokuwiki') . '</h1>'
+            . '<fieldset id="_basic"><legend>' . $admin->getLang('_basic')
+            . '</legend><div class="table"><table class="inline">'
+            . '<tr><td class="label">' . $outkey('title') . 'title</a></span>'
+            . '<label for="config___title">' . $admin->getLang('title') . '</label></td>'
+            . '<td class="value"><input id="config___title" name="config[title]" type="text" class="edit" value="My '
+            . 'Test Wiki" /></td></tr>'
+            . '<tr class="default"><td class="label">' . $outkey('startpage') . 'start</a></span>'
+            . '<img src="' . DOKU_BASE . 'lib/plugins/config/images/warning.png" alt="warning" title="'
+            . $admin->getLang('warning') . '" />'
+            . '<label for="config___start">' . $admin->getLang('start') . '</label></td>',
+            $html
+        );
+        $this->assertStringContainsString(
+            '</table></div></fieldset><h1 id="plugin_settings">' . $admin->getLang('_header_plugin') . '</h1>'
+            . '<fieldset id="' . self::PREFIX
+            . 'plugin_settings_name"><legend>Dwtestconf</legend><div class="table"><table class="inline">'
+            . '<tr class="default"><td class="label"><span class="outkey">plugin»dwtestconf»greeting</span>'
+            . '<label for="config___' . self::PREFIX . 'greeting">How to greet</label></td>'
+            . '<td class="value"><input id="config___' . self::PREFIX . 'greeting" name="config[' . self::PREFIX
+            . 'greeting]"'
+            . ' type="text" class="edit" value="hello" /></td></tr>',
+            $html
+        );
+        $this->assertStringEndsWith(
+            '</table></div></fieldset><p><input type="hidden" name="do"     value="admin" />'
+            . '<input type="hidden" name="page"   value="config" /><input type="hidden" name="save"   value="1" />'
+            . '<button type="submit" name="submit" accesskey="s">' . $lang['btn_save'] . '</button>'
+            . '<button type="reset">' . $lang['btn_reset'] . '</button></p></form></div>',
+            $html
+        );
+    }
+
+    public function testInvalidValueIsMarkedAsError(): void
+    {
+        $html = $this->html($this->save([self::PREFIX . 'greeting' => 'NOT VALID'], getSecurityToken()));
+
+        $this->assertStringContainsString(
+            '<label for="config___' . self::PREFIX . 'greeting">How to greet</label></td>'
+            . '<td class="value error"><input id="config___' . self::PREFIX . 'greeting"',
+            $html
+        );
     }
 }
