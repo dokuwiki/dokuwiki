@@ -142,4 +142,130 @@ class AdminTest extends DokuWikiTest
 
         $this->assertSame('SPAM two', rawWiki('revert:spammed'));
     }
+
+    /**
+     * A language string of the plugin.
+     */
+    private function lang(string $key): string
+    {
+        return (new \admin_plugin_revert())->getLang($key);
+    }
+
+    public function testSearchFormHtml(): void
+    {
+        global $lang;
+        $html = $this->html(['filter' => 'a "b"']);
+
+        $this->assertStringStartsWith(
+            (new \admin_plugin_revert())->locale_xhtml('intro')
+            . '<form action="" method="post"><div class="no">'
+            . '<label>' . $this->lang('filter') . ': </label>'
+            . '<input type="text" name="filter" class="edit" value="a &quot;b&quot;" /> '
+            . '<button type="submit">' . $lang['btn_search'] . '</button> '
+            . '<span>' . $this->lang('note1') . '</span>'
+            . '</div></form><br /><br /><hr /><br />',
+            $html
+        );
+    }
+
+    public function testListItemHtml(): void
+    {
+        global $lang;
+        $this->waitForTick(true);
+        saveWikiText('revert:spammed', 'SPAM <three>', 'more & more', true);
+        $date = filemtime(wikiFN('revert:spammed'));
+
+        $html = $this->html(['filter' => 'SPAM']);
+        $this->assertStringContainsString(
+            '<form action="" method="post"><div class="no"><input type="hidden" name="filter" value="SPAM" />'
+            . '<div class="no"><input type="hidden" name="sectok" value="' . getSecurityToken() . '" /></div>' . NL
+            . '<ul>'
+            . '<li class="minor"><div class="li">'
+            . '<input type="checkbox" name="revert[]" value="revert:spammed" checked="checked" id="revert__1" />'
+            . ' <label for="revert__1">' . dformat((int)$date) . '</label> '
+            . '<a href="' . wl('revert:spammed', 'do=diff') . '"><img src="' . DOKU_BASE . 'lib/images/diff.png"'
+            . ' width="15" height="11" title="' . $lang['diff'] . '" alt="' . $lang['diff'] . '" /></a> '
+            . '<a href="' . wl('revert:spammed', 'do=revisions') . '"><img src="' . DOKU_BASE
+            . 'lib/images/history.png"'
+            . ' width="12" height="14" title="' . $lang['btn_revs'] . '" alt="' . $lang['btn_revs'] . '" /></a> '
+            . html_wikilink(':revert:spammed', 'revert:spammed') . ' – more &amp; more'
+            . ' <span class="user">jane ' . clientIP(true) . '</span></div></li>'
+            . '<li><div class="li">'
+            . '<input type="checkbox" name="revert[]" value="revert:allspam" checked="checked" id="revert__2" />',
+            $html
+        );
+        $this->assertStringEndsWith(
+            '</div></li></ul><p><button type="submit">' . $this->lang('revert') . '</button> '
+            . sprintf($this->lang('note2'), 'SPAM') . '</p></div></form>',
+            $html
+        );
+    }
+
+    public function testListUsesHeadingsWhenConfigured(): void
+    {
+        global $conf;
+        $conf['useheading'] = 'navigation';
+        saveWikiText('revert:spammed', "====== Title ======\nSPAM", 'edit');
+
+        $html = $this->html(['filter' => 'SPAM']);
+        $this->assertStringContainsString(html_wikilink(':revert:spammed') . ' – edit', $html);
+    }
+
+    public function testRevertOutput(): void
+    {
+        $this->saveRevisions('revert:spammed', ['clean text', 'SPAM one']);
+        $clean = (new \dokuwiki\ChangeLog\PageChangeLog('revert:spammed'))->getRevisions(0, 1)[0];
+
+        $html = $this->html([
+            'filter' => 'SPAM',
+            'revert' => ['revert:spammed', 'revert:allspam'],
+            'sectok' => getSecurityToken(),
+        ]);
+
+        $this->assertStringEndsWith(
+            '<hr /><br /><p>' . $this->lang('revstart') . '</p><ul>'
+            . '<li><div class="li">' . sprintf($this->lang('reverted'), 'revert:spammed', $clean) . '</div></li>'
+            . '<li><div class="li">' . sprintf($this->lang('removed'), 'revert:allspam') . '</div></li>'
+            . '</ul><p>' . $this->lang('revstop') . '</p>',
+            $html
+        );
+        $info = (new \dokuwiki\ChangeLog\PageChangeLog('revert:spammed'))->getCurrentRevisionInfo();
+        $this->assertIsArray($info);
+        $this->assertSame('old revision restored', $info['sum']);
+    }
+
+    public function testRevertWithoutCleanRevisionRestoresTheOldestSearchedOne(): void
+    {
+        // all old revisions contain the term: the oldest one is restored, spam included
+        $this->saveRevisions('revert:spammed', ['SPAM a', 'SPAM b']);
+        $this->html(['filter' => 'SPAM', 'revert' => ['revert:spammed'], 'sectok' => getSecurityToken()]);
+
+        $this->assertSame('SPAM two', rawWiki('revert:spammed'));
+    }
+
+    public function testRevertNormalizesTheId(): void
+    {
+        $this->saveRevisions('revert:spammed', ['clean text', 'SPAM one']);
+        $this->html(['filter' => 'SPAM', 'revert' => ['Revert:Spammed'], 'sectok' => getSecurityToken()]);
+
+        $this->assertSame('clean text', rawWiki('revert:spammed'));
+    }
+
+    public function testOnlyTheConfiguredNumberOfOldRevisionsIsSearched(): void
+    {
+        $plugin = new class extends \admin_plugin_revert {
+            /** @var int */
+            protected $max_revs = 1;
+        };
+        $this->saveRevisions('revert:spammed', ['clean text', 'SPAM one', 'SPAM current']);
+        global $INPUT;
+        $_REQUEST = $_POST = ['filter' => 'SPAM', 'revert' => ['revert:spammed'], 'sectok' => getSecurityToken()];
+        $INPUT = new Input();
+        ob_start();
+        $plugin->html();
+        ob_end_clean();
+
+        // the only searched revision contains the term, so its text is restored
+        $this->assertSame('SPAM one', rawWiki('revert:spammed'));
+    }
 }
