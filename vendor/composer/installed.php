@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'dokuwiki/dokuwiki',
-        'pretty_version' => 'dev-master',
-        'version' => 'dev-master',
-        'reference' => '6b6e59fb25029545a3798faf94050ae62534da79',
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => '1568b51cc17905516370db7d956d544075e0b600',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'dokuwiki/dokuwiki' => array(
-            'pretty_version' => 'dev-master',
-            'version' => 'dev-master',
-            'reference' => '6b6e59fb25029545a3798faf94050ae62534da79',
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '1568b51cc17905516370db7d956d544075e0b600',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

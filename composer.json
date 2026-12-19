@@ -28,7 +28,11 @@
         "splitbrain/slika": "^1.2.1",
         "kissifrot/php-ixr": "dev-dokuwiki",
         "splitbrain/php-jsstrip": "^1.0",
-        "php81_bc/strftime": "dev-fallback-intl"
+        "php81_bc/strftime": "dev-fallback-intl",
+        "ext-bcmath": "*",
+        "ext-zlib": "*",
+        "ext-bz2": "*",
+        "ext-xml": "*"
     },
     "config": {
         "platform": {

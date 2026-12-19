@@ -227,7 +227,6 @@
                 "vimeo/psalm": "^4|^5|^6"
             },
             "time": "2026-11-18T13:55:22+00:00",
-            "published-time": "2026-11-18T13:55:46+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -411,7 +410,6 @@
                 "ext-openssl": "Install the OpenSSL extension in order to speed up a wide variety of cryptographic operations."
             },
             "time": "2026-11-20T07:39:42+00:00",
-            "published-time": "2026-11-20T07:45:20+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -673,7 +671,6 @@
                 "ext-zlib": "For zlib compression"
             },
             "time": "2026-11-24T19:38:02+00:00",
-            "published-time": "2026-11-24T19:41:13+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
