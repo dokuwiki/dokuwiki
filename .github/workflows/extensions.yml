@@ -1,0 +1,84 @@
+# Nightly (an hour after ci.yml) and manual: E2E with the external plugins and templates
+# from tests/extensions/extensions.txt, under every template. Same commands as locally,
+# see DEVELOPMENT.md. Not on push or in pull requests. The nightly run is skipped when main
+# got no commit in the last 26 hours.
+name: Extensions
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      grep:
+        description: 'Only tests whose title matches (Playwright --grep), e.g. "plugin (move|tag)"'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ github.event_name != 'schedule' && 'true' || steps.recent.outputs.changed }}
+    steps:
+      - if: github.event_name == 'schedule'
+        uses: actions/checkout@v7
+      - id: recent
+        if: github.event_name == 'schedule'
+        # 26 hours so that a late-starting nightly run does not miss a commit
+        run: echo "changed=$([ $(( $(date +%s) - $(git log -1 --format=%ct) )) -lt 93600 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  e2e:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    env:
+      DOKUWIKI_EXTENSIONS: '1'
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Keep the extensions outside the checkout
+        # the runner context is not available in job-level env
+        run: echo "EXTENSIONS_DIR=$RUNNER_TEMP/extensions" >> "$GITHUB_ENV"
+
+      - name: Summary of extension status
+        run: |
+          {
+            echo '| Extension | Type | Status |'
+            echo '| --- | --- | --- |'
+            grep --invert-match --extended-regexp '^[[:space:]]*(#|$)' tests/extensions/extensions.txt |
+              awk '{ print "| " $2 " | " $1 " | " $5 " |" }'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/extensions
+          key: extensions-${{ hashFiles('tests/extensions/extensions.txt') }}
+
+      - name: Build image
+        run: docker compose build php
+
+      - name: Install extensions
+        run: docker compose --profile extensions run --rm extensions-install
+
+      - name: Playwright
+        env:
+          GREP: ${{ inputs.grep }}
+        run: docker compose --profile e2e run --rm e2e ${GREP:+--grep "$GREP"}
+
+      - name: wiki-e2e log
+        if: failure()
+        run: docker compose --profile e2e logs wiki-e2e
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playwright-report
+          path: |
+            tests/e2e/playwright-report/
+            tests/e2e/test-results/
+          if-no-files-found: ignore
+          retention-days: 14

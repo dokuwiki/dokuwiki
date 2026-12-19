@@ -73,6 +73,7 @@ docker compose run --rm --no-deps --volume /path/to/data/pages:/pages:ro --entry
   `data/log` that point into it. A plugin marked `broken` in `extensions.txt` is expected to fail.
 - With `DOKUWIKI_EXTENSIONS=1` every test runs once per template (Playwright projects `dokuwiki`, `bootstrap3`, `white`,
   picked by the `X-E2E-Template` header). Use `--project white` for one template.
+- In CI the workflow `extensions.yml` runs the same nightly and on demand (with an optional `--grep`).
 
 ## PHP version, Xdebug, Mail
 
