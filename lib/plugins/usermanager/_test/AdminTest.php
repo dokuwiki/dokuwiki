@@ -637,4 +637,238 @@ class AdminTest extends DokuWikiTest
             $this->assertSame($required, str_contains($match[0] ?? '', 'required="required"'), $field);
         }
     }
+
+    /**
+     * A row of the user form as htmlInputField() prints it.
+     */
+    private function formRow(
+        string $id,
+        string $name,
+        string $label,
+        string $type,
+        string $value,
+        string $extra
+    ): string {
+        return str_repeat(' ', 10) . '<tr ><td><label for="' . $id . '" >' . $label . ': </label></td><td>'
+            . '<input type="' . $type . '" id="' . $id . '" name="' . $name . '"' . "\n" . str_repeat(' ', 18)
+            . 'value="' . $value . '" class="edit" ' . $extra . ' /></td></tr>';
+    }
+
+    /**
+     * The hidden fields of the forms for the filter of testListHtml().
+     */
+    private function filterFields(): string
+    {
+        return '<input type="hidden" name="start" value="0" /><input type="hidden" name="filter[user]" value="o" />'
+            . '<input type="hidden" name="filter[grps]" value="user" />';
+    }
+
+    public function testListHtml(): void
+    {
+        global $lang, $ID;
+        $ID = 'start';
+        $this->authplain->createUser('ford', 'secret', 'Ford <Prefect>', 'ford@example.com', ['user', 'crew']);
+        $html = $this->html($this->request(['filter' => ['user' => 'o', 'grps' => 'user']]));
+        $sectok = getSecurityToken();
+
+        $this->assertStringContainsString(
+            '<div id="user__manager"><div class="level2"><p>' . sprintf($this->lang('summary'), 1, 1, 1, 2) . '</p>'
+            . '<form action="' . wl() . '" method="post"><div class="no"><input type="hidden" name="sectok" value="'
+            . $sectok . '" /></div>' . "\n"
+            . '<div class="table"><table class="inline"><thead><tr><th>&#160;</th><th>' . $this->lang('user_id')
+            . '</th>'
+            . '<th>' . $this->lang('user_name') . '</th><th>' . $this->lang('user_mail') . '</th><th>'
+            . $this->lang('user_groups') . '</th></tr>'
+            . '<tr><td class="rightalign"><input type="image" src="' . DOKU_BASE
+            . 'lib/plugins/usermanager/images/search.png"'
+            . ' name="fn[search][new]" title="' . $this->lang('search_prompt') . '" alt="' . $this->lang('search')
+            . '" class="button" /></td>'
+            . '<td><input type="text" name="userid" class="edit" value="o" /></td>'
+            . '<td><input type="text" name="username" class="edit" value="" /></td>'
+            . '<td><input type="text" name="usermail" class="edit" value="" /></td>'
+            . '<td><input type="text" name="usergroups" class="edit" value="user" /></td></tr></thead>'
+            . '<tbody><tr class="user_info"><td class="centeralign"><input type="checkbox" name="delete[ford]"  /></td>'
+            . '<td><a href="'
+            . wl('', ['fn[edit][ford]' => 1, 'do' => 'admin', 'page' => 'usermanager', 'sectok' => $sectok]) . '"'
+            . ' title="' . $this->lang('edit_prompt') . '">ford</a></td>'
+            . '<td>Ford &lt;Prefect&gt;</td><td>ford@example.com</td><td>user, crew</td></tr></tbody>'
+            . '<tbody><tr><td colspan="5" class="centeralign"><span class="medialeft">'
+            . '<button type="submit" name="fn[delete]" id="usrmgr__del" >' . $this->lang('delete_selected')
+            . '</button></span>'
+            . '<span class="mediaright"><button type="submit" name="fn[start]" disabled="disabled">'
+            . $this->lang('start') . '</button>'
+            . '<button type="submit" name="fn[prev]" disabled="disabled">' . $this->lang('prev') . '</button>'
+            . '<button type="submit" name="fn[next]" disabled="disabled">' . $this->lang('next') . '</button>'
+            . '<button type="submit" name="fn[last]" disabled="disabled">' . $this->lang('last') . '</button></span>'
+            . '<button type="submit" name="fn[search][clear]">' . $this->lang('clear') . '</button>'
+            . '<button type="submit" name="fn[export]">' . $this->lang('export_filtered') . '</button>'
+            . '<input type="hidden" name="do"    value="admin" /><input type="hidden" name="page"  '
+            . 'value="usermanager" />'
+            . $this->filterFields() . '</td></tr></tbody></table></div></form></div>',
+            $html
+        );
+
+        $this->assertStringContainsString(
+            '<div class="table"><table class="inline"><thead><tr><th>' . $this->lang('field') . '</th><th>'
+                . $this->lang('value') . '</th></tr></thead><tbody>'
+            . $this->formRow('add_userid', 'userid', $this->lang('user_id'), 'text', '', ' required="required"')
+            . $this->formRow(
+                'add_userpass',
+                'userpass',
+                $this->lang('user_pass'),
+                'password',
+                '',
+                'autocomplete="off" '
+            )
+            . $this->formRow('add_userpass2', 'userpass2', $lang['passchk'], 'password', '', 'autocomplete="off" ')
+            . $this->formRow('add_username', 'username', $this->lang('user_name'), 'text', '', ' required="required"')
+            . $this->formRow('add_usermail', 'usermail', $this->lang('user_mail'), 'email', '', ' required="required"')
+            . $this->formRow('add_usergroups', 'usergroups', $this->lang('user_groups'), 'text', '', ' ')
+            . '<tr><td><label for="add_usernotify" >' . $this->lang('user_notify') . ': </label></td>' . "\n"
+            . str_repeat(' ', 17) . '<td><input type="checkbox" id="add_usernotify" name="usernotify" value="1" />'
+            . "\n"
+            . str_repeat(' ', 17) . '</td></tr></tbody><tbody><tr><td colspan="2">'
+            . '<input type="hidden" name="do"    value="admin" /><input type="hidden" name="page"  '
+            . 'value="usermanager" />'
+            . $this->filterFields() . '<button type="submit" name="fn[add]">' . $this->lang('add')
+            . '</button></td></tr></tbody></table>'
+            // the span of the notes is not closed
+            . '<ul class="notes"><li><span class="li">' . sprintf($this->lang('note_group'), 'user') . '</li>'
+            . '<li><span class="li">' . $this->lang('note_pass') . '</li></ul></div></form>',
+            $html
+        );
+        $this->assertStringContainsString(
+            '<form action="' . wl() . '" method="post" enctype="multipart/form-data"><div class="no">'
+            . '<input type="hidden" name="sectok" value="' . $sectok . '" /></div>' . "\n"
+            . '<label>' . $this->lang('import_userlistcsv') . '<input type="file" name="import" /></label>'
+            . '<button type="submit" name="fn[import]">' . $this->lang('import') . '</button>'
+            . '<input type="hidden" name="do"    value="admin" /><input type="hidden" name="page"  '
+            . 'value="usermanager" />'
+            . $this->filterFields() . '</form></div></div>',
+            $html
+        );
+        $this->assertStringNotContainsString('import_failures', $html);
+        $this->assertStringNotContainsString('class="edit_user"', $html);
+    }
+
+    public function testEditFormHtml(): void
+    {
+        $this->authplain->createUser('ford', 'secret', 'Ford <Prefect>', 'ford@example.com', ['user', 'crew']);
+        $html = $this->html($this->request(['fn' => ['edit' => ['ford' => '1']]]));
+
+        $this->assertStringContainsString('</div><div class="edit_user">' . "\n"
+            . '<h2 class="sectionedit1" id="add_user">', $html);
+        $this->assertStringContainsString(
+            '<div class="edit_user" id="scroll__here">' . (new admin_plugin_usermanager())->locale_xhtml('edit')
+                . '<div class="level2">',
+            $html
+        );
+        $this->assertStringContainsString(
+            $this->formRow('modify_userid', 'userid', $this->lang('user_id'), 'text', 'ford', ' required="required"')
+            . $this->formRow(
+                'modify_userpass',
+                'userpass',
+                $this->lang('user_pass'),
+                'password',
+                '',
+                'autocomplete="off" '
+            ),
+            $html
+        );
+        $this->assertStringContainsString(
+            $this->formRow(
+                'modify_username',
+                'username',
+                $this->lang('user_name'),
+                'text',
+                'Ford &lt;Prefect&gt;',
+                ' required="required"'
+            )
+            . $this->formRow(
+                'modify_usermail',
+                'usermail',
+                $this->lang('user_mail'),
+                'email',
+                'ford@example.com',
+                ' required="required"'
+            )
+            . $this->formRow('modify_usergroups', 'usergroups', $this->lang('user_groups'), 'text', 'user,crew', ' '),
+            $html
+        );
+        $this->assertStringContainsString(
+            '<input type="hidden" name="page"  value="usermanager" /><input type="hidden" name="userid_old"  '
+                . 'value="ford" />'
+            . '<input type="hidden" name="start" value="0" /><button type="submit" name="fn[modify]">'
+            . $this->lang('modify') . '</button>'
+            . '</td></tr></tbody></table><ul class="notes"><li><span class="li">' . $this->lang('note_notify')
+            . '</li></ul></div></form>',
+            $html
+        );
+    }
+
+    public function testDisabledFieldsHtml(): void
+    {
+        global $auth;
+        $auth = new AuthRecordingPlugin(['getUsers' => true, 'UserMod' => true, 'modName' => true]);
+        $auth->users['jane']['grps'] = ['user', 'crew'];
+        $html = $this->html($this->request(['fn' => ['edit' => ['jane' => '1']]]));
+
+        $this->assertStringContainsString(
+            str_repeat(' ', 10) . '<tr  class="disabled"><td><label for="modify_userid" >' . $this->lang('user_id')
+                . ': </label></td><td>'
+            . '<input type="hidden" name="userid" value="jane" />'
+            . '<input type="text" id="modify_userid" name="userid"' . "\n" . str_repeat(' ', 18)
+            . 'value="jane" class="edit disabled" disabled="disabled" /></td></tr>',
+            $html
+        );
+        $this->assertStringContainsString('<input type="password" id="modify_userpass" name="userpass"' . "\n"
+            . str_repeat(' ', 18)
+            . 'value="" class="edit disabled" disabled="disabled" />', $html);
+        $this->assertStringContainsString('<input type="hidden" name="usergroups" value="user,crew" />', $html);
+        // without password changes there is no notification and no note
+        $this->assertStringNotContainsString('modify_usernotify', $html);
+        $this->assertStringNotContainsString('class="notes"', $html);
+    }
+
+    public function testImportFailuresHtml(): void
+    {
+        global $ID;
+        $ID = 'start';
+        $failures = [];
+        for ($line = 1; $line <= 10; $line++) {
+            $failures[$line] = ['error' => "error $line", 'user' => ["u$line", 'pass', "Name <$line>", "m$line",
+                'g1,g2']];
+        }
+        $_SESSION['import_failures'] = $failures;
+        try {
+            $html = $this->html($this->request());
+        } finally {
+            unset($_SESSION['import_failures']);
+        }
+
+        $this->assertStringContainsString(
+            '<div class="level3 import_failures"><h3>' . $this->lang('import_header')
+                . '</h3><table class="import_failures"><thead><tr>'
+            . '<th class="line">' . $this->lang('line') . '</th><th class="error">' . $this->lang('error') . '</th>'
+            . '<th class="userid">' . $this->lang('user_id') . '</th><th class="username">' . $this->lang('user_name')
+            . '</th>'
+            . '<th class="usermail">' . $this->lang('user_mail') . '</th><th class="usergroups">'
+            . $this->lang('user_groups') . '</th>'
+            . '</tr></thead><tbody><tr><td class="lineno"> 01 </td><td class="error">error 1 </td><td class="field '
+            . 'userid"> u1 </td>'
+            . '<td class="field username"> Name &lt;1&gt; </td><td class="field usermail"> m1 </td><td class="field '
+            . 'usergroups"> g1,g2 </td></tr>',
+            $html
+        );
+        $this->assertStringContainsString(
+            '<td class="lineno"> 10 </td><td class="error">error 10 </td>',
+            $html
+        );
+        $this->assertStringEndsWith(
+            '</tbody></table><p><a href="' . wl('', ['do' => 'admin', 'page' => 'usermanager', 'fn[importfails]' => 1])
+                . '">'
+            . $this->lang('import_downloadfailures') . '</a></p></div></div>',
+            $html
+        );
+    }
 }
