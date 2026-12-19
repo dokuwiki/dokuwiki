@@ -54,7 +54,7 @@ jobs:
               --date "${{ inputs.version }}" \
               --name "${{ inputs.codename }}" \
               --type "${{ inputs.type }}" \
-              >> $GITHUB_ENV
+              >> "$GITHUB_ENV"
 
       - name: Check if a tag of the new release already exists
         run: |
@@ -70,13 +70,14 @@ jobs:
         run: |
           if git rev-parse --quiet --verify origin/stable; then
             git merge --strategy=ours origin/stable
-            echo "first=" >> $GITHUB_ENV
+            echo "first=" >> "$GITHUB_ENV"
           else
             git commit --allow-empty --message=tmp
-            echo "first=1" >> $GITHUB_ENV
+            echo "first=1" >> "$GITHUB_ENV"
           fi
           echo '${{ env.next_raw }}' > VERSION
           git add VERSION
+          # shellcheck disable=SC2016 # $updateVersion is PHP, not shell
           sed -i 's/\$updateVersion = "[^"]*";/\$updateVersion = "${{ env.next_update }}";/' doku.php
           git add doku.php data/deleted.files
           git commit --amend -m 'Release preparations for ${{ env.next_raw }}'

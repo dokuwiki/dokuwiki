@@ -22,7 +22,7 @@ jobs:
 
       - name: Prepare Environment
         run: |
-          php .github/release.php current >> $GITHUB_ENV
+          php .github/release.php current >> "$GITHUB_ENV"
 
       - name: Check if a tag already exists
         run: |
@@ -55,7 +55,7 @@ jobs:
 
       - name: Prepare Environment
         run: |
-          php .github/release.php current >> $GITHUB_ENV
+          php .github/release.php current >> "$GITHUB_ENV"
 
       - name: Build Archives
         run: |

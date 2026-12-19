@@ -1,7 +1,8 @@
 # Push to main and pull requests (drafts too): code style, PHPStan and PHPUnit on PHP 8.4 (the Docker default).
-# PHPUnit is skipped there when only lint configs/baselines or *.md files change.
-# Manual: also code style and PHPStan.
+# PHPUnit is skipped there when only lint configs/baselines, *.md files or E2E-only files change.
+# Manual: also code style and PHPStan. actionlint on push and PRs that change workflows.
 # Nightly and manual: PHPUnit on 8.3-8.6 (8.6 may fail), PHPUnit on Windows (8.4) + Playwright E2E.
+# The nightly run is skipped when main got no commit in the last 26 hours.
 # PHP extensions and ini come from docker/php, same as the local Docker image.
 name: CI
 
@@ -23,11 +24,16 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
-      # nightly and manual runs always test
-      tests: ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && steps.filter.outputs.tests || 'true' }}
+      # push and PR: by changed files; nightly: if main changed; manual: always
+      tests: ${{ github.event_name == 'schedule' && steps.recent.outputs.changed || (github.event_name == 'push' || github.event_name == 'pull_request') && steps.filter.outputs.tests || 'true' }}
+      workflows: ${{ steps.filter.outputs.workflows || 'false' }}
     steps:
-      - if: github.event_name == 'push'
+      - if: github.event_name == 'push' || github.event_name == 'schedule'
         uses: actions/checkout@v7
+      - id: recent
+        if: github.event_name == 'schedule'
+        # 26 hours so that a late-starting nightly run does not miss a commit
+        run: echo "changed=$([ $(( $(date +%s) - $(git log -1 --format=%ct) )) -lt 93600 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - id: filter
         if: github.event_name == 'push' || github.event_name == 'pull_request'
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
@@ -41,6 +47,13 @@ jobs:
               - '!_test/phpstan*.neon*'
               - '!_test/phpstan-baseline.php'
               - '!**/*.md'
+              - '!tests/**'
+              - '!docker-compose.yml'
+              - '!docker/php/entrypoint.sh'
+              - '!docker/php/router.php'
+              - '!.github/workflows/extensions.yml'
+            workflows:
+              - '.github/workflows/**'
 
   lint:
     name: Code style and PHPStan
@@ -56,6 +69,15 @@ jobs:
         run: composer --working-dir=_test check
       - name: PHPStan
         run: composer --working-dir=_test phpstan
+
+  actionlint:
+    name: Lint workflows
+    needs: changes
+    if: needs.changes.outputs.workflows == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker run --rm --volume "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -color
 
   phpunit:
     name: PHPUnit ${{ matrix.php }}
@@ -96,7 +118,8 @@ jobs:
 
   phpunit-windows:
     name: PHPUnit 8.4 Windows
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: changes
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.changes.outputs.tests == 'true'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -110,7 +133,8 @@ jobs:
       - run: composer --working-dir=_test test -- --do-not-fail-on-phpunit-warning
 
   e2e:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: changes
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.changes.outputs.tests == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -126,8 +150,8 @@ jobs:
           cp --archive _test/conf/. conf/
           rm --recursive --force data && cp --archive _test/data data
           mkdir --parents data/{attic,cache,index,locks,log,media,media_attic,media_meta,meta,pages,tmp}
-          DOKUWIKI_DATA=$PWD/data/ PHP_CLI_SERVER_WORKERS=4 \
-            php -d auto_prepend_file=$PWD/docker/php/prepend.php \
+          DOKUWIKI_DATA="$PWD/data/" PHP_CLI_SERVER_WORKERS=4 \
+            php -d "auto_prepend_file=$PWD/docker/php/prepend.php" \
             -S 127.0.0.1:8080 -t . docker/php/router.php > server.log 2>&1 &
           curl --fail --silent --show-error --retry 10 --retry-connrefused --output /dev/null http://127.0.0.1:8080/doku.php
       - name: Playwright
