@@ -9,6 +9,7 @@
 .github export-ignore
 .github/** export-ignore
 .gitignore export-ignore
+.git-blame-ignore-revs export-ignore
 .editorconfig export-ignore
 .oxlintrc.json export-ignore
 .oxfmtrc.json export-ignore

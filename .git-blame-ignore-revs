@@ -1,0 +1,4 @@
+# Formatting-only commits, skipped by git blame (git config blame.ignoreRevsFile .git-blame-ignore-revs; GitHub reads it by itself)
+
+# Format the JS and TS with oxfmt
+edc7cacc02649591b1d45e0304fc5725082b32c7
