@@ -539,4 +539,77 @@ class IpTest extends \DokuWikiTest {
 
         $this->assertSame($expected, $result);
     }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function provideInvalidRanges(): array
+    {
+        return [
+            'mask too long for IPv4' => ['10.0.0.0/33', 'Invalid IP range mask: 10.0.0.0/33'],
+            'mask too long for IPv6' => ['::/129', 'Invalid IP range mask: ::/129'],
+            'no mask' => ['10.0.0.0', 'Invalid IP range mask: 10.0.0.0'],
+            'invalid address' => ['10.0.0/8', 'Invalid IP: 10.0.0'],
+        ];
+    }
+
+    #[DataProvider('provideInvalidRanges')]
+    public function testInvalidRangesAreReported(string $range, string $message): void
+    {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage($message);
+        Ip::ipInRange('10.0.0.1', $range);
+    }
+
+    public function testTheLongestMasksAreAllowed(): void
+    {
+        $this->assertTrue(Ip::ipInRange('10.0.0.1', '10.0.0.1/32'));
+        $this->assertTrue(Ip::ipInRange('::1', '::1/128'));
+    }
+
+    public function testMasksAroundTheMiddleOfAnIpv6Address(): void
+    {
+        // the 64th bit is the lowest bit of the upper half
+        $this->assertTrue(Ip::ipInRange('2001:db8:0:0::1', '2001:db8:0:1::/63'));
+        $this->assertFalse(Ip::ipInRange('2001:db8:0:0::1', '2001:db8:0:1::/64'));
+        // the 65th bit is the highest bit of the lower half
+        $this->assertTrue(Ip::ipInRange('2001:db8::1', '2001:db8::8000:0:0:0/64'));
+        $this->assertFalse(Ip::ipInRange('2001:db8::1', '2001:db8::8000:0:0:0/65'));
+    }
+
+    public function testInvalidAddressesAreReported(): void
+    {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('Invalid IP: nonsense');
+        Ip::ipToNumber('nonsense');
+    }
+
+    public function testASingleTrustedProxyNeedsNoList(): void
+    {
+        global $conf;
+        $conf['trustedproxies'] = '10.0.0.1';
+        $this->assertTrue(Ip::proxyIsTrusted('10.0.0.1'));
+        $this->assertFalse(Ip::proxyIsTrusted('10.0.0.2'));
+    }
+
+    public function testForwardedForIgnoresSpaces(): void
+    {
+        global $conf, $INPUT;
+        $conf['trustedproxies'] = ['10.0.0.0/8'];
+        $_SERVER['HTTP_X_FORWARDED_FOR'] = '1.2.3.4, 10.0.0.2';
+        $_SERVER['REMOTE_ADDR'] = '10.0.0.1';
+        $INPUT = new Input();
+
+        $this->assertSame(['1.2.3.4', '10.0.0.2', '10.0.0.1'], Ip::forwardedFor());
+    }
+
+    public function testHttpsOffIsCaseInsensitive(): void
+    {
+        global $INPUT;
+        foreach (['OFF', 'False', 'DISABLED'] as $value) {
+            $_SERVER['HTTPS'] = $value;
+            $INPUT = new Input();
+            $this->assertFalse(Ip::isSsl(), $value);
+        }
+    }
 }

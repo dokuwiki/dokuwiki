@@ -317,4 +317,43 @@ class MailUtilsTest extends \DokuWikiTest
     }
 
     // endregion
+
+    // region additional edge cases
+
+    public function testOnlyTheFirstQuestionMarkStartsTheQuery(): void
+    {
+        global $conf;
+        $conf['mailguard'] = 'none';
+        $this->assertSame('a@example.com?subject=why?', MailUtils::obfuscate('a@example.com?subject=why?'));
+        $this->assertSame('a@example.com?subject=why?', MailUtils::obfuscateUrl('a@example.com?subject=why?'));
+    }
+
+    public function testQuotesAndBrokenUtf8AreEscaped(): void
+    {
+        global $conf;
+        $conf['mailguard'] = 'none';
+        $this->assertSame("o&#039;neil\u{FFFD}@example.com", MailUtils::obfuscate("o'neil\xff@example.com"));
+        $this->assertSame("o&#039;neil\u{FFFD}@example.com", MailUtils::obfuscateUrl("o'neil\xff@example.com"));
+        $this->assertSame(
+            "a@example.com?s=&#039;\u{FFFD}",
+            MailUtils::obfuscate("a@example.com?s='\xff")
+        );
+        $this->assertSame(
+            "a@example.com?s=&#039;\u{FFFD}",
+            MailUtils::obfuscateUrl("a@example.com?s='\xff")
+        );
+    }
+
+    public function testQuotedPrintableTabs(): void
+    {
+        // a tab is encoded everywhere, a trailing space only before a line break
+        $this->assertSame("a=09b=09\r\nc ", MailUtils::quotedPrintableEncode("a\tb\t\nc "));
+    }
+
+    public function testQuotedPrintableKeepsEmptyLines(): void
+    {
+        $this->assertSame("a\r\n\r\n=C3=BC", MailUtils::quotedPrintableEncode("a\r\n\r\nü"));
+    }
+
+    // endregion
 }

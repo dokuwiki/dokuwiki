@@ -4,6 +4,7 @@ namespace dokuwiki\test;
 
 use dokuwiki\JWT;
 use dokuwiki\Logger;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class JWTTest extends \DokuWikiTest
 {
@@ -172,5 +173,63 @@ class JWTTest extends \DokuWikiTest
         $token = "$header.$payload.$signature";
         io_saveFile(JWT::getStorageFile('test'), $token);
         return $token;
+    }
+
+    /**
+     * Sign the given header and payload JSON, without storing the token
+     */
+    private function sign(string $header, string $payload): string
+    {
+        $header = base64_encode($header);
+        $payload = base64_encode($payload);
+        $signature = base64_encode(hash_hmac('sha256', "$header.$payload", auth_cookiesalt(false, true), true));
+        return "$header.$payload.$signature";
+    }
+
+    /**
+     * @return array<string, array{string, string, string}>
+     */
+    public static function provideInvalidTokens(): array
+    {
+        $header = '{"alg":"HS256","typ":"JWT"}';
+        $payload = '{"iss":"dokuwiki","sub":"test","iat":1000}';
+        return [
+            'empty header' => ['[]', $payload, 'Invalid JWT'],
+            'empty payload' => [$header, '[]', 'Invalid JWT'],
+            'other algorithm' => ['{"alg":"none","typ":"JWT"}', $payload, 'Unsupported JWT algorithm'],
+            'other type' => ['{"alg":"HS256","typ":"JWS"}', $payload, 'Unsupported JWT type'],
+            'other issuer' => [$header, '{"iss":"other","sub":"test","iat":1000}', 'Unsupported JWT issuer'],
+        ];
+    }
+
+    #[DataProvider('provideInvalidTokens')]
+    public function testInvalidTokensAreRejected(string $header, string $payload, string $message): void
+    {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage($message);
+        JWT::validate($this->sign($header, $payload));
+    }
+
+    public function testBrokenJsonIsRejected(): void
+    {
+        try {
+            JWT::validate($this->sign('{', '{"iss":"dokuwiki"}'));
+            $this->fail('the token was accepted');
+        } catch (\Exception $e) {
+            $this->assertSame('Invalid JWT', $e->getMessage());
+            $this->assertInstanceOf(\JsonException::class, $e->getPrevious());
+        }
+    }
+
+    public function testFromUserReplacesAnInvalidToken(): void
+    {
+        $file = JWT::getStorageFile('test');
+        io_saveFile($file, $this->sign('{"alg":"HS256","typ":"JWT"}', '{"iss":"other","sub":"test","iat":1000}'));
+
+        $jwt = JWT::fromUser('test');
+
+        $this->assertGreaterThan(1000, $jwt->getIssued());
+        $this->assertSame($jwt->getToken(), io_readFile($file));
+        $this->assertSame('test', JWT::validate($jwt->getToken())->getUser());
     }
 }
