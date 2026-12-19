@@ -253,10 +253,9 @@ class AdminTest extends DokuWikiTest
 
     public function testOnlyTheConfiguredNumberOfOldRevisionsIsSearched(): void
     {
-        $plugin = new class extends \admin_plugin_revert {
-            /** @var int */
-            protected $max_revs = 1;
-        };
+        // an anonymous subclass would break the plugin name, which comes from the class name
+        $plugin = new \admin_plugin_revert();
+        (new \ReflectionProperty($plugin, 'max_revs'))->setValue($plugin, 1);
         $this->saveRevisions('revert:spammed', ['clean text', 'SPAM one', 'SPAM current']);
         global $INPUT;
         $_REQUEST = $_POST = ['filter' => 'SPAM', 'revert' => ['revert:spammed'], 'sectok' => getSecurityToken()];
