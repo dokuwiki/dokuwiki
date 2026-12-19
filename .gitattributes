@@ -11,6 +11,7 @@
 .gitignore export-ignore
 .editorconfig export-ignore
 .oxlintrc.json export-ignore
+.oxfmtrc.json export-ignore
 .travis.yml export-ignore
 appveyor.yml export-ignore
 composer.json export-ignore

@@ -1,0 +1,16 @@
+{
+  "$schema": "./tests/e2e/node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "tabWidth": 4,
+  "singleQuote": true,
+  "ignorePatterns": [
+    "vendor/**",
+    "inc/lang/**/jquery.ui.datepicker.js",
+    "lib/scripts/jquery/**",
+    "lib/scripts/fileuploader.js",
+    "lib/plugins/extension/_test/testdata/**",
+    "**/node_modules/**",
+    "**/playwright-report/**",
+    "**/test-results/**"
+  ]
+}

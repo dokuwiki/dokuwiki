@@ -103,7 +103,7 @@ services:
     entrypoint: ["sh", "-c", "npm ci --no-audit --no-fund --loglevel=error && npx playwright test \"$$@\"", "--"]
     command: []
 
-  # oxlint over the JS and TS in lib/ and tests/e2e (version in tests/e2e/package.json)
+  # oxlint and oxfmt over the JS and TS in lib/ and tests/e2e (versions in tests/e2e/package.json)
   lint:
     image: node:lts-slim
     profiles: [lint]
@@ -112,7 +112,7 @@ services:
       - .:/repo
       - e2e-node-modules:/repo/tests/e2e/node_modules
     entrypoint: ["sh", "-c", "npm ci --prefix tests/e2e --no-audit --no-fund --loglevel=error && PATH=$$PATH:/repo/tests/e2e/node_modules/.bin && exec \"$$@\"", "--"]
-    command: ["oxlint", "--deny-warnings", "lib", "tests/e2e"]
+    command: ["sh", "-c", "oxlint --deny-warnings lib tests/e2e && oxfmt --check 'lib/**/*.js' 'tests/e2e/**/*.ts'"]
 
 volumes:
   composer:

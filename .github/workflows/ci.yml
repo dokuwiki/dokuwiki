@@ -1,6 +1,6 @@
 # Push to main and pull requests (drafts too): code style, PHPStan and PHPUnit on PHP 8.4 (the Docker default).
 # PHPUnit is skipped there when only lint configs/baselines, *.md files or E2E-only files change.
-# Manual: also code style and PHPStan. actionlint and oxlint on push and PRs that change workflows or JS/TS.
+# Manual: also code style and PHPStan. actionlint and oxlint/oxfmt on push and PRs that change workflows or JS/TS.
 # Nightly and manual: PHPUnit on 8.3-8.6 (8.6 may fail), PHPUnit on Windows (8.4) + Playwright E2E.
 # The nightly run is skipped when main got no commit in the last 26 hours.
 # PHP extensions and ini come from docker/php, same as the local Docker image.
@@ -56,7 +56,7 @@ jobs:
             workflows:
               - '.github/workflows/**'
             scripts:
-              - '{lib/**/*.js,tests/e2e/**/*.ts,tests/e2e/package*.json,.oxlintrc.json}'
+              - '{lib/**/*.js,tests/e2e/**/*.ts,tests/e2e/package*.json,.oxlintrc.json,.oxfmtrc.json}'
 
   lint:
     name: Code style and PHPStan
@@ -83,7 +83,7 @@ jobs:
       - run: docker run --rm --volume "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -color
 
   scripts:
-    name: Lint JS and TS
+    name: Lint and format JS and TS
     needs: changes
     if: needs.changes.outputs.scripts == 'true'
     runs-on: ubuntu-latest
