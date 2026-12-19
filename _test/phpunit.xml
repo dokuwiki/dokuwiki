@@ -11,39 +11,41 @@
          executionOrder="random"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd">
     <source>
+        <!-- production code only: tests, tooling, docs, third-party code and data stay out -->
         <include>
-            <directory suffix=".php">../</directory>
+            <directory>../inc/</directory>
+            <directory>../lib/</directory>
+            <directory>../bin/</directory>
+            <file>../doku.php</file>
+            <file>../feed.php</file>
+            <file>../index.php</file>
+            <file>../install.php</file>
         </include>
         <exclude>
-            <directory suffix=".php">../_test/</directory>
-            <directory suffix=".php">../lib/plugins/*/_test/</directory>
-            <directory suffix=".php">../lib/tpl/*/_test/</directory>
-            <!-- third-party code and data files, kept out of the coverage report -->
-            <directory suffix=".php">../vendor/</directory>
-            <directory suffix=".php">../conf/</directory>
-            <directory suffix=".php">../data/</directory>
-            <directory suffix=".php">../docker/</directory>
-            <directory suffix=".php">../.github/</directory>
-            <directory suffix=".php">../inc/lang/</directory>
-            <directory suffix=".php">../inc/Utf8/tables/</directory>
-            <directory suffix=".php">../lib/plugins/*/lang/</directory>
-            <directory suffix=".php">../lib/plugins/*/conf/</directory>
-            <directory suffix=".php">../lib/tpl/*/lang/</directory>
-            <directory suffix=".php">../lib/tpl/*/conf/</directory>
+            <directory>../lib/plugins/*/_test/</directory>
+            <directory>../lib/tpl/*/_test/</directory>
+            <!-- test helper plugin, not released -->
+            <directory>../lib/plugins/testing/</directory>
+            <directory>../inc/lang/</directory>
+            <directory>../inc/Utf8/tables/</directory>
+            <directory>../lib/plugins/*/lang/</directory>
+            <directory>../lib/plugins/*/conf/</directory>
+            <directory>../lib/tpl/*/lang/</directory>
+            <directory>../lib/tpl/*/conf/</directory>
         </exclude>
     </source>
     <testsuites>
         <testsuite name="DokuWiki Tests">
             <directory suffix="_test.php">tests/</directory>
-            <directory suffix="Test.php">tests/</directory>
+            <directory>tests/</directory>
         </testsuite>
         <testsuite name="Plugin Tests">
             <directory suffix="_test.php">../lib/plugins/*/_test/</directory>
-            <directory suffix="Test.php">../lib/plugins/*/_test/</directory>
+            <directory>../lib/plugins/*/_test/</directory>
         </testsuite>
         <testsuite name="Template Tests">
             <directory suffix="_test.php">../lib/tpl/*/_test/</directory>
-            <directory suffix="Test.php">../lib/tpl/*/_test/</directory>
+            <directory>../lib/tpl/*/_test/</directory>
         </testsuite>
     </testsuites>
     <groups>
