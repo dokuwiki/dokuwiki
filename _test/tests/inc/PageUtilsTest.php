@@ -289,7 +289,8 @@ class PageUtilsTest extends DokuWikiTest
     public function testMediaExistsAtDateUsesTheRevisionValidThen(): void
     {
         global $conf;
-        $id = 'dated:file.txt';
+        // a known extension: for others mediaFN() names revisions "file.tx.<rev>.", which Windows cannot store
+        $id = 'dated:file.png';
         $now = time();
         $rev = $now - 100;
         io_saveFile(mediaFN($id), 'current');
@@ -305,7 +306,7 @@ class PageUtilsTest extends DokuWikiTest
         $this->assertTrue(media_exists($id));
         $this->assertFalse(media_exists($id, $rev + 1));
         $this->assertTrue(media_exists($id, $rev + 1, true, true));
-        $this->assertFalse(media_exists('dated:missing.txt'));
+        $this->assertFalse(media_exists('dated:missing.png'));
     }
 
     public function testWikiFnForRevisionsPrefersExistingCompression(): void
