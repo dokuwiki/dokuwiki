@@ -18,7 +18,8 @@ export default defineConfig({
   projects: (process.env.DOKUWIKI_EXTENSIONS === '1' ? ['dokuwiki', 'bootstrap3', 'white'] : ['dokuwiki']).map((tpl) => ({
     name: tpl,
     use: { ...devices['Desktop Chrome'], extraHTTPHeaders: { 'X-E2E-Template': tpl } },
-    // the core smoke test relies on the dokuwiki template; templates.spec.ts covers the others
-    testIgnore: tpl === 'dokuwiki' ? [] : /\/specs\/smoke\.spec\.ts$/,
+    // the core smoke test relies on the dokuwiki template (templates.spec.ts covers the others),
+    // and the deeper plugin tests check plugin behaviour, not looks
+    testIgnore: tpl === 'dokuwiki' ? [] : [/\/specs\/smoke\.spec\.ts$/, /\/deeper\.spec\.ts$/],
   })),
 });

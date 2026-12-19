@@ -23,7 +23,7 @@ export function logEntries(dir: string, path: string, inStack = true): string[] 
 export function watchConsole(page: Page): string[] {
   const errors: string[] = [];
   page.on('console', (msg) => msg.type() === 'error' && errors.push(msg.text()));
-  page.on('pageerror', (err) => errors.push(err.message));
+  page.on('pageerror', (err) => errors.push(`${err.message} ${err.stack?.split('\n')[1]?.trim() ?? ''}`));
   return errors;
 }
 
