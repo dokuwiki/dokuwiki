@@ -75,6 +75,14 @@ docker compose run --rm --no-deps --volume /path/to/data/pages:/pages:ro --entry
   picked by the `X-E2E-Template` header). Use `--project white` for one template.
 - In CI the workflow `extensions.yml` runs the same nightly and on demand (with an optional `--grep`).
 
+## JS and TS (oxlint)
+
+```sh
+docker compose --profile lint run --rm lint  # oxlint
+```
+
+- Config in `.oxlintrc.json`, version in `tests/e2e/package.json`. Third-party scripts are ignored.
+
 ## PHP version, Xdebug, Mail
 
 ```sh
