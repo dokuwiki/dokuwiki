@@ -7,6 +7,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0"
   }
