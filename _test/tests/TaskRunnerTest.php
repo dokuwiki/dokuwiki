@@ -172,8 +172,191 @@ class TaskRunnerTest extends DokuWikiTest
         $conf['recent'] = 1;
         $conf['recent_days'] = 60;
         unlink($conf['changelog'] . '.trimmed');
-        $this->runTasks();
+        $output = $this->runTasks();
         $this->assertCount(2, file($conf['changelog']) ?: []);
+        $this->assertStringEndsWith(
+            'runTrimRecentChanges(): finished' . NL . 'runTrimRecentChanges(1): started' . NL .
+            'runTrimRecentChanges(1): finished' . NL,
+            $output
+        );
         $this->assertFileDoesNotExist($conf['changelog'] . '_tmp');
+    }
+
+    /**
+     * Run the tasks like a browser does, without debug output
+     *
+     * @param array<string, string> $request
+     */
+    private function runSilently(array $request = []): string
+    {
+        global $INPUT;
+        $_REQUEST = $request;
+        $INPUT = new Input();
+
+        // the image is flushed, so it needs a second buffer to land in
+        ob_start();
+        ob_start();
+        (new TaskRunner())->run();
+        $inner = (string)ob_get_clean();
+        return (string)ob_get_clean() . $inner;
+    }
+
+    public function testBrowsersOnlyGetTheImage(): void
+    {
+        global $conf;
+        $gif = base64_decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAIBTAA7');
+        saveWikiText('tasks:silent', 'text', 'create');
+
+        $this->assertSame($gif, $this->runSilently(['id' => 'tasks:silent']));
+        $this->assertContains('tasks:silent', (new Indexer())->getAllPages(), 'the task still ran');
+
+        // debug output needs to be allowed
+        $conf['allowdebug'] = 0;
+        $this->assertSame($gif, $this->runSilently(['debug' => '1']));
+
+        // when ignoring the abort does not work, the image is sent last
+        $conf['broken_iua'] = 1;
+        $this->assertSame($gif, $this->runSilently());
+    }
+
+    public function testDebugOutputListsEveryTask(): void
+    {
+        $this->assertSame(
+            'runIndexer(): started' . NL .
+            'runSitemapper(): started' . NL .
+            'runSitemapper(): finished' . NL .
+            'sendDigest(): started' . NL .
+            'sendDigest(): disabled' . NL .
+            'runTrimRecentChanges(): started' . NL .
+            'runTrimRecentChanges(): finished' . NL .
+            'runTrimRecentChanges(1): started' . NL .
+            'runTrimRecentChanges(1): finished' . NL,
+            $this->runTasks()
+        );
+    }
+
+    public function testThePageIdIsCleaned(): void
+    {
+        saveWikiText('tasks:clean', 'text', 'create');
+
+        $output = $this->runTasks('Tasks:Clean');
+
+        $this->assertStringStartsWith('runIndexer(): started' . NL, $output);
+        $this->assertContains('tasks:clean', (new Indexer())->getAllPages());
+    }
+
+    public function testDigestsAreSentWhenSubscriptionsAreEnabled(): void
+    {
+        global $conf;
+        $conf['disableactions'] = '';
+        $conf['subscribers'] = 1;
+
+        $output = $this->runTasks();
+
+        $this->assertStringContainsString(
+            'sendDigest(): started' . NL . 'sendDigest(): sent 0 mails' . NL . 'sendDigest(): finished' . NL,
+            $output
+        );
+    }
+
+    /** @var list<array{isMedia: bool, trimmedChangelogLines: string[], removedChangelogLines: string[]}> */
+    private array $trimEvents = [];
+
+    /**
+     * Collect the TASK_RECENTCHANGES_TRIM events in $trimEvents
+     */
+    private function watchTrimming(): void
+    {
+        global $EVENT_HANDLER;
+        $this->trimEvents = [];
+        $EVENT_HANDLER->register_hook(
+            'TASK_RECENTCHANGES_TRIM',
+            'BEFORE',
+            null,
+            function (Event $event) {
+                /** @var array{isMedia: bool, trimmedChangelogLines: string[], removedChangelogLines: string[]} $data */
+                $data = $event->data;
+                $this->trimEvents[] = $data;
+            }
+        );
+    }
+
+    public function testAChangelogAtTheMinimumIsNotTrimmed(): void
+    {
+        global $conf;
+        $conf['recent'] = 2;
+        $conf['recent_days'] = 7;
+        $this->writeChangelog($conf['changelog'], [30, 20]);
+        $this->watchTrimming();
+
+        $output = $this->runTasks();
+
+        $this->assertSame([], $this->trimEvents);
+        // nothing was done, so the media changelog is next
+        $this->assertStringEndsWith(
+            'runTrimRecentChanges(): started' . NL .
+            'runTrimRecentChanges(): finished' . NL .
+            'runTrimRecentChanges(1): started' . NL .
+            'runTrimRecentChanges(1): finished' . NL,
+            $output
+        );
+        $this->assertFileExists($conf['changelog'] . '.trimmed');
+    }
+
+    public function testTrimmingDropsJunkAndReportsTheMedia(): void
+    {
+        global $conf;
+        $conf['recent'] = 1;
+        $conf['recent_days'] = 7;
+        $this->writeChangelog($conf['media_changelog'], [30, 1, 2]);
+        file_put_contents($conf['media_changelog'], "junk\n", FILE_APPEND);
+        $this->watchTrimming();
+
+        $this->runTasks();
+
+        $this->assertCount(1, $this->trimEvents);
+        [$event] = $this->trimEvents;
+        $this->assertTrue($event['isMedia']);
+        // the two recent lines are enough, all old lines go
+        $this->assertCount(2, $event['trimmedChangelogLines']);
+        $this->assertCount(1, $event['removedChangelogLines']);
+        $lines = file($conf['media_changelog']) ?: [];
+        $this->assertCount(2, $lines);
+        $this->assertStringNotContainsString('junk', implode('', $lines));
+        // the trimmed lines are sorted by date
+        $this->assertStringContainsString("\tpage2\t", $lines[0]);
+    }
+
+    public function testPluginsCanChangeTheTrimmedLines(): void
+    {
+        global $conf, $EVENT_HANDLER;
+        $conf['recent'] = 1;
+        $conf['recent_days'] = 7;
+        $this->writeChangelog($conf['changelog'], [30, 1]);
+        $EVENT_HANDLER->register_hook('TASK_RECENTCHANGES_TRIM', 'BEFORE', null, static function (Event $event) {
+            /** @var array{trimmedChangelogLines: string[]} $data */
+            $data = &$event->data;
+            $data['trimmedChangelogLines'] = ["plugin line\n"];
+        });
+
+        $output = $this->runTasks();
+
+        $this->assertSame("plugin line\n", io_readFile($conf['changelog']));
+        // the trimming was the task, the media changelog is left for the next run
+        $this->assertStringEndsWith('runTrimRecentChanges(): finished' . NL, $output);
+    }
+
+    public function testATrimmingInProgressIsLeftAlone(): void
+    {
+        global $conf;
+        $conf['recent'] = 1;
+        $conf['recent_days'] = 7;
+        $this->writeChangelog($conf['changelog'], [30, 20, 1]);
+        io_saveFile($conf['changelog'] . '_tmp', '');
+
+        $this->runTasks();
+
+        $this->assertCount(3, file($conf['changelog']) ?: []);
+        $this->assertFileDoesNotExist($conf['changelog'] . '.trimmed');
     }
 }

@@ -144,4 +144,55 @@ class PassHashTest extends DokuWikiTest
             'PBKDF2SHA1$1000$' . str_repeat('ab', 32) . '$dbf2df0f84476a98147196b75db1c5a06504827b'
         ));
     }
+
+    public function testGeneratedSaltsUseAllCharacters(): void
+    {
+        $salt = (new PassHash())->gen_salt(5000);
+
+        $this->assertSame(5000, strlen($salt));
+        $this->assertMatchesRegularExpression('/^[a-zA-Z0-9]+$/', $salt);
+        // with 5000 characters every one of the 62 is practically certain to appear
+        $this->assertSame(62, count(count_chars($salt, 1)));
+    }
+
+    public function testApr1MatchesCryptMd5ForEveryLength(): void
+    {
+        $ph = new PassHash();
+        for ($len = 0; $len <= 40; $len++) {
+            $clear = substr(self::LONG_PASSWORD . 'efghijk', 0, $len);
+            $this->assertSame(crypt($clear, '$1$abcdefgh$'), $ph->hash_apr1($clear, 'abcdefgh', '1'), "length $len");
+        }
+    }
+
+    public function testTooManyIterationsAreRejected(): void
+    {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('Too high iteration count (31) in dokuwiki\PassHash::stretched_hash');
+        (new PassHash())->hash_pmd5('foo', 'Tabcdefgh');
+    }
+
+    public function testBcryptAcceptsTheLowestCost(): void
+    {
+        $this->assertStringStartsWith('$2y$04$', (new PassHash())->hash_bcrypt('foo', null, 4));
+    }
+
+    public function testUpdatedDrupalHashesHashTwice(): void
+    {
+        $ph = new PassHash();
+        $hash = 'U' . $ph->hash_drupal_sha512(md5('foo'), 'Dabcdefgh');
+
+        $this->assertTrue($ph->verify_hash('foo', $hash));
+        $this->assertFalse($ph->verify_hash('bar', $hash));
+    }
+
+    public function testSha2RoundsAreRead(): void
+    {
+        $ph = new PassHash();
+        $hash = '$5$rounds=1000$abcdefgh$EyE4Lj8YcHoXq4zqTpoI6WIv8h2vF5jq9wrigvsadL9';
+
+        $this->assertTrue($ph->verify_hash('foo', $hash));
+        $this->assertTrue($ph->verify_hash('foo', $ph->hash_sha256('foo', 'abcdefgh')));
+        $this->assertStringStartsWith('$5$abcdefgh$', $ph->hash_sha256('foo', 'abcdefgh'));
+        $this->assertStringStartsWith('$6$abcdefgh$', $ph->hash_sha512('foo', 'abcdefgh'));
+    }
 }
