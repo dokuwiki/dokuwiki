@@ -70,7 +70,7 @@ class PageRevisions extends Revisions
         foreach ($revisions as $info) {
             $rev = $info['date'];
 
-            $RevInfo = new RevisionInfo($info);
+            $RevInfo = new RevisionInfo($info, $this->id);
             $RevInfo->isCurrent($changelog->isCurrentRevision($rev));
 
             $class = ($RevInfo->val('type') === DOKU_CHANGE_TYPE_MINOR_EDIT) ? 'minor' : '';
