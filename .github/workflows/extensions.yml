@@ -1,5 +1,5 @@
-# Nightly (an hour after ci.yml) and manual: E2E with the external plugins and templates
-# from tests/extensions/extensions.txt, under every template. Same commands as locally,
+# Nightly (an hour after ci.yml) and manual: E2E with each set of external plugins and templates,
+# one job per set: used.txt under every template, popular.txt. Same commands as locally,
 # see DEVELOPMENT.md. Not on push or in pull requests. The nightly run is skipped when main
 # got no commit in the last 26 hours.
 name: Extensions
@@ -31,11 +31,16 @@ jobs:
         run: echo "changed=$([ $(( $(date +%s) - $(git log -1 --format=%ct) )) -lt 93600 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
   e2e:
+    name: E2E ${{ matrix.set }}
     needs: changes
     if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [used, popular]
     env:
-      DOKUWIKI_EXTENSIONS: '1'
+      DOKUWIKI_EXTENSIONS: ${{ matrix.set }}
       CI: '1'
     steps:
       - uses: actions/checkout@v7
@@ -49,20 +54,20 @@ jobs:
           {
             echo '| Extension | Type | Status |'
             echo '| --- | --- | --- |'
-            grep --invert-match --extended-regexp '^[[:space:]]*(#|$)' tests/extensions/extensions.txt |
+            grep --invert-match --extended-regexp '^[[:space:]]*(#|$)' tests/extensions/${{ matrix.set }}.txt |
               awk '{ print "| " $2 " | " $1 " | " $5 " |" }'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/extensions
-          key: extensions-${{ hashFiles('tests/extensions/extensions.txt') }}
+          key: extensions-${{ matrix.set }}-${{ hashFiles(format('tests/extensions/{0}.txt', matrix.set)) }}
 
       - name: Build image
         run: docker compose build php
 
       - name: Install extensions
-        run: docker compose --profile extensions run --rm extensions-install
+        run: docker compose --profile extensions run --rm extensions-install "$DOKUWIKI_EXTENSIONS"
 
       - name: Playwright
         env:
@@ -76,7 +81,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.set }}
           path: |
             tests/e2e/playwright-report/
             tests/e2e/test-results/

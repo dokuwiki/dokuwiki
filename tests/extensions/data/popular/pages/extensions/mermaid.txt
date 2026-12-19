@@ -1,0 +1,6 @@
+====== mermaid ======
+
+<mermaid>
+graph TD
+  A --> B
+</mermaid>

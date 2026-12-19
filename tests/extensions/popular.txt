@@ -1,0 +1,23 @@
+# Popular, maintained plugins we don't use: Mort-compatible, updated within two years, no database,
+# no extra binaries (CDN JavaScript is fine), no specific template. See PLAN.md and https://www.dokuwiki.org/extensions.
+# type      name            repo                                                            commit (full SHA)                         status
+plugin      edittable       https://github.com/cosmocode/edittable                          a380ed2019114773538ab7e47b5e3d5be74b3745  ok      # 2026-09-24
+plugin      dw2pdf          https://github.com/splitbrain/dokuwiki-plugin-dw2pdf            390ce6209b07032cb536133e2f38b5b26c5507cf  ok      # 2026-10-29; fetches external images only when a page has them
+plugin      popupviewer     https://github.com/i-net-software/dokuwiki-plugin-popupviewer     ce73262edf620f8efa32367d865f4adf81dfdf31  ok      # 2026-01-21
+plugin      bureaucracy     https://github.com/splitbrain/dokuwiki-plugin-bureaucracy       a6dcea78ba99ad92225ad9c1e381aac2aceb01cf  ok      # 2026-09-05
+plugin      mathjax         https://github.com/liffiton/dokuwiki-plugin-mathjax             607d91741b0d54854e67f76e21d110632736840c  ok      # 2026-10-05; JavaScript from a CDN
+plugin      advanced        https://github.com/giterlizzi/dokuwiki-plugin-advanced          ce058268e8e4877b9d99c3fa6f72676b6662fd80  ok      # 2025-07-04; downloads a spam blacklist only on an admin click
+plugin      hidden          https://codeberg.org/gturri/hidden                              85036fdca6ca75f9326bf81aba140d99cdaec646  ok      # 2026-09-11
+plugin      cellbg          https://github.com/cosmocode/cellbg                             22792009d920bead02bc46397737961f8560e686  ok      # 2026-08-10
+plugin      drawio          https://github.com/lejmr/dokuwiki-plugin-drawio                 4ec92bd563823becf82a16336d7a7c2f1ec5c52e  ok      # 2026-10-01; JavaScript from a CDN
+plugin      diagrams        https://github.com/cosmocode/dokuwiki-plugin-diagrams           6aaad9c8a11be1a4525a94361201d1dbc9ba6c08  broken  # handle() builds the URL, so after bin/indexer.php it points to /bin/lib/exe/fetch.php; 2026-09-29; editor from embed.diagrams.net
+plugin      pagequery       https://github.com/mprins/pagequery                             c40d2d3bb0f0363815caeb7a09eb8854ba0dc479  ok      # 2026-11-26
+plugin      acmenu          https://github.com/tormec/AcMenu                                d8b2c3266e1d6f543f5e1376dad73f4d00d3259e  ok      # 2026-04-12
+plugin      mermaid         https://github.com/RobertWeinmeister/dokuwiki-mermaid           efbca814edad78f81236c1003dbcc75a9678d997  ok      # 2026-11-27; JavaScript from a CDN
+plugin      filelist        https://github.com/dokufreaks/plugin-filelist                   f8b4ea0a624203b38f7cdbe0b754be5e3a309946  ok      # 2026-06-30
+plugin      backlinks       https://github.com/mprins/dokuwiki-plugin-backlinks             edef9c40619253193af6b3ceb8bbce3769526594  ok      # 2026-09-14
+plugin      button          https://github.com/rpeyron/plugin-button                        ce70c671b839cef6d2bfaf1e11d59287507dc075  ok      # 2026-07-14
+plugin      copycode        https://github.com/nicolasprigent/Dokuwiki-Copycode-plugin      a4b794c958653c1d1299d05f466bb09d5a0e9bc2  ok      # 2026-08-13
+plugin      statdisplay     https://github.com/cosmocode/dokuwiki-plugin-statdisplay        4cc9f32a5bac4e7648876e2e77bc64ef36dfef7c  ok      # 2026-07-01
+plugin      yearbox         https://github.com/micgro42/yearbox                             e165a37f11723b68ae95fc55ef39a0245174956c  ok      # 2026-09-06
+plugin      menu            https://github.com/fangebee/dokuwiki-plugin-menu                f76b7aa9ae4ec66f6d74befd6353bdbe76e523cc  ok      # 2026-10-17

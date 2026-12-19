@@ -43,15 +43,15 @@ services:
   # Throwaway wiki for the E2E tests: data/ and conf/ live in tmpfs and are
   # filled on every start the same way the PHPUnit bootstrap does it:
   # conf/ defaults + _test/conf, data from _test/data. lib/plugins and lib/tpl
-  # are tmpfs copies of the repo ones; DOKUWIKI_EXTENSIONS=1 adds the external
-  # ones from the extensions volume, the example pages and tests/extensions/conf. data/log is shared
+  # are tmpfs copies of the repo ones; DOKUWIKI_EXTENSIONS=used|popular adds that set's external
+  # ones from the extensions volume, its example pages and tests/extensions/conf. data/log is shared
   # with e2e, which checks it after every test.
   wiki-e2e:
     <<: *php
     profiles: [e2e]
     environment:
       DOKUWIKI_SEED: "1"
-      DOKUWIKI_EXTENSIONS: ${DOKUWIKI_EXTENSIONS:-0}
+      DOKUWIKI_EXTENSIONS: ${DOKUWIKI_EXTENSIONS:-}
       MAIL_HOST: mailpit
     volumes:
       - .:/var/www/dokuwiki
@@ -70,7 +70,7 @@ services:
       - /var/www/dokuwiki/lib/plugins
       - /var/www/dokuwiki/lib/tpl
 
-  # Installs the pinned external plugins and templates (tests/extensions/extensions.txt)
+  # Installs the pinned external plugins and templates (tests/extensions/{used,popular}.txt)
   # into the extensions volume, outside the repo tree.
   extensions-install:
     <<: *php
@@ -94,7 +94,7 @@ services:
     environment:
       BASE_URL: http://wiki-e2e:8080
       CI: ${CI:-}
-      DOKUWIKI_EXTENSIONS: ${DOKUWIKI_EXTENSIONS:-0}
+      DOKUWIKI_EXTENSIONS: ${DOKUWIKI_EXTENSIONS:-}
     volumes:
       - ./tests/e2e:/e2e
       - e2e-node-modules:/e2e/node_modules

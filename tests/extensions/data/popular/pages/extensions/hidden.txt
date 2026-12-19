@@ -1,0 +1,5 @@
+====== hidden ======
+
+<hidden Click to show>
+Hidden text.
+</hidden>

@@ -1,0 +1,3 @@
+====== pagequery ======
+
+{{pagequery>@extensions *;sort=a,name;group;cols=2;proper}}

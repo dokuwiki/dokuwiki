@@ -1,0 +1,5 @@
+====== copycode ======
+
+<code bash>
+echo "copy me"
+</code>

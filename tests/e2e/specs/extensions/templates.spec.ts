@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { logEntries, login, watchConsole } from './helpers';
+import { SET, logEntries, login, watchConsole } from './helpers';
 
 // Core pages under each template: the Playwright project name is the template.
-// Needs DOKUWIKI_EXTENSIONS=1 for the external templates and the sidebar page.
-test.skip(process.env.DOKUWIKI_EXTENSIONS !== '1', 'needs DOKUWIKI_EXTENSIONS=1');
+// Needs DOKUWIKI_EXTENSIONS=used for the external templates and the sidebar page.
+test.skip(SET !== 'used', 'needs DOKUWIKI_EXTENSIONS=used');
 
 let errors: string[];
 test.beforeEach(({ page }) => {

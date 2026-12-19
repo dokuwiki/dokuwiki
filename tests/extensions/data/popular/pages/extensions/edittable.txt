@@ -1,0 +1,5 @@
+====== edittable ======
+
+^ Name ^ Value ^
+| one  | 1     |
+| two  | 2     |

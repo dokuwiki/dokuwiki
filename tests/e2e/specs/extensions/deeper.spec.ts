@@ -1,9 +1,9 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
-import { logEntries, login, watchConsole } from './helpers';
+import { SET, logEntries, login, watchConsole } from './helpers';
 
 // Deeper tests for the plugins that reach deepest into the core (metadata, index, events).
-// Only under the default template (see playwright.config.ts); needs DOKUWIKI_EXTENSIONS=1.
-test.skip(process.env.DOKUWIKI_EXTENSIONS !== '1', 'needs DOKUWIKI_EXTENSIONS=1');
+// Only under the default template (see playwright.config.ts); needs DOKUWIKI_EXTENSIONS=used.
+test.skip(SET !== 'used', 'needs DOKUWIKI_EXTENSIONS=used');
 
 let errors: string[];
 test.beforeEach(({ page }) => {

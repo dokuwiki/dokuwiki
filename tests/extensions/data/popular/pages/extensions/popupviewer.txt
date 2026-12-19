@@ -1,0 +1,3 @@
+====== popupviewer ======
+
+{{popup>extensions:hidden?400x300|Open hidden in a popup}}

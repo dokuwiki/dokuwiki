@@ -1,0 +1,5 @@
+====== button ======
+
+[[{}extensions:backlinks|A button]]
+
+See [[extensions:button]] itself.

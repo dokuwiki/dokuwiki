@@ -1,0 +1,9 @@
+====== bureaucracy ======
+
+<form>
+action template extensions:template extensions:created_
+fieldset "Contact"
+textbox "Name"
+email "Mail" !
+submit "Send"
+</form>

@@ -1,0 +1,3 @@
+====== statdisplay ======
+
+{{statdisplay>all}}

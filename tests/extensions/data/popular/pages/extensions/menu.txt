@@ -1,0 +1,6 @@
+====== menu ======
+
+<menu col=2,align=center,caption="Menu">
+  <item>Button|Link to button|extensions:button|</item>
+  <item>Hidden|Link to hidden|extensions:hidden|</item>
+</menu>

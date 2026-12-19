@@ -1,0 +1,3 @@
+====== yearbox ======
+
+{{yearbox>year=2026;ns=extensions:diary}}

@@ -4,21 +4,23 @@ As of 2026-12-18. Of the 40 plugins we use, 10 are bundled and 30 are external. 
 
 Plugins and templates together are called [extensions](https://www.dokuwiki.org/extensions) in DokuWiki (hence the [Extension Manager](https://www.dokuwiki.org/plugin:extension)), so files, the volume and the service use that name.
 
+There are two sets, each in its own `wiki-e2e`: `used` (the plugins and templates we use) and `popular` (20 popular, maintained plugins we don't use: Mort-compatible, updated within two years, no database, no extra binaries, no specific template; CDN JavaScript is fine). The second set warns early when core changes break plugins in general.
+
 ## What lives where
 
 Only the list, the scripts and example pages are in the repo. The external extensions and the production wiki data never are.
 
-- `extensions.txt` pins each external extension to a full commit SHA, with a status (`ok`, `broken` with the reason in a comment, or `skip`). Bundled plugins are not in it because they live in the repo. Versions are bumped deliberately, one commit per bump.
+- `used.txt` and `popular.txt` pin each external extension to a full commit SHA, with a status (`ok`, `broken` with the reason in a comment, or `skip`). Bundled plugins are not in it because they live in the repo. Versions are bumped deliberately, one commit per bump.
 - `install.sh` (service `extensions-install`) puts them into the Docker volume `extensions`, or a host path outside the repo in `EXTENSIONS_DIR`. phpcs, PHPStan, Infection, coverage and the dev wiki never see them.
-- `wiki-e2e` has `lib/plugins` and `lib/tpl` in tmpfs, filled from the repo and, with `DOKUWIKI_EXTENSIONS=1`, from the volume.
-- Example pages that use the plugins live in `tests/extensions/data`, not in `_test/data`: the PHPUnit bootstrap seeds from there, so new pages would change index, search and namespace listings, and without the external plugins their syntax would only be raw text. `wiki-e2e` seeds them on top of `_test/data` with `DOKUWIKI_EXTENSIONS=1`.
+- `wiki-e2e` has `lib/plugins` and `lib/tpl` in tmpfs, filled from the repo and, with `DOKUWIKI_EXTENSIONS=<set>`, from that set in the volume.
+- Example pages that use the plugins live in `tests/extensions/data/<set>`, not in `_test/data`: the PHPUnit bootstrap seeds from there, so new pages would change index, search and namespace listings, and without the external plugins their syntax would only be raw text. `wiki-e2e` seeds them on top of `_test/data`.
 
 ## Tests
 
-**Smoke test for every plugin** (one test per plugin in `extensions.txt`):
+**Smoke test for every plugin** (one test per plugin of the set):
 
 - The example pages cover each plugin's syntax with the parameters and plugin combinations we really use (see below). Each one is rendered. The test checks for a selector the plugin produces (e.g. `div.wrap_info`) and that the syntax did not stay as raw text.
-- Plugins the production wiki does not use (marked `unused in production` in `extensions.txt`, found by `usage.php`) get only a minimal test: the page renders and the log stays clean.
+- Plugins the production wiki does not use (marked `unused in production` in `used.txt`, found by `usage.php`) get only a minimal test: the page renders and the log stays clean.
 - Plugins with an admin component (discussion, loadskin, move, searchindex, searchstats, upgrade and the bundled ones) get a test that the admin page loads. Nothing is submitted for `upgrade`.
 - Plugins without syntax (copy2clipboard, shortcutkey, dropfiles, mcp) are checked for their JS loading without console errors; `mcp` with one API call.
 - After every test, `data/log/error` is checked. A line pointing into `lib/plugins/<name>/` or `lib/tpl/<name>/` fails the test. `data/log/deprecated` does not fail tests but goes into the report as a map of what the legacy adapter has to cover.
@@ -39,7 +41,7 @@ External plugins are tested only by E2E, not by PHPUnit.
 
 A new workflow runs nightly and on demand, optionally for selected plugins only. It does not run on push or in PRs. It runs the Playwright tests (smoke and deeper). The report, traces and a per-plugin summary of deprecated calls are uploaded as artifacts.
 
-Known broken is the `status` column in `extensions.txt`:
+Known broken is the `status` column in the set's list:
 
 - `broken` makes the plugin's Playwright tests run with `test.fail()`. The nightly run stays green, and once the plugin starts working the test turns into an "unexpected pass", so the marker can't be forgotten.
 - `skip` is for a plugin that is not installed at all (for example an unavailable source).
@@ -49,7 +51,7 @@ Known broken is the `status` column in `extensions.txt`:
 
 Each step is reviewed on its own.
 
-1. Environment: `extensions.txt`, installation, tmpfs in `wiki-e2e`.
+1. Environment: the list, installation, tmpfs in `wiki-e2e`.
 2. Usage analysis of the production data.
 3. Example pages and the plugin smoke tests under the default template, with the log checks.
 4. Templates: switching and the smoke tests under all three.
@@ -70,11 +72,11 @@ loadskin will be bundled into the fork. The license allows it: it is GPL-2 like 
 
 - Source: [selfthinker/dokuwiki-plugin-loadskin](https://github.com/selfthinker/dokuwiki-plugin-loadskin), unmaintained since 2018, small.
 - It needs a cleanup to pass phpcs and PHPStan, mainly rewriting its forms off the deprecated `Doku_Form`.
-- Once bundled, it gets PHPUnit and smoke tests like the other bundled plugins and drops out of `extensions.txt`.
+- Once bundled, it gets PHPUnit and smoke tests like the other bundled plugins and drops out of `used.txt`.
 
 ## dir: bundle or reimplement
 
-dir stays in the wiki, but in its current form it is partly broken. We take it over in the fork. Until then it is in `extensions.txt` with status `broken`.
+dir stays in the wiki, but in its current form it is partly broken. We take it over in the fork. Until then it is in `used.txt` with status `broken`.
 
 - Source: [lupo49/dokuwiki-plugin-dir](https://github.com/lupo49/dokuwiki-plugin-dir), unmaintained since 2017, one large file far from passing phpcs and PHPStan.
 - Recommendation: reimplement on today's API, which is cheaper than a cleanup. First write down the syntax and options we actually use (the usage analysis gives them) and cover them with tests, which then verify the new implementation too.

@@ -12,22 +12,28 @@ DEFAULT_CONF="acronyms.conf dokuwiki.php entities.conf interwiki.conf license.ph
 
 # E2E mode: data/ and conf/ are empty tmpfs mounts, fill them like the
 # PHPUnit bootstrap does: conf defaults + _test/conf, data from _test/data.
-# lib/plugins and lib/tpl get the repo ones. DOKUWIKI_EXTENSIONS=1 adds the
-# external ones from tests/extensions/install.sh and the example pages.
+# lib/plugins and lib/tpl get the repo ones. DOKUWIKI_EXTENSIONS=<set> (used,
+# popular) adds that set's external ones from tests/extensions/install.sh and its example pages.
+SET=${DOKUWIKI_EXTENSIONS:-}
+case $SET in
+    ''|0) SET= ;;
+    used|popular) ;;
+    *) echo "dokuwiki-entrypoint: DOKUWIKI_EXTENSIONS must be used or popular, not '$SET'" >&2; exit 1 ;;
+esac
 if [ "${DOKUWIKI_SEED:-0}" = 1 ]; then
     for f in $DEFAULT_CONF; do cp /seed/conf/$f "$DW/conf/"; done
     cp --archive "$TEST_CONF/." "$DW/conf/"
     if [ -d "$DW/data/log" ]; then find "$DW/data/log" -mindepth 1 -delete; fi  # shared volume, survives restarts
     cp --archive /seed/data/. "$DW/data/"
-    if [ "${DOKUWIKI_EXTENSIONS:-0}" = 1 ]; then
-        cp --archive /seed/extensions-data/. "$DW/data/"
+    if [ -n "$SET" ]; then
+        cp --archive "/seed/extensions-data/$SET/." "$DW/data/"
         cp --archive /seed/extensions-conf/. "$DW/conf/"
     fi
     for d in plugins tpl; do
         cp --archive "/seed/$d/." "$DW/lib/$d/"
-        if [ "${DOKUWIKI_EXTENSIONS:-0}" = 1 ]; then
-            [ -d "/extensions/$d" ] || { echo "dokuwiki-entrypoint: /extensions/$d is missing, run extensions-install" >&2; exit 1; }
-            cp --archive "/extensions/$d/." "$DW/lib/$d/"
+        if [ -n "$SET" ]; then
+            [ -d "/extensions/$SET/$d" ] || { echo "dokuwiki-entrypoint: /extensions/$SET/$d is missing, run extensions-install" >&2; exit 1; }
+            cp --archive "/extensions/$SET/$d/." "$DW/lib/$d/"
         fi
     done
 fi
@@ -61,7 +67,7 @@ if [ "${DOKUWIKI_AUTOSETUP:-1}" = 1 ] && [ -d "$TEST_CONF" ] && [ ! -e "$DW/conf
 fi
 
 # Example pages use tags and page lists, which need the search index.
-if [ "${DOKUWIKI_SEED:-0}" = 1 ] && [ "${DOKUWIKI_EXTENSIONS:-0}" = 1 ]; then
+if [ "${DOKUWIKI_SEED:-0}" = 1 ] && [ -n "$SET" ]; then
     as_owner php bin/indexer.php > /dev/null
 fi
 

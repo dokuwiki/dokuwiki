@@ -3,6 +3,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const LOG = '/wiki-log'; // data/log of wiki-e2e
 
+/** The extension set wiki-e2e runs with (tests/extensions/<set>.txt), or '' for none. */
+export const SET = process.env.DOKUWIKI_EXTENSIONS === '0' ? '' : (process.env.DOKUWIKI_EXTENSIONS ?? '');
+
 /**
  * First lines of the log entries that point into path: the place of the error, or with
  * inStack also any frame of its stack trace (templates are in every stack, plugins are not).

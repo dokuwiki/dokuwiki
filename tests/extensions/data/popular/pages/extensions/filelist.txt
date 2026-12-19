@@ -1,0 +1,3 @@
+====== filelist ======
+
+{{filelist>/usr/local/lib/dokuwiki/*&style=table}}
