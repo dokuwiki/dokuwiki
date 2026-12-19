@@ -1,5 +1,6 @@
 # Push to main and pull requests (drafts too): code style, PHPStan and PHPUnit on PHP 8.4 (the Docker default).
-# PHPUnit is skipped there when only lint configs/baselines, *.md files or E2E-only files change.
+# PHPUnit is skipped there when only lint configs/baselines, *.md files, JS or E2E-only files change,
+# and leaves out the tests that need the internet.
 # Manual: also code style and PHPStan. actionlint and oxlint/oxfmt on push and PRs that change workflows or JS/TS.
 # Nightly and manual: PHPUnit on 8.3-8.6 (8.6 may fail), PHPUnit on Windows (8.4) + Playwright E2E.
 # The nightly run is skipped when main got no commit in the last 26 hours.
@@ -53,6 +54,9 @@ jobs:
               - '!docker/php/entrypoint.sh'
               - '!docker/php/router.php'
               - '!.github/workflows/extensions.yml'
+              - '!lib/**/*.js'
+              - '!.oxlintrc.json'
+              - '!.oxfmtrc.json'
             workflows:
               - '.github/workflows/**'
             scripts:
@@ -126,7 +130,9 @@ jobs:
           echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
           composer --working-dir=_test install --no-interaction --no-progress --prefer-dist
           for f in mysql pgsql proxy; do cp _test/$f.conf.php.dist _test/$f.conf.php; done
-      - run: composer --working-dir=_test test
+      # tests that need the internet (dokuwiki.org, W3C validator, remote HTTP) only nightly and manually:
+      # from GitHub runners they can take 25 minutes
+      - run: composer --working-dir=_test test ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && '-- --exclude-group internet' || '' }}
 
   phpunit-windows:
     name: PHPUnit 8.4 Windows
