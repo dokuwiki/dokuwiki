@@ -153,10 +153,20 @@ function http_xaccel_url($file)
  */
 function http_rangeRequest($fh, $size, $mime)
 {
-    global $INPUT;
+    global $INPUT, $conf;
 
     $ranges = [];
     $isrange = false;
+
+    // drop stray buffered output (e.g. a UTF-8 BOM in a config file), it would break the Content-Length.
+    // Skip buffers that would start compressing when cleaned: ob_gzhandler, and zlib after init.php tried it
+    $handler = ob_get_length() ? ob_get_status()['name'] : '';
+    if (
+        $handler === 'default output handler' ||
+        ($handler === 'zlib output compression' && (empty($conf['gzip_output']) || defined('DOKU_DISABLE_GZIP_OUTPUT')))
+    ) {
+        ob_clean();
+    }
 
     header('Accept-Ranges: bytes');
 
