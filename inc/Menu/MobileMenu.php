@@ -77,7 +77,7 @@ class MobileMenu implements MenuInterface
                 $html .= '<optgroup label="' . $lang[$tools . '_tools'] . '">';
                 foreach ($items as $item) {
                     $params = $item->getParams();
-                    $html .= '<option value="' . $params['do'] . '">';
+                    $html .= '<option value="' . hsc($params['do'] ?? '') . '">';
                     $html .= hsc($item->getLabel());
                     $html .= '</option>';
                 }
