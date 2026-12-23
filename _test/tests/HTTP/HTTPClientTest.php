@@ -198,6 +198,57 @@ class HTTPClientTest extends \DokuWikiTest
     }
 
     /**
+     * @return array[] [trailer section]
+     */
+    public static function provideTrailers()
+    {
+        return [
+            'no trailer' => [''],
+            'trailers' => ["X-First: 1\r\nX-Second: 2\r\n"],
+        ];
+    }
+
+    /**
+     * @dataProvider provideTrailers
+     */
+    public function testChunkedResponse($trailer)
+    {
+        fwrite(
+            $this->server,
+            "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nfirst\r\n0\r\n$trailer\r\n" . self::RESPONSE
+        );
+
+        $this->assertSame('first', $this->http->get('http://example.com/'), $this->http->error);
+        $this->assertSame('ok', $this->http->get('http://example.com/'), $this->http->error);
+    }
+
+    /**
+     * A missing end of the message does not matter when the connection is not reused
+     */
+    public function testChunkedResponseWithoutEnd()
+    {
+        fwrite(
+            $this->server,
+            "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n2\r\nok\r\n0\r\n"
+        );
+
+        $this->assertSame('ok', $this->http->get('http://example.com/'), $this->http->error);
+    }
+
+    /**
+     * A connection with unread data can not be reused
+     */
+    public function testTruncatedChunkedResponse()
+    {
+        $this->http->max_bodysize = 3;
+        $this->http->max_bodysize_abort = false;
+        fwrite($this->server, "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nfirst\r\n0\r\n\r\n");
+
+        $this->assertSame('fir', $this->http->get('http://example.com/'));
+        $this->assertFalse($this->isKept());
+    }
+
+    /**
      * Replace the connection pool of the client
      *
      * @param resource[] $connections

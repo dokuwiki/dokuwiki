@@ -415,6 +415,7 @@ class HTTPClient
                         $this->error = 'Allowed response size exceeded';
                         $chunk_size = $this->max_bodysize - strlen($r_body);
                         $abort = true;
+                        $persistent = false; // the rest of the body stays unread
                     }
 
                     if ($chunk_size > 0) {
@@ -422,6 +423,9 @@ class HTTPClient
                         $this->readData($socket, 2, 'chunk'); // read trailing \r\n
                     }
                 } while ($chunk_size && !$abort);
+
+                // clean up the socket for the next response
+                if ($persistent) $this->readHeaders($socket, 'chunk trailer');
             } elseif (
                 isset($this->resp_headers['content-length']) &&
                 !isset($this->resp_headers['transfer-encoding'])
