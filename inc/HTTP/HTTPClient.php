@@ -240,7 +240,7 @@ class HTTPClient
         if ($this->user) {
             $headers['Authorization'] = 'Basic ' . base64_encode($this->user . ':' . $this->pass);
         }
-        if ($this->proxy_user) {
+        if ($useProxy && $this->proxy_user) {
             $headers['Proxy-Authorization'] = 'Basic ' . base64_encode($this->proxy_user . ':' . $this->proxy_pass);
         }
 
@@ -268,7 +268,7 @@ class HTTPClient
                     // no keep alive for tunnels
                     $this->keep_alive = false;
                     // tunnel is authed already
-                    if (isset($headers['Proxy-Authentication'])) unset($headers['Proxy-Authentication']);
+                    unset($headers['Proxy-Authorization']);
                 }
             } catch (HTTPClientException $e) {
                 $this->status = $e->getCode();

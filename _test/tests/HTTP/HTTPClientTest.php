@@ -29,7 +29,7 @@ class HTTPClientTest extends \DokuWikiTest
 
         $this->http = new HTTPClient();
         $this->http->timeout = 1;
-        $this->setConnections(['example.com:80' => $client]);
+        $this->setConnections(['example.com:80' => $client, 'proxy.example.com:8080' => $client]);
     }
 
     /** @inheritdoc */
@@ -63,6 +63,82 @@ class HTTPClientTest extends \DokuWikiTest
         $this->assertSame('ok', $this->http->get('http://example.com/'), $this->http->error);
         $this->assertStringContainsString("Connection: Keep-Alive\r\n", stream_get_contents($this->server));
         $this->assertTrue($this->isKept());
+    }
+
+    /**
+     * @return array[] [proxy exceptions, request has the proxy credentials]
+     */
+    public static function provideProxyExceptions()
+    {
+        return [
+            'proxy' => ['', true],
+            'excluded host' => ['\/\/example\.com', false],
+        ];
+    }
+
+    /**
+     * Only the proxy gets the proxy credentials
+     *
+     * @dataProvider provideProxyExceptions
+     */
+    public function testProxyAuthorization($except, $expected)
+    {
+        $this->http->proxy_host = 'proxy.example.com';
+        $this->http->proxy_user = 'user';
+        $this->http->proxy_pass = 'secret';
+        $this->http->proxy_except = $except;
+        fwrite($this->server, self::RESPONSE);
+
+        $this->assertSame('ok', $this->http->get('http://example.com/'), $this->http->error);
+        $this->assertSame(
+            $expected,
+            str_contains(stream_get_contents($this->server), 'Proxy-Authorization: Basic ' . base64_encode('user:secret'))
+        );
+    }
+
+    /**
+     * The server behind a CONNECT tunnel does not get the proxy credentials
+     */
+    public function testProxyAuthorizationInTunnel()
+    {
+        $proxy = stream_socket_server('tcp://127.0.0.1:0');
+
+        $http = new class ($proxy, self::RESPONSE) extends HTTPClient {
+            /** @var resource proxy side of the connection */
+            public $tunnel;
+
+            /**
+             * @param resource $proxy listening socket of the proxy
+             * @param string $response response of the server behind the tunnel
+             */
+            public function __construct(protected $proxy, protected $response)
+            {
+                parent::__construct();
+            }
+
+            /**
+             * Simulate an established tunnel without encryption
+             *
+             * @inheritdoc
+             */
+            protected function ssltunnel(&$socket, &$requesturl)
+            {
+                $this->tunnel = stream_socket_accept($this->proxy, 1);
+                fwrite($this->tunnel, $this->response);
+                $requesturl = '/';
+                return true;
+            }
+        };
+        $http->timeout = 1;
+        $http->proxy_host = '127.0.0.1';
+        $http->proxy_port = parse_url('tcp://' . stream_socket_get_name($proxy, false), PHP_URL_PORT);
+        $http->proxy_user = 'user';
+        $http->proxy_pass = 'secret';
+
+        $this->assertSame('ok', $http->get('https://example.com/'), $http->error);
+        $request = stream_get_contents($http->tunnel);
+        $this->assertStringStartsWith('GET / HTTP/1.0', $request);
+        $this->assertStringNotContainsString('Proxy-Authorization', $request);
     }
 
     /**
