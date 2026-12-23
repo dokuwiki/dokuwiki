@@ -334,7 +334,14 @@ class Ip
         if ($INPUT->server->str('SERVER_NAME')) {
             return $INPUT->server->str('SERVER_NAME');
         }
-        return php_uname('n');
+        // php_uname() and gethostname() are not defined when a host lists them in disable_functions
+        if (function_exists('php_uname')) {
+            return php_uname('n');
+        }
+        if (function_exists('gethostname')) {
+            return gethostname() ?: 'localhost';
+        }
+        return 'localhost';
     }
 
     /**

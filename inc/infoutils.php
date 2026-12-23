@@ -185,7 +185,10 @@ function getRuntimeVersions()
         $data['dist'] = $osRelease['PRETTY_NAME'];
     }
 
-    $data['os'] = php_uname('s') . ' ' . php_uname('r');
+    // php_uname() is not defined when a host lists it in disable_functions
+    if (function_exists('php_uname')) {
+        $data['os'] = php_uname('s') . ' ' . php_uname('r');
+    }
     $data['sapi'] = PHP_SAPI;
 
     if (getenv('KUBERNETES_SERVICE_HOST')) {
