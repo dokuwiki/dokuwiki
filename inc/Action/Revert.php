@@ -14,10 +14,20 @@ use dokuwiki\Action\Exception\ActionException;
  */
 class Revert extends AbstractUserAction
 {
-    /** @inheritdoc */
+    /**
+     * Requires edit permission for an existing page and create permission for a page that does not exist
+     *
+     * $INFO['exists'] is true for a deleted page when the request names one of its old revisions.
+     *
+     * @inheritdoc
+     */
     public function minimumPermission()
     {
-        return AUTH_EDIT;
+        global $ID;
+        if (page_exists($ID)) {
+            return AUTH_EDIT;
+        }
+        return AUTH_CREATE;
     }
 
     /**

@@ -747,6 +747,40 @@ You can use up to five different levels of',
         $this->assertEquals($content . $morecontent, rawWiki($id));
     }
 
+    // core.savePage, core.appendPage, core.lockPages
+    public function testWritePagesNeedCreatePermission()
+    {
+        global $conf;
+        global $AUTH_ACL;
+        global $USERINFO;
+        $conf['useacl'] = 1;
+        $_SERVER['REMOTE_USER'] = 'john';
+        $USERINFO = ['name' => 'John', 'mail' => 'john@example.com', 'grps' => ['user']];
+        $AUTH_ACL = [
+            '*                  @ALL           0',
+            '*                  @user          2', //edit
+        ];
+
+        $this->assertTrue($this->remote->call('core.savePage', ['page' => 'wiki:syntax', 'text' => 'edited']));
+        $this->assertTrue($this->remote->call('core.appendPage', ['page' => 'wiki:syntax', 'text' => ' more']));
+        $this->assertEquals('edited more', rawWiki('wiki:syntax'));
+
+        $this->assertEquals(
+            ['wiki:dokuwiki'],
+            $this->remote->call('core.lockPages', ['pages' => ['wiki:dokuwiki', 'nonexisting']])
+        );
+
+        foreach (['core.savePage', 'core.appendPage'] as $method) {
+            try {
+                $this->remote->call($method, ['page' => 'nonexisting', 'text' => 'new']);
+                $this->fail("$method should be denied");
+            } catch (AccessDeniedException $e) {
+                $this->assertEquals('You are not allowed to create this page', $e->getMessage());
+            }
+        }
+        $this->assertFileDoesNotExist(wikiFN('nonexisting'));
+    }
+
     // endregion
 
     // region media

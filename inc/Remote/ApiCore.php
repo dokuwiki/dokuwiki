@@ -621,8 +621,8 @@ class ApiCore
      * You should always ensure that the list of returned pages matches the given list of
      * pages. It's up to you to decide how to handle failed locking.
      *
-     * Note: you can only lock pages that you have write access for. It is possible to create
-     * a lock for a page that does not exist, yet.
+     * Locking an existing page needs edit permission. Locking a page that does not exist yet
+     * needs create permission.
      *
      * Note: it is not necessary to lock a page before saving it. The `savePage()` call will
      * automatically lock and unlock the page for you. However if you plan to do related
@@ -638,7 +638,8 @@ class ApiCore
         foreach ($pages as $id) {
             $id = cleanID($id);
             if ($id === '') continue;
-            if (auth_quickaclcheck($id) < AUTH_EDIT || checklock($id)) {
+            $minAccess = page_exists($id) ? AUTH_EDIT : AUTH_CREATE;
+            if (auth_quickaclcheck($id) < $minAccess || checklock($id)) {
                 continue;
             }
             lock($id);
@@ -684,7 +685,8 @@ class ApiCore
      * Saves the given wiki text to the given page. If the page does not exist, it will be created.
      * Just like in the wiki, saving an empty text will delete the page.
      *
-     * You need write permissions for the given page and the page may not be locked by another user.
+     * Saving an existing page needs edit permission. Creating a page needs create permission. The page may not
+     * be locked by another user.
      *
      * @param string $page page id
      * @param string $text wiki text
@@ -700,7 +702,8 @@ class ApiCore
         global $TEXT;
         global $lang;
 
-        $page = $this->checkPage($page, 0, false, AUTH_EDIT);
+        $page = cleanID($page);
+        $page = $this->checkPage($page, 0, false, page_exists($page) ? AUTH_EDIT : AUTH_CREATE);
         $TEXT = cleanText($text);
 
 
@@ -752,7 +755,7 @@ class ApiCore
      *
      * The call will create a new page revision.
      *
-     * You need write permissions for the given page.
+     * Appending to an existing page needs edit permission. Creating a page needs create permission.
      *
      * @param string $page page id
      * @param string $text wiki text
