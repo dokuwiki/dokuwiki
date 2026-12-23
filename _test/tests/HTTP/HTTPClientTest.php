@@ -142,6 +142,47 @@ class HTTPClientTest extends \DokuWikiTest
     }
 
     /**
+     * @return array[] [response version, connection headers, connection is kept]
+     */
+    public static function provideConnectionHeaders()
+    {
+        return [
+            'close' => ['1.1', "Connection: close\r\n", false],
+            'capitalized close' => ['1.1', "Connection: Close\r\n", false],
+            'close in list' => ['1.1', "Connection: foo, close\r\n", false],
+            'close in second header' => ['1.1', "Connection: foo\r\nConnection: close\r\n", false],
+            '1.1 without header' => ['1.1', '', true],
+            '1.1 keep-alive' => ['1.1', "Connection: Keep-Alive\r\n", true],
+            '1.0 without header' => ['1.0', '', false],
+            '1.0 keep-alive' => ['1.0', "Connection: keep-alive\r\n", true],
+        ];
+    }
+
+    /**
+     * @dataProvider provideConnectionHeaders
+     */
+    public function testConnectionHeader($version, $header, $expected)
+    {
+        fwrite($this->server, "HTTP/$version 200 OK\r\nContent-Length: 2\r\n$header\r\nok");
+
+        $this->assertSame('ok', $this->http->get('http://example.com/'), $this->http->error);
+        $this->assertSame($expected, $this->isKept());
+    }
+
+    /**
+     * Connections to a proxy are closed after the response
+     */
+    public function testProxy()
+    {
+        $this->http->proxy_host = 'proxy.example.com';
+        fwrite($this->server, self::RESPONSE);
+
+        $this->assertSame('ok', $this->http->get('http://example.com/'), $this->http->error);
+        $this->assertStringContainsString("Connection: Close\r\n", stream_get_contents($this->server));
+        $this->assertFalse($this->isKept('proxy.example.com:8080'));
+    }
+
+    /**
      * Replace the connection pool of the client
      *
      * @param resource[] $connections

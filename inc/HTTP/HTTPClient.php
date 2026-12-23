@@ -285,10 +285,10 @@ class HTTPClient
             }
         }
 
-        if ($this->keep_alive && !$useProxy) {
-            // RFC 2068, section 19.7.1: A client MUST NOT send the Keep-Alive
-            // connection token to a proxy server. We still do keep the connection the
-            // proxy alive (well except for CONNECT tunnels)
+        // RFC 2068, section 19.7.1: A client MUST NOT send the Keep-Alive
+        // connection token to a proxy server.
+        $persistent = $this->keep_alive && !$useProxy;
+        if ($persistent) {
             $headers['Connection'] = 'Keep-Alive';
         } else {
             $headers['Connection'] = 'Close';
@@ -334,6 +334,7 @@ class HTTPClient
 
             // handle headers and cookies
             $this->resp_headers = $this->parseHeaders($r_headers);
+            $persistent = $persistent && $this->isPersistentResponse($m[1]);
             if (isset($this->resp_headers['set-cookie'])) {
                 foreach ((array)$this->resp_headers['set-cookie'] as $cookie) {
                     [$cookie] = sexplode(';', $cookie, 2, '');
@@ -474,10 +475,7 @@ class HTTPClient
             return false;
         }
 
-        if (
-            !$this->keep_alive ||
-            (isset($this->resp_headers['connection']) && $this->resp_headers['connection'] == 'Close')
-        ) {
+        if (!$persistent) {
             // close socket
             fclose($socket);
             unset(self::$connections[$connectionId]);
@@ -893,5 +891,23 @@ class HTTPClient
     protected function useProxyForUrl($url)
     {
         return $this->proxy_host && (!$this->proxy_except || !preg_match('/' . $this->proxy_except . '/i', $url));
+    }
+
+    /**
+     * Does the server keep the connection open after the current response?
+     *
+     * HTTP/1.1 connections stay open by default, older versions need an explicit confirmation.
+     *
+     * @link https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3
+     * @param string $version HTTP version of the response
+     * @return bool
+     */
+    protected function isPersistentResponse($version)
+    {
+        $header = implode(',', (array)($this->resp_headers['connection'] ?? []));
+        $options = array_map(trim(...), explode(',', strtolower($header)));
+
+        if (in_array('close', $options)) return false;
+        return version_compare($version, '1.1', '>=') || in_array('keep-alive', $options);
     }
 }
