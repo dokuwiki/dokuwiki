@@ -186,7 +186,8 @@ class HTTPClient
         if (isset($uri['pass'])) $this->pass = $uri['pass'];
 
         // proxy setup
-        if ($this->useProxyForUrl($url)) {
+        $useProxy = $this->useProxyForUrl($url);
+        if ($useProxy) {
             $request_url = $url;
             $server = $this->proxy_host;
             $port = $this->proxy_port;
@@ -239,7 +240,7 @@ class HTTPClient
         if ($this->user) {
             $headers['Authorization'] = 'Basic ' . base64_encode($this->user . ':' . $this->pass);
         }
-        if ($this->proxy_user) {
+        if ($useProxy && $this->proxy_user) {
             $headers['Proxy-Authorization'] = 'Basic ' . base64_encode($this->proxy_user . ':' . $this->proxy_pass);
         }
 
@@ -263,11 +264,11 @@ class HTTPClient
 
             // try to establish a CONNECT tunnel for SSL
             try {
-                if ($this->ssltunnel($socket, $request_url)) {
+                if ($useProxy && $this->ssltunnel($socket, $request_url)) {
                     // no keep alive for tunnels
                     $this->keep_alive = false;
                     // tunnel is authed already
-                    if (isset($headers['Proxy-Authentication'])) unset($headers['Proxy-Authentication']);
+                    unset($headers['Proxy-Authorization']);
                 }
             } catch (HTTPClientException $e) {
                 $this->status = $e->getCode();
@@ -284,10 +285,10 @@ class HTTPClient
             }
         }
 
-        if ($this->keep_alive && !$this->useProxyForUrl($request_url)) {
-            // RFC 2068, section 19.7.1: A client MUST NOT send the Keep-Alive
-            // connection token to a proxy server. We still do keep the connection the
-            // proxy alive (well except for CONNECT tunnels)
+        // RFC 2068, section 19.7.1: A client MUST NOT send the Keep-Alive
+        // connection token to a proxy server.
+        $persistent = $this->keep_alive && !$useProxy;
+        if ($persistent) {
             $headers['Connection'] = 'Keep-Alive';
         } else {
             $headers['Connection'] = 'Close';
@@ -307,12 +308,10 @@ class HTTPClient
             $this->debug('request', $request);
             $this->sendData($socket, $request, 'request');
 
-            // read headers from socket
-            $r_headers = '';
+            // read headers from socket, skip interim (1xx) responses
             do {
-                $r_line = $this->readLine($socket, 'headers');
-                $r_headers .= $r_line;
-            } while ($r_line != "\r\n" && $r_line != "\n");
+                $r_headers = $this->readHeaders($socket);
+            } while (preg_match('/^HTTP\/\d\.\d\s+1\d\d\s/', $r_headers));
 
             $this->debug('response headers', $r_headers);
 
@@ -333,6 +332,7 @@ class HTTPClient
 
             // handle headers and cookies
             $this->resp_headers = $this->parseHeaders($r_headers);
+            $persistent = $persistent && $this->isPersistentResponse($m[1]);
             if (isset($this->resp_headers['set-cookie'])) {
                 foreach ((array)$this->resp_headers['set-cookie'] as $cookie) {
                     [$cookie] = sexplode(';', $cookie, 2, '');
@@ -415,6 +415,7 @@ class HTTPClient
                         $this->error = 'Allowed response size exceeded';
                         $chunk_size = $this->max_bodysize - strlen($r_body);
                         $abort = true;
+                        $persistent = false; // the rest of the body stays unread
                     }
 
                     if ($chunk_size > 0) {
@@ -422,6 +423,9 @@ class HTTPClient
                         $this->readData($socket, 2, 'chunk'); // read trailing \r\n
                     }
                 } while ($chunk_size && !$abort);
+
+                // clean up the socket for the next response
+                if ($persistent) $this->readHeaders($socket, 'chunk trailer');
             } elseif (
                 isset($this->resp_headers['content-length']) &&
                 !isset($this->resp_headers['transfer-encoding'])
@@ -473,10 +477,7 @@ class HTTPClient
             return false;
         }
 
-        if (
-            !$this->keep_alive ||
-            (isset($this->resp_headers['connection']) && $this->resp_headers['connection'] == 'Close')
-        ) {
+        if (!$persistent) {
             // close socket
             fclose($socket);
             unset(self::$connections[$connectionId]);
@@ -514,7 +515,6 @@ class HTTPClient
      */
     protected function ssltunnel(&$socket, &$requesturl)
     {
-        if (!$this->useProxyForUrl($requesturl)) return false;
         $requestinfo = parse_url($requesturl);
         if ($requestinfo['scheme'] != 'https') return false;
         if (empty($requestinfo['port'])) $requestinfo['port'] = 443;
@@ -532,11 +532,7 @@ class HTTPClient
         $this->sendData($socket, $request, 'SSL Tunnel CONNECT');
 
         // read headers from socket
-        $r_headers = '';
-        do {
-            $r_line = $this->readLine($socket, 'headers');
-            $r_headers .= $r_line;
-        } while ($r_line != "\r\n" && $r_line != "\n");
+        $r_headers = $this->readHeaders($socket);
 
         $this->debug('SSL Tunnel Response', $r_headers);
         if (preg_match('/^HTTP\/1\.[01] 200/i', $r_headers)) {
@@ -697,7 +693,7 @@ class HTTPClient
                 continue;
             }
 
-            $r_data = fgets($socket, 1024);
+            $r_data .= fgets($socket, 1024);
         } while (!preg_match('/\n$/', $r_data));
         return $r_data;
     }
@@ -893,5 +889,41 @@ class HTTPClient
     protected function useProxyForUrl($url)
     {
         return $this->proxy_host && (!$this->proxy_except || !preg_match('/' . $this->proxy_except . '/i', $url));
+    }
+
+    /**
+     * Does the server keep the connection open after the current response?
+     *
+     * HTTP/1.1 connections stay open by default, older versions need an explicit confirmation.
+     *
+     * @link https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3
+     * @param string $version HTTP version of the response
+     * @return bool
+     */
+    protected function isPersistentResponse($version)
+    {
+        $header = implode(',', (array)($this->resp_headers['connection'] ?? []));
+        $options = array_map(trim(...), explode(',', strtolower($header)));
+
+        if (in_array('close', $options)) return false;
+        return version_compare($version, '1.1', '>=') || in_array('keep-alive', $options);
+    }
+
+    /**
+     * Read a block of header lines including the empty line at its end
+     *
+     * @param resource $socket An open socket handle in non-blocking mode
+     * @param string $message Description of what is being read
+     * @return string
+     * @throws HTTPClientException
+     */
+    protected function readHeaders($socket, $message = 'headers')
+    {
+        $headers = '';
+        do {
+            $line = $this->readLine($socket, $message);
+            $headers .= $line;
+        } while ($line != "\r\n" && $line != "\n");
+        return $headers;
     }
 }
