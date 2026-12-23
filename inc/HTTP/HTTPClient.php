@@ -697,7 +697,7 @@ class HTTPClient
                 continue;
             }
 
-            $r_data = fgets($socket, 1024);
+            $r_data .= fgets($socket, 1024);
         } while (!preg_match('/\n$/', $r_data));
         return $r_data;
     }
