@@ -704,6 +704,7 @@ class ApiCore
 
         $page = cleanID($page);
         $page = $this->checkPage($page, 0, false, page_exists($page) ? AUTH_EDIT : AUTH_CREATE);
+
         $TEXT = cleanText($text);
 
 
