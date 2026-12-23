@@ -186,7 +186,8 @@ class HTTPClient
         if (isset($uri['pass'])) $this->pass = $uri['pass'];
 
         // proxy setup
-        if ($this->useProxyForUrl($url)) {
+        $useProxy = $this->useProxyForUrl($url);
+        if ($useProxy) {
             $request_url = $url;
             $server = $this->proxy_host;
             $port = $this->proxy_port;
@@ -263,7 +264,7 @@ class HTTPClient
 
             // try to establish a CONNECT tunnel for SSL
             try {
-                if ($this->ssltunnel($socket, $request_url)) {
+                if ($useProxy && $this->ssltunnel($socket, $request_url)) {
                     // no keep alive for tunnels
                     $this->keep_alive = false;
                     // tunnel is authed already
@@ -284,7 +285,7 @@ class HTTPClient
             }
         }
 
-        if ($this->keep_alive && !$this->useProxyForUrl($request_url)) {
+        if ($this->keep_alive && !$useProxy) {
             // RFC 2068, section 19.7.1: A client MUST NOT send the Keep-Alive
             // connection token to a proxy server. We still do keep the connection the
             // proxy alive (well except for CONNECT tunnels)
@@ -514,7 +515,6 @@ class HTTPClient
      */
     protected function ssltunnel(&$socket, &$requesturl)
     {
-        if (!$this->useProxyForUrl($requesturl)) return false;
         $requestinfo = parse_url($requesturl);
         if ($requestinfo['scheme'] != 'https') return false;
         if (empty($requestinfo['port'])) $requestinfo['port'] = 443;

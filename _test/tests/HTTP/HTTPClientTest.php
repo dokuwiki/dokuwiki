@@ -9,6 +9,9 @@ use dokuwiki\HTTP\HTTPClient;
  */
 class HTTPClientTest extends \DokuWikiTest
 {
+    /** @var string complete response on a connection that stays open */
+    protected const RESPONSE = "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok";
+
     /** @var resource server side of the connection */
     protected $server;
 
@@ -49,6 +52,20 @@ class HTTPClientTest extends \DokuWikiTest
     }
 
     /**
+     * Hosts that are excluded from the proxy use the same keep alive as without a proxy
+     */
+    public function testProxyException()
+    {
+        $this->http->proxy_host = 'proxy.example.com';
+        $this->http->proxy_except = '\/\/example\.com';
+        fwrite($this->server, self::RESPONSE);
+
+        $this->assertSame('ok', $this->http->get('http://example.com/'), $this->http->error);
+        $this->assertStringContainsString("Connection: Keep-Alive\r\n", stream_get_contents($this->server));
+        $this->assertTrue($this->isKept());
+    }
+
+    /**
      * Replace the connection pool of the client
      *
      * @param resource[] $connections
@@ -57,5 +74,16 @@ class HTTPClientTest extends \DokuWikiTest
     {
         $property = new \ReflectionProperty(HTTPClient::class, 'connections');
         $property->setValue(null, $connections);
+    }
+
+    /**
+     * Check if the client keeps the connection for the next request
+     *
+     * @param string $id connection identifier
+     * @return bool
+     */
+    protected function isKept($id = 'example.com:80')
+    {
+        return isset((new \ReflectionProperty(HTTPClient::class, 'connections'))->getValue()[$id]);
     }
 }
