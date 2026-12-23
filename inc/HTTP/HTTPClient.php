@@ -308,12 +308,10 @@ class HTTPClient
             $this->debug('request', $request);
             $this->sendData($socket, $request, 'request');
 
-            // read headers from socket
-            $r_headers = '';
+            // read headers from socket, skip interim (1xx) responses
             do {
-                $r_line = $this->readLine($socket, 'headers');
-                $r_headers .= $r_line;
-            } while ($r_line != "\r\n" && $r_line != "\n");
+                $r_headers = $this->readHeaders($socket);
+            } while (preg_match('/^HTTP\/\d\.\d\s+1\d\d\s/', $r_headers));
 
             $this->debug('response headers', $r_headers);
 
@@ -530,11 +528,7 @@ class HTTPClient
         $this->sendData($socket, $request, 'SSL Tunnel CONNECT');
 
         // read headers from socket
-        $r_headers = '';
-        do {
-            $r_line = $this->readLine($socket, 'headers');
-            $r_headers .= $r_line;
-        } while ($r_line != "\r\n" && $r_line != "\n");
+        $r_headers = $this->readHeaders($socket);
 
         $this->debug('SSL Tunnel Response', $r_headers);
         if (preg_match('/^HTTP\/1\.[01] 200/i', $r_headers)) {
@@ -909,5 +903,23 @@ class HTTPClient
 
         if (in_array('close', $options)) return false;
         return version_compare($version, '1.1', '>=') || in_array('keep-alive', $options);
+    }
+
+    /**
+     * Read a block of header lines including the empty line at its end
+     *
+     * @param resource $socket An open socket handle in non-blocking mode
+     * @param string $message Description of what is being read
+     * @return string
+     * @throws HTTPClientException
+     */
+    protected function readHeaders($socket, $message = 'headers')
+    {
+        $headers = '';
+        do {
+            $line = $this->readLine($socket, $message);
+            $headers .= $line;
+        } while ($line != "\r\n" && $line != "\n");
+        return $headers;
     }
 }

@@ -183,6 +183,21 @@ class HTTPClientTest extends \DokuWikiTest
     }
 
     /**
+     * Interim responses come before the final response
+     */
+    public function testInterimResponses()
+    {
+        fwrite(
+            $this->server,
+            "HTTP/1.1 100 Continue\r\n\r\nHTTP/1.1 103 Early Hints\r\nLink: </a.css>\r\n\r\n" . self::RESPONSE
+        );
+
+        $this->assertSame('ok', $this->http->get('http://example.com/'), $this->http->error);
+        $this->assertEquals(200, $this->http->status);
+        $this->assertArrayNotHasKey('link', $this->http->resp_headers);
+    }
+
+    /**
      * Replace the connection pool of the client
      *
      * @param resource[] $connections
