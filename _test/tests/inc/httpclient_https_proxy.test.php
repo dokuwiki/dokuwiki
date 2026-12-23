@@ -3,7 +3,7 @@ require_once dirname(__FILE__) . '/httpclient_http_proxy.test.php';
 
 class httpclient_https_proxy_test extends httpclient_http_proxy_test
 {
-    protected $url = 'http://httpbingo.org/user-agent';
+    protected $url = 'https://httpbingo.org/user-agent';
 
     public function setUp(): void
     {
