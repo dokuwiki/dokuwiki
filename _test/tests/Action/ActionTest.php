@@ -11,6 +11,7 @@ use dokuwiki\Action\Exception\NoActionException;
 use dokuwiki\Action\Export;
 use dokuwiki\Action\Media;
 use dokuwiki\Action\ProfileDelete;
+use dokuwiki\Action\Save;
 
 class ActionTest extends \DokuWikiTest
 {
@@ -90,6 +91,19 @@ class ActionTest extends \DokuWikiTest
         $class = new $classname();
 
         $this->assertSame($expected, $class->minimumPermission());
+    }
+
+    /**
+     * Saving a deleted page needs create permission, even when an old revision is requested
+     */
+    public function testSaveDeletedPagePermission()
+    {
+        global $INFO;
+        global $ID;
+        $INFO = ['exists' => true]; // the old revision exists
+        $ID = 'nonexisting';
+
+        $this->assertSame(AUTH_CREATE, (new Save())->minimumPermission());
     }
 
     /**

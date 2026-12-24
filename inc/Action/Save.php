@@ -14,11 +14,15 @@ use dokuwiki\Action\Exception\ActionException;
  */
 class Save extends AbstractAction
 {
-    /** @inheritdoc */
+    /**
+     * Requires edit permission for an existing page and create permission for a page that does not exist
+     *
+     * @inheritdoc
+     */
     public function minimumPermission()
     {
-        global $INFO;
-        if ($INFO['exists']) {
+        global $ID;
+        if (page_exists($ID)) {
             return AUTH_EDIT;
         }
         return AUTH_CREATE;
