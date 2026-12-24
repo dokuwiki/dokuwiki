@@ -103,7 +103,7 @@ function stripctl($string)
 /**
  * Return a secret token to be used for CSRF attack prevention
  *
- * @return  string
+ * @return  string empty when no user is logged in or the request has no session
  * @link    http://en.wikipedia.org/wiki/Cross-site_request_forgery
  * @link    http://christ1an.blogspot.com/2007/04/preventing-csrf-efficiently.html
  *
@@ -119,7 +119,7 @@ function getSecurityToken()
 
     // CSRF checks are only for logged in users - do not generate for anonymous
     if (trim($user) == '' || trim($session) == '') return '';
-    return PassHash::hmac('sha256', $session . $user, auth_cookiesalt());
+    return PassHash::hmac('sha256', $session . "\n" . $user, auth_cookiesalt());
 }
 
 /**
