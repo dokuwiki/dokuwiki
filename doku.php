@@ -58,6 +58,10 @@ $SUF = cleanText($INPUT->post->str('suffix'));
 $SUM = $INPUT->post->str('summary');
 
 
+//ignore REV and DATE_AT without read permission
+if ($REV && !auth_quickaclcheck($ID)) $REV = 0;
+if ($DATE_AT && !auth_quickaclcheck($ID)) $DATE_AT = null;
+
 //parse DATE_AT
 if ($DATE_AT) {
     $DATE_AT = strtotime($DATE_AT) ?: (int) $DATE_AT ?: null;
