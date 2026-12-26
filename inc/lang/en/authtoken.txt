@@ -1,0 +1,3 @@
+====== Authentication Tokens ======
+
+Authentication tokens let 3rd party applications log in and act on your behalf. Revoke a token to log out the applications that use it.

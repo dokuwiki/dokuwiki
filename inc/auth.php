@@ -12,7 +12,8 @@
 
 use dokuwiki\Ip;
 use dokuwiki\ErrorHandler;
-use dokuwiki\JWT;
+use dokuwiki\Auth\Token;
+use dokuwiki\Auth\TokenStore;
 use dokuwiki\Logger;
 use dokuwiki\MailUtils;
 use dokuwiki\Utf8\PhpString;
@@ -229,7 +230,9 @@ function auth_tokenlogin()
 
     // check token
     try {
-        $authtoken = JWT::validate($token);
+        $authtoken = (new TokenStore())->fromJWT($token);
+        if ($authtoken->getType() !== Token::TYPE_API) throw new Exception('Unsupported JWT type');
+        if ($authtoken->isExpired()) throw new Exception('JWT expired');
     } catch (Exception $e) {
         Logger::debug('Token login failed: ' . $e->getMessage(), null, $e->getFile(), $e->getLine());
         msg(hsc($e->getMessage()), -1);

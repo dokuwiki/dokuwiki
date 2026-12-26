@@ -39,6 +39,7 @@
 /data/media_attic/*
 /data/meta/*
 /data/tmp/*
+/data/users/*
 /data/pages/*
 !data/pages/wiki/
 /lib/tpl/*
