@@ -2,7 +2,6 @@
 
 namespace dokuwiki\Extension;
 
-use dokuwiki\Auth\User;
 use dokuwiki\Auth\UserDataCache;
 
 /**
@@ -154,7 +153,7 @@ abstract class AuthPlugin extends Plugin
                 $users = (array)$params[0];
                 if ($type === 'modify' && isset($params[1]['user'])) $users[] = $params[1]['user'];
                 foreach ($users as $user) {
-                    UserDataCache::getInstance()->remove(User::cleanLogin((string)$user));
+                    UserDataCache::getInstance()->remove((string)$user);
                 }
             }
         }

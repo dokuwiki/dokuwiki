@@ -84,14 +84,15 @@ class UserDataCache
     /**
      * Remove the cache entries of a user from both levels
      *
-     * @param string $login the login name, cleaned with User::cleanLogin()
+     * @param string $user the user name
      * @return void
      */
-    public function remove(string $login): void
+    public function remove(string $user): void
     {
         $auth = $this->getAuth();
         if (!$auth instanceof AuthPlugin) return;
 
+        $login = User::cleanLogin($user);
         unset($this->memory[$login]);
         (new CacheUserData($auth, $login))->removeCache();
     }
