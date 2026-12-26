@@ -22,7 +22,8 @@
 }
 
 /* any link to current page */
-.dokuwiki span.curid a {
+.dokuwiki span.curid a,
+.dokuwiki dw-breadcrumbs li.curid a {
     font-weight: bold;
 }
 

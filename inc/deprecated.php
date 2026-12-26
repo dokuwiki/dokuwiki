@@ -497,3 +497,12 @@ function mail_quotedprintable_encode($sText, $maxlen = 74, $bEmulate_imap_8bit =
     DebugHelper::dbgDeprecatedFunction(MailUtils::class . '::quotedPrintableEncode');
     return MailUtils::quotedPrintableEncode($sText, $maxlen, $bEmulate_imap_8bit);
 }
+
+/**
+ * @deprecated 2026-12-10 use tpl_breadcrumbs() to output the trace
+ */
+function breadcrumbs()
+{
+    DebugHelper::dbgDeprecatedFunction('tpl_breadcrumbs()');
+    return [];
+}
