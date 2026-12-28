@@ -5,6 +5,7 @@ namespace dokuwiki\Action;
 use dokuwiki\Ui\UserResendPwd;
 use dokuwiki\Action\Exception\ActionAbort;
 use dokuwiki\Action\Exception\ActionDisabledException;
+use dokuwiki\Auth\User;
 use dokuwiki\Extension\AuthPlugin;
 use dokuwiki\Ui;
 
@@ -97,8 +98,7 @@ class Resendpwd extends AbstractAclAction
             }
 
             $user = io_readfile($tfile);
-            $userinfo = $auth->getUserData($user, $requireGroups = false);
-            if (empty($userinfo['mail'])) {
+            if (!User::load($user, false)?->getMail()) {
                 msg($lang['resendpwdnouser'], -1);
                 return false;
             }
@@ -141,9 +141,8 @@ class Resendpwd extends AbstractAclAction
             msg($lang['resendpwdmissing'], -1);
             return false;
         }
-        $user = trim($auth->cleanUser($INPUT->post->str('login')));
-        $userinfo = $auth->getUserData($user, $requireGroups = false);
-        if (empty($userinfo['mail'])) {
+        $account = User::load(trim($INPUT->post->str('login')), false);
+        if (!$account?->getMail()) {
             msg($lang['resendpwdnouser'], -1);
             return false;
         }
@@ -151,15 +150,15 @@ class Resendpwd extends AbstractAclAction
         $token = md5(auth_randombytes(16)); // random secret
         $tfile = $conf['cachedir'] . '/' . $token[0] . '/' . $token . '.pwauth';
         $url = wl('', ['do' => 'resendpwd', 'pwauth' => $token], true, '&');
-        io_saveFile($tfile, $user);
+        io_saveFile($tfile, $account->getLogin());
         $text = rawLocale('pwconfirm');
         $trep = [
-            'FULLNAME' => $userinfo['name'],
-            'LOGIN' => $user,
+            'FULLNAME' => $account->getFullName(),
+            'LOGIN' => $account->getLogin(),
             'CONFIRM' => $url
         ];
         $mail = new \Mailer();
-        $mail->to($userinfo['name'] . ' <' . $userinfo['mail'] . '>');
+        $mail->to($account->getFullName() . ' <' . $account->getMail() . '>');
         $mail->subject($lang['regpwmail']);
         $mail->setBody($text, $trep);
         if ($mail->send()) {

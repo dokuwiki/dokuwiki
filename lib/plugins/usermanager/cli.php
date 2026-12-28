@@ -1,6 +1,7 @@
 <?php
 
 use dokuwiki\Extension\CLIPlugin;
+use dokuwiki\Auth\User;
 use dokuwiki\Extension\AuthPlugin;
 use splitbrain\phpcli\Options;
 use splitbrain\phpcli\TableFormatter;
@@ -224,19 +225,19 @@ class cli_plugin_usermanager extends CLIPlugin
 
         [$name, $newgrps] = $args;
         $newgrps = array_filter(array_map(trim(...), explode(',', $newgrps)));
-        $oldinfo = $auth->getUserData($name);
+        $oldgrps = User::load($name)?->getGroups() ?? [];
         $changes = [];
 
         if ($newgrps !== [] && $auth->canDo('modGroups')) {
-            $changes['grps'] = $oldinfo['grps'];
+            $changes['grps'] = $oldgrps;
             foreach ($newgrps as $group) {
-                if (!in_array($group, $oldinfo['grps'])) {
+                if (!in_array($group, $oldgrps)) {
                     $changes['grps'][] = $group;
                 }
             }
         }
 
-        if (!empty(array_diff($changes['grps'], $oldinfo['grps']))) {
+        if (!empty(array_diff($changes['grps'], $oldgrps))) {
             if ($auth->triggerUserMod('modify', [$name, $changes])) {
                 $this->success($this->getLang('update_ok'));
             } else {
@@ -262,11 +263,11 @@ class cli_plugin_usermanager extends CLIPlugin
 
         [$name, $grps] = $args;
         $grps = array_filter(array_map(trim(...), explode(',', $grps)));
-        $oldinfo = $auth->getUserData($name);
+        $oldgrps = User::load($name)?->getGroups() ?? [];
         $changes = [];
 
         if ($grps !== [] && $auth->canDo('modGroups')) {
-            $changes['grps'] = $oldinfo['grps'];
+            $changes['grps'] = $oldgrps;
             foreach ($grps as $group) {
                 if (($pos = array_search($group, $changes['grps'])) == true) {
                     unset($changes['grps'][$pos]);
@@ -274,7 +275,7 @@ class cli_plugin_usermanager extends CLIPlugin
             }
         }
 
-        if (!empty(array_diff($oldinfo['grps'], $changes['grps']))) {
+        if (!empty(array_diff($oldgrps, $changes['grps']))) {
             if ($auth->triggerUserMod('modify', [$name, $changes])) {
                 $this->success($this->getLang('update_ok'));
             } else {
