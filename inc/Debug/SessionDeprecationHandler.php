@@ -46,7 +46,7 @@ class SessionDeprecationHandler extends \SessionHandler
         $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS);
         foreach ($trace as $i => $frame) {
             if (isset($frame['class'])) continue;
-            if (!in_array($frame['function'], ['session_start', 'session_write_close', 'session_commit'])) continue;
+            if (!in_array($frame['function'], ['session_start', 'session_write_close', 'session_commit'], true)) continue;
 
             // PHP itself closes the session at the end of the request
             if (!isset($frame['file'])) return;
