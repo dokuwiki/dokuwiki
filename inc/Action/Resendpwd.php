@@ -141,8 +141,7 @@ class Resendpwd extends AbstractAclAction
             msg($lang['resendpwdmissing'], -1);
             return false;
         }
-        $user = trim($auth->cleanUser($INPUT->post->str('login')));
-        $account = User::load($user, false);
+        $account = User::load(trim($INPUT->post->str('login')), false);
         if (!$account?->getMail()) {
             msg($lang['resendpwdnouser'], -1);
             return false;
@@ -151,11 +150,11 @@ class Resendpwd extends AbstractAclAction
         $token = md5(auth_randombytes(16)); // random secret
         $tfile = $conf['cachedir'] . '/' . $token[0] . '/' . $token . '.pwauth';
         $url = wl('', ['do' => 'resendpwd', 'pwauth' => $token], true, '&');
-        io_saveFile($tfile, $user);
+        io_saveFile($tfile, $account->getLogin());
         $text = rawLocale('pwconfirm');
         $trep = [
             'FULLNAME' => $account->getFullName(),
-            'LOGIN' => $user,
+            'LOGIN' => $account->getLogin(),
             'CONFIRM' => $url
         ];
         $mail = new \Mailer();
