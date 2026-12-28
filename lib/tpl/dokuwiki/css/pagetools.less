@@ -52,14 +52,13 @@
                 font-size: 0.875em;
 
                 a {
-
-                    display: block;
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-end;
                     /* add transparent border to prevent jumping when proper border is added on focus */
                     border: 1px solid transparent;
                     white-space: nowrap;
-                    line-height: @pagetools-item-height;
-                    vertical-align: middle;
-                    height: @pagetools-item-height;
+                    min-height: @pagetools-item-height;
 
                     span {
                         display: none; // hide label until hover
@@ -70,8 +69,7 @@
                         width: @pagetools-ico-width;
                         height: @pagetools-ico-width;
                         margin: 0 @pagetools-ico-margin;
-                        display: inline-block;
-                        vertical-align: middle;
+                        flex-shrink: 0;
                         fill: @ini_border;
                     }
                 }
