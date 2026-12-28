@@ -1217,7 +1217,7 @@ function media_details($image, $auth, $rev = '', $meta = false)
     echo '</dl>' . NL;
     echo '<dl>' . NL;
     echo '<dt>' . $lang['reference'] . ':</dt>';
-    $media_usage = (new MetadataSearch())->mediause($image, true);
+    $media_usage = (new MetadataSearch())->mediause($image);
     if ($media_usage !== []) {
         foreach ($media_usage as $path) {
             echo '<dd>' . html_wikilink($path) . '</dd>';
