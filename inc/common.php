@@ -23,6 +23,7 @@ use dokuwiki\Extension\Event;
 use dokuwiki\Ip;
 use dokuwiki\MailUtils;
 use dokuwiki\Search\MetadataSearch;
+use dokuwiki\Session;
 
 use function PHP81_BC\strftime;
 
@@ -115,7 +116,7 @@ function getSecurityToken()
     global $INPUT;
 
     $user = $INPUT->server->str('REMOTE_USER');
-    $session = session_id();
+    $session = Session::getInstance()->id();
 
     // CSRF checks are only for logged in users - do not generate for anonymous
     if (trim($user) == '' || trim($session) == '') return '';
@@ -408,11 +409,10 @@ function breadcrumbs()
     global $INFO;
 
     //first visit?
-    $crumbs = $_SESSION[DOKU_COOKIE]['bc'] ?? [];
+    $crumbs = Session::getInstance()->get('bc', []);
     //we only save on show and existing visible readable wiki documents
     $file = wikiFN($ID);
     if ($ACT != 'show' || $INFO['perm'] < AUTH_READ || isHiddenPage($ID) || !file_exists($file)) {
-        $_SESSION[DOKU_COOKIE]['bc'] = $crumbs;
         return $crumbs;
     }
 
@@ -438,7 +438,7 @@ function breadcrumbs()
         array_shift($crumbs);
     }
     //save to session
-    $_SESSION[DOKU_COOKIE]['bc'] = $crumbs;
+    Session::getInstance()->set('bc', $crumbs);
     return $crumbs;
 }
 
@@ -908,7 +908,8 @@ function checklock($id)
 
     //my own lock
     [$ip, $session] = sexplode("\n", io_readFile($lock), 2);
-    if ($ip == $INPUT->server->str('REMOTE_USER') || (session_id() && $session === session_id())) {
+    $sessionId = Session::getInstance()->id();
+    if ($ip == $INPUT->server->str('REMOTE_USER') || ($sessionId && $session === $sessionId)) {
         return false;
     }
 
@@ -936,7 +937,10 @@ function lock($id)
     if ($INPUT->server->str('REMOTE_USER')) {
         io_saveFile($lock, $INPUT->server->str('REMOTE_USER'));
     } else {
-        io_saveFile($lock, clientIP() . "\n" . session_id());
+        // the lock stores the session ID, the stored value makes sure that the anonymous editor has a session
+        $session = Session::getInstance();
+        if (!$session->has('editor')) $session->set('editor', true);
+        io_saveFile($lock, clientIP() . "\n" . $session->id());
     }
 }
 
@@ -956,7 +960,7 @@ function unlock($id)
     $lock = wikiLockFN($id);
     if (file_exists($lock)) {
         @[$ip, $session] = explode("\n", io_readFile($lock));
-        if ($ip == $INPUT->server->str('REMOTE_USER') || $session == session_id()) {
+        if ($ip == $INPUT->server->str('REMOTE_USER') || $session == Session::getInstance()->id()) {
             @unlink($lock);
             return true;
         }
@@ -1769,13 +1773,11 @@ function send_redirect($url)
     //are there any undisplayed messages? keep them in session for display
     global $MSG;
     if (isset($MSG) && count($MSG) && !defined('NOSESSION')) {
-        //reopen session, store data and close session again
-        @session_start();
-        $_SESSION[DOKU_COOKIE]['msg'] = $MSG;
+        Session::getInstance()->set('msg', $MSG);
     }
 
     // always close the session
-    session_write_close();
+    Session::getInstance()->close();
 
     // check if running on IIS < 6 with CGI-PHP
     if (

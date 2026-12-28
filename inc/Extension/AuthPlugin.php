@@ -2,6 +2,8 @@
 
 namespace dokuwiki\Extension;
 
+use dokuwiki\Session;
+
 /**
  * Auth Plugin Prototype
  *
@@ -213,9 +215,7 @@ abstract class AuthPlugin extends Plugin
         $USERINFO['mail'] = 'FIXME';
         $USERINFO['grps'] = array('FIXME');
         $_SERVER['REMOTE_USER'] = $user;
-        $_SESSION[DOKU_COOKIE]['auth']['user'] = $user;
-        $_SESSION[DOKU_COOKIE]['auth']['pass'] = $pass;
-        $_SESSION[DOKU_COOKIE]['auth']['info'] = $USERINFO;
+        Session::getInstance()->set('auth', ['user' => $user, 'pass' => $pass, 'info' => $USERINFO]);
         return true;
 
         */
@@ -460,6 +460,7 @@ abstract class AuthPlugin extends Plugin
     public function useSessionCache($user)
     {
         global $conf;
-        return ($_SESSION[DOKU_COOKIE]['auth']['time'] >= @filemtime($conf['cachedir'] . '/sessionpurge'));
+        $time = Session::getInstance()->get('auth', [])['time'] ?? null;
+        return ($time >= @filemtime($conf['cachedir'] . '/sessionpurge'));
     }
 }

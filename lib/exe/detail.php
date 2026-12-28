@@ -1,6 +1,7 @@
 <?php
 
 use dokuwiki\Extension\Event;
+use dokuwiki\Session;
 
 if (!defined('DOKU_INC')) define('DOKU_INC', __DIR__ . '/../../');
 if (!defined('DOKU_MEDIADETAIL')) define('DOKU_MEDIADETAIL', 1);
@@ -22,7 +23,7 @@ $tmp = [];
 Event::createAndTrigger('DETAIL_STARTED', $tmp);
 
 //close session
-session_write_close();
+Session::getInstance()->close();
 
 $ERROR = false;
 // check image permissions

@@ -5,11 +5,12 @@
  */
 
 use dokuwiki\Remote\XmlRpcServer;
+use dokuwiki\Session;
 
 if (!defined('DOKU_INC')) define('DOKU_INC', __DIR__ . '/../../');
 
 require_once(DOKU_INC . 'inc/init.php');
-session_write_close();  //close session
+Session::getInstance()->close();
 
 $server = new XmlRpcServer(true);
 try {

@@ -3,7 +3,7 @@
 if (!defined('DOKU_INC')) define('DOKU_INC', __DIR__ . '/../../../');
 require_once(DOKU_INC . 'inc/init.php');
 //close session
-session_write_close();
+\dokuwiki\Session::getInstance()->close();
 header('Content-Type: text/html; charset=utf-8');
 header('X-UA-Compatible: IE=edge,chrome=1');
 

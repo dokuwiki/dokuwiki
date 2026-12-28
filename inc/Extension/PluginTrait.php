@@ -4,6 +4,7 @@ namespace dokuwiki\Extension;
 
 use dokuwiki\Logger;
 use dokuwiki\MailUtils;
+use dokuwiki\Session;
 
 /**
  * Provides standard DokuWiki plugin behaviour
@@ -94,6 +95,14 @@ trait PluginTrait
     {
         [/* t */, /* p */, $n] = sexplode('_', $this::class, 4, '');
         return $n;
+    }
+
+    /**
+     * @see PluginInterface::getSession()
+     */
+    public function getSession()
+    {
+        return Session::getInstance()->forPlugin($this->getPluginName());
     }
 
     /**

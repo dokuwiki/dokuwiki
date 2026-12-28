@@ -17,6 +17,7 @@ use dokuwiki\Remote\Response\User;
 use dokuwiki\Search\Indexer;
 use dokuwiki\Search\FulltextSearch;
 use dokuwiki\Search\MetadataSearch;
+use dokuwiki\Session;
 use dokuwiki\Utf8\PhpString;
 use dokuwiki\Utf8\Sort;
 
@@ -148,7 +149,7 @@ class ApiCore
         $user = $auth->cleanUser(stripctl($user));
         $pass = stripctl($pass);
 
-        @session_start(); // reopen session for login
+        Session::getInstance()->open(); // reopen session for login
         $ok = null;
         if ($auth->canDo('external')) {
             $ok = $auth->trustExternal($user, $pass, false);
@@ -162,7 +163,7 @@ class ApiCore
             ];
             $ok = Event::createAndTrigger('AUTH_LOGIN_CHECK', $evdata, 'auth_login_wrapper');
         }
-        session_write_close(); // we're done with the session
+        Session::getInstance()->close();
 
         return $ok;
     }

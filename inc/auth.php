@@ -20,6 +20,7 @@ use dokuwiki\Extension\AuthPlugin;
 use dokuwiki\Extension\Event;
 use dokuwiki\Extension\PluginController;
 use dokuwiki\PassHash;
+use dokuwiki\Session;
 use dokuwiki\Subscriptions\RegistrationSubscriptionSender;
 use phpseclib3\Crypt\AES;
 use phpseclib3\Crypt\Common\SymmetricKey;
@@ -241,10 +242,13 @@ function auth_tokenlogin()
 
     // the code is correct, set up user
     $INPUT->server->set('REMOTE_USER', $user);
-    $_SESSION[DOKU_COOKIE]['auth']['user'] = $user;
-    $_SESSION[DOKU_COOKIE]['auth']['pass'] = 'nope';
-    $_SESSION[DOKU_COOKIE]['auth']['info'] = $USERINFO;
-    $_SESSION[DOKU_COOKIE]['auth']['token'] = $token;
+    $session = Session::getInstance();
+    $session->set('auth', array_merge($session->get('auth', []), [
+        'user' => $user,
+        'pass' => 'nope',
+        'info' => $USERINFO,
+        'token' => $token,
+    ]));
 
     return true;
 }
@@ -332,8 +336,8 @@ function auth_login($user, $pass, $sticky = false, $silent = false)
         // we got a cookie - see if we can trust it
 
         // get session info
-        if (isset($_SESSION[DOKU_COOKIE])) {
-            $session = $_SESSION[DOKU_COOKIE]['auth'] ?? [];
+        if (Session::getInstance()->has('auth')) {
+            $session = Session::getInstance()->get('auth');
             if (
                 isset($session['user']) &&
                 isset($session['pass']) &&
@@ -418,7 +422,7 @@ function auth_cookiesalt($addsession = false, $secure = false)
         io_saveFile($file, $salt);
     }
     if ($addsession) {
-        $salt .= session_id();
+        $salt .= Session::getInstance()->id();
     }
     return $salt;
 }
@@ -522,17 +526,18 @@ function auth_logoff($keepbc = false)
     /* @var Input $INPUT */
     global $INPUT;
 
-    // make sure the session is writable (it usually is)
-    @session_start();
+    // logOff() methods of auth plugins write to $_SESSION and need an open session
+    $session = Session::getInstance();
+    $session->open();
 
-    if (isset($_SESSION[DOKU_COOKIE]['auth']['user']))
-        unset($_SESSION[DOKU_COOKIE]['auth']['user']);
-    if (isset($_SESSION[DOKU_COOKIE]['auth']['pass']))
-        unset($_SESSION[DOKU_COOKIE]['auth']['pass']);
-    if (isset($_SESSION[DOKU_COOKIE]['auth']['info']))
-        unset($_SESSION[DOKU_COOKIE]['auth']['info']);
-    if (!$keepbc && isset($_SESSION[DOKU_COOKIE]['bc']))
-        unset($_SESSION[DOKU_COOKIE]['bc']);
+    $data = $session->get('auth');
+    if (is_array($data)) {
+        unset($data['user'], $data['pass'], $data['info']);
+        $session->set('auth', $data);
+    }
+    if (!$keepbc && $session->has('bc')) {
+        $session->set('bc', null);
+    }
     $INPUT->server->remove('REMOTE_USER');
     $USERINFO = null; //FIXME
 
@@ -1162,11 +1167,9 @@ function updateprofile()
         $pass = auth_encrypt($changes['pass'], auth_cookiesalt(!$sticky, true));
         auth_setCookie($INPUT->server->str('REMOTE_USER'), $pass, (bool) $sticky);
     } else {
-        // make sure the session is writable
-        @session_start();
         // invalidate session cache
-        $_SESSION[DOKU_COOKIE]['auth']['time'] = 0;
-        session_write_close();
+        $session = Session::getInstance();
+        $session->set('auth', array_merge($session->get('auth', []), ['time' => 0]));
     }
 
     return true;
@@ -1423,11 +1426,14 @@ function auth_setCookie($user, $pass, $sticky)
     ]);
 
     // set session
-    $_SESSION[DOKU_COOKIE]['auth']['user'] = $user;
-    $_SESSION[DOKU_COOKIE]['auth']['pass'] = sha1($pass);
-    $_SESSION[DOKU_COOKIE]['auth']['buid'] = auth_browseruid();
-    $_SESSION[DOKU_COOKIE]['auth']['info'] = $USERINFO;
-    $_SESSION[DOKU_COOKIE]['auth']['time'] = time();
+    $session = Session::getInstance();
+    $session->set('auth', array_merge($session->get('auth', []), [
+        'user' => $user,
+        'pass' => sha1($pass),
+        'buid' => auth_browseruid(),
+        'info' => $USERINFO,
+        'time' => time(),
+    ]));
 
     return true;
 }
