@@ -752,7 +752,7 @@ class admin_plugin_usermanager extends AdminPlugin
     {
         if (!checkSecurityToken()) return false;
         if (!$this->auth->canDo('UserMod')) return false;
-        $user = $this->auth->cleanUser(preg_replace('/.*[:\/]/', '', $param));
+        $user = $this->auth->cleanUser($param);
         $account = User::load($user);
 
         // no user found?
@@ -780,7 +780,7 @@ class admin_plugin_usermanager extends AdminPlugin
         if (!$this->auth->canDo('UserMod')) return false;
 
         // get currently valid  user data
-        $olduser = $this->auth->cleanUser(preg_replace('/.*[:\/]/', '', $INPUT->str('userid_old')));
+        $olduser = $this->auth->cleanUser($INPUT->str('userid_old'));
         $oldinfo = User::load($olduser);
 
         // get new user data subject to change
