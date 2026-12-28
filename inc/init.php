@@ -261,6 +261,7 @@ function init_paths()
         'lockdir'   => 'locks',
         'tmpdir'    => 'tmp',
         'logdir'    => 'log',
+        'userdir'   => 'users',
     ];
 
     foreach ($paths as $c => $p) {

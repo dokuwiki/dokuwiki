@@ -4,7 +4,6 @@ namespace dokuwiki\Ui;
 
 use dokuwiki\Extension\AuthPlugin;
 use dokuwiki\Form\Form;
-use dokuwiki\JWT;
 
 /**
  * DokuWiki User Profile Interface
@@ -26,6 +25,8 @@ class UserProfile extends Ui
         global $auth;
         global $INFO;
         global $INPUT;
+        global $ID;
+        global $lang;
 
         $userinfo = [
             'user' => $_SERVER['REMOTE_USER'],
@@ -38,7 +39,9 @@ class UserProfile extends Ui
         echo '<div class="centeralign">';
 
         echo $this->updateProfileForm($userinfo)->toHTML('UpdateProfile');
-        echo $this->tokenForm($userinfo['user'])->toHTML();
+        if (actionOK('authtoken')) {
+            echo '<p><a href="' . wl($ID, ['do' => 'authtoken']) . '">' . $lang['proftokenmanage'] . '</a></p>';
+        }
         if ($auth->canDo('delUser') && actionOK('profile_delete')) {
             echo $this->deleteProfileForm()->toHTML('ProfileDelete');
         }
@@ -156,30 +159,6 @@ class UserProfile extends Ui
         $form->addButton('', $lang['btn_deleteuser'])->attr('type', 'submit');
         $form->addFieldsetClose();
         $form->addTagClose('div');
-        return $form;
-    }
-
-    /**
-     * Get the authentication token form
-     *
-     * @param string $user
-     * @return Form
-     */
-    protected function tokenForm($user)
-    {
-        global $lang;
-
-        $token = JWT::fromUser($user);
-
-        $form = new Form(['id' => 'dw__profiletoken', 'action' => wl(), 'method' => 'POST']);
-        $form->setHiddenField('do', 'authtoken');
-        $form->setHiddenField('id', 'ID');
-        $form->addFieldsetOpen($lang['proftokenlegend']);
-        $form->addHTML('<p>' . $lang['proftokeninfo'] . '</p>');
-        $form->addHTML('<p><code style="display: block; word-break: break-word">' . $token->getToken() . '</code></p>');
-        $form->addButton('regen', $lang['proftokengenerate']);
-        $form->addFieldsetClose();
-
         return $form;
     }
 }

@@ -1020,6 +1020,7 @@ function tpl_pagetitle($id = null, $ret = false)
         // show action as title
         case 'login':
         case 'profile':
+        case 'authtoken':
         case 'register':
         case 'resendpwd':
         case 'index':

@@ -2,6 +2,7 @@
 
 namespace dokuwiki\Extension;
 
+use dokuwiki\Auth\TokenStore;
 use dokuwiki\Auth\UserDataCache;
 
 /**
@@ -122,8 +123,8 @@ abstract class AuthPlugin extends Plugin
      * user names to remove (string[]). Event handlers calling getUserData() on
      * params[0] need to account for this.
      *
-     * After a successful modification, the method removes the cached user data of
-     * the affected users. For a rename, it removes the entries of both names.
+     * After a successful modification, the method removes the cached user data and the auth tokens that are no longer
+     * valid.
      *
      * @author Gabriel Birke <birke@d-scribe.de>
      * @param string $type Modification type ('create', 'modify', 'delete')
@@ -149,17 +150,47 @@ abstract class AuthPlugin extends Plugin
             $result = call_user_func_array([$this, $validTypes[$type]], $evt->data['params']);
             $evt->data['modification_result'] = $result;
             if ($result) {
-                $params = $evt->data['params'];
-                $users = (array)$params[0];
-                if ($type === 'modify' && isset($params[1]['user'])) $users[] = $params[1]['user'];
-                foreach ($users as $user) {
-                    UserDataCache::getInstance()->remove((string)$user);
-                }
+                $this->cleanupUserMod($type, $evt->data['params']);
             }
         }
         $evt->advise_after();
         unset($evt);
         return $result;
+    }
+
+    /**
+     * Remove the cached user data and the auth tokens that are no longer valid after a user modification
+     *
+     * @param string $type Modification type ('create', 'modify', 'delete')
+     * @param array $params Parameters of the createUser, modifyUser or deleteUsers method
+     * @return void
+     */
+    protected function cleanupUserMod($type, $params)
+    {
+        $cache = UserDataCache::getInstance();
+        switch ($type) {
+            case 'create':
+                [$user] = $params;
+                $cache->remove($user);
+                break;
+            case 'modify':
+                [$user, $changes] = $params;
+                $newUser = $changes['user'] ?? $user;
+                $cache->remove($user);
+                if ($newUser !== $user) {
+                    $cache->remove($newUser);
+                    // the JWTs of the tokens contain the old user name
+                    (new TokenStore())->deleteUser($user);
+                }
+                break;
+            case 'delete':
+                [$users] = $params;
+                foreach ($users as $user) {
+                    $cache->remove($user);
+                    (new TokenStore())->deleteUser($user);
+                }
+                break;
+        }
     }
 
     /**

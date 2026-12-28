@@ -2,6 +2,7 @@
 
 namespace dokuwiki;
 
+use dokuwiki\Auth\TokenStore;
 use dokuwiki\Search\Exception\SearchException;
 use dokuwiki\Extension\Event;
 use dokuwiki\Logger;
@@ -52,11 +53,13 @@ class TaskRunner
         if ($evt->advise_before()) {
             if (
                 !(
+                $this->runTokenImport() ||
                 $this->runIndexer() ||
                 $this->runSitemapper() ||
                 $this->sendDigest() ||
                 $this->runTrimRecentChanges() ||
-                $this->runTrimRecentChanges(true))
+                $this->runTrimRecentChanges(true) ||
+                $this->runTokenCleanup())
             ) {
                 $evt->advise_after();
             }
@@ -190,6 +193,37 @@ class TaskRunner
         return false;
     }
 
+
+    /**
+     * Imports the API tokens from the old storage directory
+     *
+     * @return bool true when the old directory was imported, false also when the import failed
+     */
+    protected function runTokenImport()
+    {
+        echo 'runTokenImport(): started' . NL;
+        try {
+            $result = (new TokenStore())->importLegacyTokens();
+        } catch (\Exception $e) {
+            ErrorHandler::logException($e);
+            $result = false;
+        }
+        echo 'runTokenImport(): finished' . NL;
+        return $result;
+    }
+
+    /**
+     * Removes expired auth tokens and empty user directories
+     *
+     * @return bool true when user directories were processed
+     */
+    protected function runTokenCleanup()
+    {
+        echo 'runTokenCleanup(): started' . NL;
+        $result = (new TokenStore())->cleanup();
+        echo 'runTokenCleanup(): finished' . NL;
+        return $result;
+    }
 
     /**
      * Runs the indexer for the current page
