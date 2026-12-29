@@ -304,7 +304,7 @@ function css_filewrapper($mediatype, $files = [])
     return [
         'files' => $files,
         'mediatype' => $mediatype,
-        'encapsulate' => $mediatype != 'all',
+        'encapsulate' => !in_array($mediatype, ['all', 'feed'], true),
         'encapsulationPrefix' => '@media ' . $mediatype
     ];
 }
