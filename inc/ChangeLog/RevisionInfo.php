@@ -36,8 +36,9 @@ class RevisionInfo
      *      - current:   (optional) whether current revision or not
      *      - timestamp: (optional) set only when external edits occurred
      *      - mode:  (internal use) ether "media" or "page"
+     * @param string|null $currentId Where revisions are stored if the page has moved since the edit
      */
-    public function __construct($info = null)
+    public function __construct($info = null, private ?string $currentId = null)
     {
         if (!is_array($info) || !isset($info['id'])) {
             $info = [
@@ -186,11 +187,12 @@ class RevisionInfo
             $exists = file_exists(mediaFN($id, $rev));
         } elseif ($this->val('mode') == self::MODE_PAGE) {
             // page revision
+            $target = $this->currentId ?? $id;
             $params = $rev ? ['rev' => $rev] : [];
-            $href = wl($id, $params, false, '&');
-            $display_name = useHeading('navigation') ? hsc(p_get_first_heading($id)) : $id;
+            $href = wl($target, $params, false, '&');
+            $display_name = useHeading('navigation') ? hsc(p_get_first_heading($target)) : $id;
             if (!$display_name) $display_name = $id;
-            $exists = page_exists($id, $rev);
+            $exists = page_exists($target, $rev);
         }
 
         if ($exists) {
@@ -235,8 +237,9 @@ class RevisionInfo
             $exists = file_exists(mediaFN($id, $rev));
         } elseif ($this->val('mode') == self::MODE_PAGE) {
             // page revision
-            $href = wl($id, $params, false, '&');
-            $exists = page_exists($id, $rev);
+            $target = $this->currentId ?? $id;
+            $href = wl($target, $params, false, '&');
+            $exists = page_exists($target, $rev);
         }
         if ($exists) {
             $class = 'wikilink1';
@@ -326,7 +329,7 @@ class RevisionInfo
         } elseif ($this->val('mode') == self::MODE_PAGE) {
             // page revision
             if (!$this->isCurrent()) {
-                $href = wl($id, ['rev' => $rev, 'do' => 'diff'], false, '&');
+                $href = wl($this->currentId ?? $id, ['rev' => $rev, 'do' => 'diff'], false, '&');
             }
         }
 

@@ -67,7 +67,7 @@ class PageDiff extends Diff
 
             // revision info object of older file (left side)
             $info = $changelog->getCurrentRevisionInfo();
-            $this->RevInfo1 = new RevisionInfo($info);
+            $this->RevInfo1 = new RevisionInfo($info, $this->id);
             $this->RevInfo1->append([
                 'current' => true,
                 'text' => rawWiki($this->id),
@@ -141,8 +141,8 @@ class PageDiff extends Diff
         $changelogRev1 = $changelog->getRevisionInfo($this->rev1);
         $changelogRev2 = $changelog->getRevisionInfo($this->rev2);
 
-        $this->RevInfo1 = new RevisionInfo($changelogRev1);
-        $this->RevInfo2 = new RevisionInfo($changelogRev2);
+        $this->RevInfo1 = new RevisionInfo($changelogRev1, $this->id);
+        $this->RevInfo2 = new RevisionInfo($changelogRev2, $this->id);
 
         foreach ([$this->RevInfo1, $this->RevInfo2] as $RevInfo) {
             $isCurrent = $changelog->isCurrentRevision($RevInfo->val('date'));
