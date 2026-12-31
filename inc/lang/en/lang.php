@@ -65,6 +65,7 @@ $lang['remember']              = 'Remember me';
 $lang['fullname']              = 'Real name';
 $lang['email']                 = 'E-Mail';
 $lang['profile']               = 'User Profile';
+$lang['loginended']            = 'Your login has ended. Please log in again.';
 $lang['badlogin']              = 'Sorry, username or password was wrong.';
 $lang['badpassconfirm']        = 'Sorry, the password was wrong';
 $lang['minoredit']             = 'Minor Changes';

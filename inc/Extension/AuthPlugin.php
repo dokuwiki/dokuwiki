@@ -2,6 +2,7 @@
 
 namespace dokuwiki\Extension;
 
+use dokuwiki\Auth\AuthManager;
 use dokuwiki\Auth\TokenStore;
 use dokuwiki\Auth\UserDataCache;
 
@@ -181,6 +182,8 @@ abstract class AuthPlugin extends Plugin
                     $cache->remove($newUser);
                     // the JWTs of the tokens contain the old user name
                     (new TokenStore())->deleteUser($user);
+                } elseif (!empty($changes['pass'])) {
+                    (new TokenStore())->deleteBrowserTokens($user, AuthManager::getInstance()->getToken());
                 }
                 break;
             case 'delete':
@@ -199,7 +202,7 @@ abstract class AuthPlugin extends Plugin
      * Is run in addition to the ususal logoff method. Should
      * only be needed when trustExternal is implemented.
      *
-     * @see     auth_logoff()
+     * @see     AuthManager::logout()
      * @author  Andreas Gohr <andi@splitbrain.org>
      */
     public function logOff()
@@ -215,13 +218,13 @@ abstract class AuthPlugin extends Plugin
      * authenticate a user - all other DokuWiki internals
      * will not be used for authenticating (except this
      * function returns null, in which case, DokuWiki will
-     * still run auth_login as a fallback, which may call
+     * still run the login of core as a fallback, which may call
      * checkPass()). If this function is not returning null,
      * implementing checkPass() is not needed here anymore.
      *
      * The function can be used to authenticate against third
      * party cookies or Apache auth mechanisms and replaces
-     * the auth_login() function
+     * the login of core
      *
      * The function will be called with or without a set
      * username. If the Username is given it was called
@@ -231,16 +234,16 @@ abstract class AuthPlugin extends Plugin
      * by other means (cookie, environment).
      *
      * The function needs to set some globals needed by
-     * DokuWiki like auth_login() does.
+     * DokuWiki like the login of core does.
      *
-     * @see     auth_login()
+     * @see     AuthManager::setup()
      * @author  Andreas Gohr <andi@splitbrain.org>
      *
      * @param   string $user Username
      * @param   string $pass Cleartext Password
      * @param   bool $sticky Cookie should not expire
-     * @return  bool         true on successful auth,
-     *                       null on unknown result (fallback to checkPass)
+     * @return  bool|null    true when the user is logged in, false when the plugin rejects the request and
+     *                       core must not try its own login, null to let core continue with its own login
      */
     public function trustExternal($user, $pass, $sticky = false)
     {

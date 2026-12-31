@@ -5,9 +5,9 @@ namespace dokuwiki\Remote;
 use Doku_Renderer_xhtml;
 use dokuwiki\ChangeLog\PageChangeLog;
 use dokuwiki\ChangeLog\MediaChangeLog;
+use dokuwiki\Auth\AuthManager;
 use dokuwiki\Auth\User as AuthUser;
 use dokuwiki\Extension\AuthPlugin;
-use dokuwiki\Extension\Event;
 use dokuwiki\Remote\Response\Link;
 use dokuwiki\Remote\Response\Media;
 use dokuwiki\Remote\Response\MediaChange;
@@ -137,6 +137,7 @@ class ApiCore
      * @param string $user The user name
      * @param string $pass The password
      * @return int If the login was successful
+     * @deprecated use an API token instead
      */
     public function login($user, $pass)
     {
@@ -150,19 +151,15 @@ class ApiCore
         $user = $auth->cleanUser(stripctl($user));
         $pass = stripctl($pass);
 
-        Session::getInstance()->open(); // reopen session for login
+        dbg_deprecated('an API token');
+
+        Session::getInstance()->open(); // auth plugins write their login to the session
         $ok = null;
         if ($auth->canDo('external')) {
             $ok = $auth->trustExternal($user, $pass, false);
         }
         if ($ok === null) {
-            $evdata = [
-                'user' => $user,
-                'password' => $pass,
-                'sticky' => false,
-                'silent' => true
-            ];
-            $ok = Event::createAndTrigger('AUTH_LOGIN_CHECK', $evdata, 'auth_login_wrapper');
+            $ok = AuthManager::getInstance()->loginWithCredentials($user, $pass, false, true);
         }
         Session::getInstance()->close();
 
@@ -177,6 +174,7 @@ class ApiCore
      * Use of this mechanism is discouraged. Using token authentication is preferred.
      *
      * @return int 0 on failure, 1 on success
+     * @deprecated use an API token instead
      */
     public function logoff()
     {
@@ -185,7 +183,8 @@ class ApiCore
         if (!$conf['useacl']) return 0;
         if (!$auth instanceof AuthPlugin) return 0;
 
-        auth_logoff();
+        dbg_deprecated('an API token');
+        AuthManager::getInstance()->logout();
 
         return 1;
     }

@@ -4,6 +4,7 @@ namespace dokuwiki\Action;
 
 use dokuwiki\Action\Exception\ActionDisabledException;
 use dokuwiki\Action\Exception\ActionException;
+use dokuwiki\Auth\AuthManager;
 use dokuwiki\Extension\AuthPlugin;
 
 /**
@@ -45,8 +46,7 @@ class Logout extends AbstractUserAction
             unlock($ID);
         }
 
-        // do the logout stuff and redirect to login
-        auth_logoff();
+        AuthManager::getInstance()->logout();
         send_redirect(wl($ID, ['do' => 'login'], true, '&'));
 
         // should never be reached
