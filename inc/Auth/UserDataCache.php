@@ -70,6 +70,8 @@ class UserDataCache
 
         $data = $auth->getUserData($login, $requireGroups);
         $data = is_array($data) ? $data : false;
+        // some backends, such as authplain, add the password hash, which must not get into files
+        if ($data) unset($data['pass']);
 
         $entry = [
             'data' => $data,
