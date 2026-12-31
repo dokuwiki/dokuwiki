@@ -110,6 +110,29 @@ class sqlite_plugin_authpdo_test extends DokuWikiTest {
     }
 
     /**
+     * Columns that can contain the password in the result of the select-user statement
+     *
+     * @return array[] column name
+     */
+    public function providePasswordColumns() {
+        return [['clear'], ['hash']];
+    }
+
+    /**
+     * @depends test_pdo_sqlite_support
+     * @dataProvider providePasswordColumns
+     */
+    public function test_userdata_without_password($column) {
+        global $conf;
+        $conf['plugin']['authpdo']['select-user'] = "SELECT id AS uid, login AS user, name, pass AS $column, mail FROM user WHERE login = :user";
+        $auth = new auth_plugin_authpdo();
+
+        $info = $auth->getUserData('admin');
+        $this->assertEquals('admin', $info['user']);
+        $this->assertArrayNotHasKey($column, $info);
+    }
+
+    /**
      * @depends test_pdo_sqlite_support
      */
     public function test_userinfo() {

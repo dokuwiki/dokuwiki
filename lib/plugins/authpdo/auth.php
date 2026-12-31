@@ -169,7 +169,7 @@ class auth_plugin_authpdo extends AuthPlugin
         if ($data == false) return false;
 
         if (isset($data['hash'])) unset($data['hash']);
-        if (isset($data['clean'])) unset($data['clean']);
+        if (isset($data['clear'])) unset($data['clear']);
 
         if ($requireGroups) {
             $data['grps'] = $this->selectUserGroups($data);
