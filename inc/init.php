@@ -145,6 +145,7 @@ if (!defined('DOKU_COOKIE')) {
     define('DOKU_COOKIE', 'DW' . md5(DOKU_REL . (($conf['securecookie']) ? $serverPort : '')));
     unset($serverPort);
 }
+if (!defined('DOKU_LOGIN_COOKIE')) define('DOKU_LOGIN_COOKIE', 'login' . DOKU_COOKIE);
 
 // define main script
 if (!defined('DOKU_SCRIPT')) define('DOKU_SCRIPT', 'doku.php');
@@ -261,6 +262,7 @@ function init_paths()
         'lockdir'   => 'locks',
         'tmpdir'    => 'tmp',
         'logdir'    => 'log',
+        'userdir'   => 'users',
     ];
 
     foreach ($paths as $c => $p) {

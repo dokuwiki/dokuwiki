@@ -69,7 +69,8 @@ class UserDataCache
         }
 
         $data = $auth->getUserData($login, $requireGroups);
-        $data = is_array($data) ? $data : false;
+        // some auth plugins return an empty array for an unknown user
+        if (!is_array($data) || $data === []) $data = false;
 
         $entry = [
             'data' => $data,

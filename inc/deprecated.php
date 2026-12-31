@@ -6,6 +6,8 @@
  * Note: when adding to this file, please also add appropriate actions to _test/rector.php
  */
 
+use dokuwiki\Auth\AuthManager;
+use dokuwiki\Auth\Token;
 use dokuwiki\Debug\DebugHelper;
 use dokuwiki\MailUtils;
 
@@ -496,4 +498,65 @@ function mail_quotedprintable_encode($sText, $maxlen = 74, $bEmulate_imap_8bit =
 {
     DebugHelper::dbgDeprecatedFunction(MailUtils::class . '::quotedPrintableEncode');
     return MailUtils::quotedPrintableEncode($sText, $maxlen, $bEmulate_imap_8bit);
+}
+
+/**
+ * @deprecated 2026-12-28 use \dokuwiki\Auth\AuthManager::loginWithApiToken() instead
+ */
+function auth_tokenlogin()
+{
+    dbg_deprecated(AuthManager::class . '::loginWithApiToken()');
+    return AuthManager::getInstance()->loginWithApiToken();
+}
+
+/**
+ * @deprecated 2026-12-28 use \dokuwiki\Auth\AuthManager::loginWithCredentials() instead
+ */
+function auth_login($user, $pass, $sticky = false, $silent = false)
+{
+    dbg_deprecated(AuthManager::class . '::loginWithCredentials()');
+    return AuthManager::getInstance()->handleLoginCheck([
+        'user' => $user,
+        'password' => $pass,
+        'sticky' => $sticky,
+        'silent' => $silent,
+    ]);
+}
+
+/**
+ * @deprecated 2026-12-28 use \dokuwiki\Auth\AuthManager::handleLoginCheck() instead
+ */
+function auth_login_wrapper($evdata)
+{
+    dbg_deprecated(AuthManager::class . '::handleLoginCheck()');
+    return AuthManager::getInstance()->handleLoginCheck($evdata);
+}
+
+/**
+ * @deprecated 2026-12-28 use \dokuwiki\Auth\AuthManager::logout() instead
+ */
+function auth_logoff($keepbc = false)
+{
+    dbg_deprecated(AuthManager::class . '::logout()');
+    AuthManager::getInstance()->logout();
+}
+
+/**
+ * @deprecated 2026-12-28 use \dokuwiki\Auth\AuthManager::loginUser() instead
+ */
+function auth_setCookie($user, $pass, $sticky)
+{
+    dbg_deprecated(AuthManager::class . '::loginUser()');
+    return AuthManager::getInstance()->loginUser((string)$user, (bool)$sticky);
+}
+
+/**
+ * @deprecated 2026-12-28 use \dokuwiki\Auth\AuthManager::getToken() instead
+ */
+function auth_getCookie()
+{
+    dbg_deprecated(AuthManager::class . '::getToken()');
+    $token = AuthManager::getInstance()->getToken();
+    if ($token?->getType() !== Token::TYPE_BROWSER) return [null, null, null];
+    return [$token->getUser(), $token->isSticky(), ''];
 }

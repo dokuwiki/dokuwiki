@@ -712,7 +712,7 @@ class admin_plugin_usermanager extends AdminPlugin
      */
     protected function deleteUser()
     {
-        global $conf, $INPUT;
+        global $INPUT;
 
         if (!checkSecurityToken()) return false;
         if (!$this->auth->canDo('delUser')) return false;
@@ -735,9 +735,6 @@ class admin_plugin_usermanager extends AdminPlugin
             $part2 = str_replace('%d', (count($selected) - $count), $this->lang['delete_fail']);
             msg("$part1, $part2", -1);
         }
-
-        // invalidate all sessions
-        io_saveFile($conf['cachedir'] . '/sessionpurge', time());
 
         return true;
     }
@@ -774,7 +771,7 @@ class admin_plugin_usermanager extends AdminPlugin
      */
     protected function modifyUser()
     {
-        global $conf, $INPUT;
+        global $INPUT;
 
         if (!checkSecurityToken()) return false;
         if (!$this->auth->canDo('UserMod')) return false;
@@ -832,9 +829,6 @@ class admin_plugin_usermanager extends AdminPlugin
                 $notify = empty($changes['user']) ? $olduser : $newuser;
                 $this->notifyUser($notify, $changes['pass']);
             }
-
-            // invalidate all sessions
-            io_saveFile($conf['cachedir'] . '/sessionpurge', time());
         } else {
             msg($this->lang['update_fail'], -1);
         }

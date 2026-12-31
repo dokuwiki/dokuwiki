@@ -2,6 +2,8 @@
 
 namespace dokuwiki\Extension;
 
+use dokuwiki\Auth\AuthManager;
+use dokuwiki\Auth\TokenStore;
 use dokuwiki\Auth\UserDataCache;
 
 /**
@@ -122,8 +124,8 @@ abstract class AuthPlugin extends Plugin
      * user names to remove (string[]). Event handlers calling getUserData() on
      * params[0] need to account for this.
      *
-     * After a successful modification, the method removes the cached user data of
-     * the affected users. For a rename, it removes the entries of both names.
+     * After a successful modification, the method removes the cached user data and the auth tokens that are no longer
+     * valid.
      *
      * @author Gabriel Birke <birke@d-scribe.de>
      * @param string $type Modification type ('create', 'modify', 'delete')
@@ -149,12 +151,7 @@ abstract class AuthPlugin extends Plugin
             $result = call_user_func_array([$this, $validTypes[$type]], $evt->data['params']);
             $evt->data['modification_result'] = $result;
             if ($result) {
-                $params = $evt->data['params'];
-                $users = (array)$params[0];
-                if ($type === 'modify' && isset($params[1]['user'])) $users[] = $params[1]['user'];
-                foreach ($users as $user) {
-                    UserDataCache::getInstance()->remove((string)$user);
-                }
+                $this->cleanupUserMod($type, $evt->data['params']);
             }
         }
         $evt->advise_after();
@@ -163,12 +160,49 @@ abstract class AuthPlugin extends Plugin
     }
 
     /**
+     * Remove the cached user data and the auth tokens that are no longer valid after a user modification
+     *
+     * @param string $type Modification type ('create', 'modify', 'delete')
+     * @param array $params Parameters of the createUser, modifyUser or deleteUsers method
+     * @return void
+     */
+    protected function cleanupUserMod($type, $params)
+    {
+        $cache = UserDataCache::getInstance();
+        switch ($type) {
+            case 'create':
+                [$user] = $params;
+                $cache->remove($user);
+                break;
+            case 'modify':
+                [$user, $changes] = $params;
+                $newUser = $changes['user'] ?? $user;
+                $cache->remove($user);
+                if ($newUser !== $user) {
+                    $cache->remove($newUser);
+                    // the JWTs of the tokens contain the old user name
+                    (new TokenStore())->deleteUser($user);
+                } elseif (!empty($changes['pass'])) {
+                    (new TokenStore())->deleteBrowserTokens($user, AuthManager::getInstance()->getToken());
+                }
+                break;
+            case 'delete':
+                [$users] = $params;
+                foreach ($users as $user) {
+                    $cache->remove($user);
+                    (new TokenStore())->deleteUser($user);
+                }
+                break;
+        }
+    }
+
+    /**
      * Log off the current user [ OPTIONAL ]
      *
      * Is run in addition to the ususal logoff method. Should
      * only be needed when trustExternal is implemented.
      *
-     * @see     auth_logoff()
+     * @see     AuthManager::logout()
      * @author  Andreas Gohr <andi@splitbrain.org>
      */
     public function logOff()
@@ -184,13 +218,13 @@ abstract class AuthPlugin extends Plugin
      * authenticate a user - all other DokuWiki internals
      * will not be used for authenticating (except this
      * function returns null, in which case, DokuWiki will
-     * still run auth_login as a fallback, which may call
+     * still run the login of core as a fallback, which may call
      * checkPass()). If this function is not returning null,
      * implementing checkPass() is not needed here anymore.
      *
      * The function can be used to authenticate against third
      * party cookies or Apache auth mechanisms and replaces
-     * the auth_login() function
+     * the login of core
      *
      * The function will be called with or without a set
      * username. If the Username is given it was called
@@ -200,16 +234,16 @@ abstract class AuthPlugin extends Plugin
      * by other means (cookie, environment).
      *
      * The function needs to set some globals needed by
-     * DokuWiki like auth_login() does.
+     * DokuWiki like the login of core does.
      *
-     * @see     auth_login()
+     * @see     AuthManager::setup()
      * @author  Andreas Gohr <andi@splitbrain.org>
      *
      * @param   string $user Username
      * @param   string $pass Cleartext Password
      * @param   bool $sticky Cookie should not expire
-     * @return  bool         true on successful auth,
-     *                       null on unknown result (fallback to checkPass)
+     * @return  bool|null    true when the user is logged in, false when the plugin rejects the request and
+     *                       core must not try its own login, null to let core continue with its own login
      */
     public function trustExternal($user, $pass, $sticky = false)
     {

@@ -41,6 +41,7 @@ $lang['btn_back']              = 'Back';
 $lang['btn_backlink']          = 'Backlinks';
 $lang['btn_subscribe']         = 'Manage Subscriptions';
 $lang['btn_profile']           = 'Update Profile';
+$lang['btn_authtoken']         = 'Authentication Tokens';
 $lang['btn_reset']             = 'Reset';
 $lang['btn_resendpwd']         = 'Set new password';
 $lang['btn_draft']             = 'Edit draft';
@@ -64,6 +65,7 @@ $lang['remember']              = 'Remember me';
 $lang['fullname']              = 'Real name';
 $lang['email']                 = 'E-Mail';
 $lang['profile']               = 'User Profile';
+$lang['loginended']            = 'Your login has ended. Please log in again.';
 $lang['badlogin']              = 'Sorry, username or password was wrong.';
 $lang['badpassconfirm']        = 'Sorry, the password was wrong';
 $lang['minoredit']             = 'Minor Changes';
@@ -109,9 +111,18 @@ $lang['profconfdeletemissing'] = 'Confirmation check box not ticked';
 $lang['proffail']              = 'User profile was not updated.';
 
 
-$lang['proftokenlegend']       = 'Authentication Token';
-$lang['proftokengenerate']     = 'Reset Token';
-$lang['proftokeninfo']         = 'The Authentication Token can be used to let 3rd party applications to log in and act on your behalf. Resetting the token will invalidate the old one and log out all applications that used the previous token.';
+$lang['proftokenmanage']       = 'Manage your authentication tokens';
+$lang['authtokennew']          = 'This is your new token. Copy it now, because it will not be shown again.';
+$lang['authtokennone']         = 'You have no authentication tokens.';
+$lang['authtokentype_api']     = 'API token';
+$lang['authtokentype_browser'] = 'Browser token';
+$lang['authtokenlabel']        = 'Label';
+$lang['authtokentimes']        = 'created %s, last used %s';
+$lang['authtokenfrom']         = '%s from %s';
+$lang['authtokenrevoke']       = 'Revoke';
+$lang['authtokenrevoked']      = 'The token was revoked.';
+$lang['authtokencreate']       = 'Create Token';
+$lang['authtokennolabel']      = 'Enter a label for the new token.';
 
 $lang['pwdforget']             = 'Forgotten your password? Get a new one';
 $lang['resendna']              = 'This wiki does not support password resending.';

@@ -116,11 +116,9 @@ class auth_plugin_authad extends AuthPlugin
             if ($this->conf['sso']) {
                 $INPUT->server->set('REMOTE_USER', $this->cleanUser($INPUT->server->str('REMOTE_USER')));
 
-                // we need to simulate a login
-                if (empty($_COOKIE[DOKU_COOKIE])) {
-                    $INPUT->set('u', $INPUT->server->str('REMOTE_USER'));
-                    $INPUT->set('p', 'sso_only');
-                }
+                // simulate a login, checkPass() accepts this user without a password
+                $INPUT->set('u', $INPUT->server->str('REMOTE_USER'));
+                $INPUT->set('p', 'sso_only');
             }
         }
 

@@ -51,7 +51,7 @@ class Login extends Ui
         $form->setHiddenField('do', 'login');
 
         $input = $form->addTextInput('u', $lang['user'])->id('focus__this')->addClass('edit')
-            ->val(($INPUT->bool('http_credentials')) ? '' : $INPUT->str('u'));
+            ->val($INPUT->str('u'));
         $input->getLabel()->attr('class', 'block');
         $input->attr('autocomplete', 'username');
         $form->addHTML("<br>\n");

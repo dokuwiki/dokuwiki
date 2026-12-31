@@ -2,6 +2,8 @@
 
 namespace dokuwiki\plugin\config\core\Setting;
 
+use dokuwiki\Auth\AuthManager;
+
 /**
  * Class setting_authtype
  */
@@ -53,7 +55,7 @@ class SettingAuthtype extends SettingMultichoice
         global $conf;
         if ($conf['authtype'] != $input) {
             msg('Authentication system changed. Please re-login.');
-            auth_logoff();
+            AuthManager::getInstance()->logout();
         }
 
         $this->local = $input;

@@ -3,23 +3,17 @@
 /**
  * Authentication library
  *
- * Including this file will automatically try to login
- * a user by calling auth_login()
- *
  * @license    GPL 2 (http://www.gnu.org/licenses/gpl.html)
  * @author     Andreas Gohr <andi@splitbrain.org>
  */
 
-use dokuwiki\Ip;
 use dokuwiki\ErrorHandler;
-use dokuwiki\JWT;
-use dokuwiki\Logger;
+use dokuwiki\Auth\AuthManager;
 use dokuwiki\MailUtils;
 use dokuwiki\Utf8\PhpString;
 use dokuwiki\Auth\User;
 use dokuwiki\Extension\AuthPlugin;
 use dokuwiki\Extension\Event;
-use dokuwiki\Extension\PluginController;
 use dokuwiki\PassHash;
 use dokuwiki\Session;
 use dokuwiki\Subscriptions\RegistrationSubscriptionSender;
@@ -32,102 +26,15 @@ use phpseclib3\Exception\BadDecryptionException;
  *
  * This function is automatically called at the end of init.php
  *
- * This used to be the main() of the auth.php
- *
- * @todo backend loading maybe should be handled by the class autoloader
- * @todo maybe split into multiple functions at the XXX marked positions
  * @triggers AUTH_LOGIN_CHECK
- * @return bool
+ * @return bool false when no auth plugin is available
  */
 function auth_setup()
 {
-    global $conf;
-    /* @var AuthPlugin $auth */
     global $auth;
-    /* @var Input $INPUT */
-    global $INPUT;
-    global $AUTH_ACL;
-    global $lang;
-    /* @var PluginController $plugin_controller */
-    global $plugin_controller;
-    $AUTH_ACL = [];
 
-    // unset REMOTE_USER if empty
-    if ($INPUT->server->str('REMOTE_USER') === '') {
-        $INPUT->server->remove('REMOTE_USER');
-    }
-
-    if (!$conf['useacl']) return false;
-
-    // try to load auth backend from plugins
-    foreach ($plugin_controller->getList('auth') as $plugin) {
-        if ($conf['authtype'] === $plugin) {
-            $auth = $plugin_controller->load('auth', $plugin);
-            break;
-        }
-    }
-
-    if (!$auth instanceof AuthPlugin) {
-        msg($lang['authtempfail'], -1);
-        return false;
-    }
-
-    if ($auth->success == false) {
-        // degrade to unauthenticated user
-        $auth = null;
-        auth_logoff();
-        msg($lang['authtempfail'], -1);
-        return false;
-    }
-
-    // do the login either by cookie or provided credentials XXX
-    $INPUT->set('http_credentials', false);
-    if (!$conf['rememberme']) $INPUT->set('r', false);
-
-    // Populate Basic Auth user/password from Authorization header
-    // Note: with FastCGI, data is in REDIRECT_HTTP_AUTHORIZATION instead of HTTP_AUTHORIZATION
-    $header = $INPUT->server->str('HTTP_AUTHORIZATION') ?: $INPUT->server->str('REDIRECT_HTTP_AUTHORIZATION');
-    if (preg_match('~^Basic ([a-z\d/+]*={0,2})$~i', $header, $matches)) {
-        [$_SERVER['PHP_AUTH_USER'], $_SERVER['PHP_AUTH_PW']] = sexplode(':', base64_decode($matches[1]), 2, '');
-    }
-
-    // if no credentials were given try to use HTTP auth (for SSO)
-    if (!$INPUT->str('u') && empty($_COOKIE[DOKU_COOKIE]) && !empty($INPUT->server->str('PHP_AUTH_USER'))) {
-        $INPUT->set('u', $INPUT->server->str('PHP_AUTH_USER'));
-        $INPUT->set('p', $INPUT->server->str('PHP_AUTH_PW'));
-        $INPUT->set('http_credentials', true);
-    }
-
-    // apply cleaning (auth specific user names, remove control chars)
-    if (true === $auth->success) {
-        $INPUT->set('u', $auth->cleanUser(stripctl($INPUT->str('u'))));
-        $INPUT->set('p', stripctl($INPUT->str('p')));
-    }
-
-    if (!auth_tokenlogin()) {
-        $ok = null;
-
-        if ($auth->canDo('external')) {
-            $ok = $auth->trustExternal($INPUT->str('u'), $INPUT->str('p'), $INPUT->bool('r'));
-        }
-
-        if ($ok === null) {
-            // external trust mechanism not in place, or returns no result,
-            // then attempt auth_login
-            $evdata = [
-                'user' => $INPUT->str('u'),
-                'password' => $INPUT->str('p'),
-                'sticky' => $INPUT->bool('r'),
-                'silent' => $INPUT->bool('http_credentials')
-            ];
-            Event::createAndTrigger('AUTH_LOGIN_CHECK', $evdata, 'auth_login_wrapper');
-        }
-    }
-
-    //load ACL into a global array XXX
-    $AUTH_ACL = auth_loadACL();
-
-    return true;
+    AuthManager::getInstance()->setup();
+    return $auth instanceof AuthPlugin;
 }
 
 /**
@@ -179,190 +86,6 @@ function auth_loadACL()
     }
 
     return $out;
-}
-
-/**
- * Try a token login
- *
- * @return bool true if token login succeeded
- */
-function auth_tokenlogin()
-{
-    global $USERINFO;
-    global $INPUT;
-    /** @var DokuWiki_Auth_Plugin $auth */
-    global $auth;
-    if (!$auth) return false;
-
-    $headers = [];
-
-    // try to get the headers from Apache
-    if (function_exists('getallheaders')) {
-        $headers = getallheaders();
-        if (is_array($headers)) {
-            $headers = array_change_key_case($headers);
-        }
-    }
-
-    // get the headers from $_SERVER
-    if (!$headers) {
-        foreach ($_SERVER as $key => $value) {
-            if (str_starts_with($key, 'HTTP_')) {
-                // underscores in $_SERVER keys stand for dashes in the header name
-                $headers[strtolower(strtr(substr($key, 5), '_', '-'))] = $value;
-            }
-        }
-    }
-
-    // check authorization header
-    if (isset($headers['authorization'])) {
-        [$type, $token] = sexplode(' ', $headers['authorization'], 2);
-        if ($type !== 'Bearer') $token = ''; // not the token we want
-    }
-
-    // check x-dokuwiki-token header
-    if (isset($headers['x-dokuwiki-token'])) {
-        $token = $headers['x-dokuwiki-token'];
-    }
-
-    if (empty($token)) return false;
-
-    // check token
-    try {
-        $authtoken = JWT::validate($token);
-    } catch (Exception $e) {
-        Logger::debug('Token login failed: ' . $e->getMessage(), null, $e->getFile(), $e->getLine());
-        msg(hsc($e->getMessage()), -1);
-        return false;
-    }
-
-    // fetch user info from backend
-    $user = $authtoken->getUser();
-    $USERINFO = User::load($user)?->getData() ?? false;
-    if (!$USERINFO) return false;
-
-    // the code is correct, set up user
-    $INPUT->server->set('REMOTE_USER', $user);
-    $session = Session::getInstance();
-    $session->set('auth', array_merge($session->get('auth', []), [
-        'user' => $user,
-        'pass' => 'nope',
-        'info' => $USERINFO,
-        'token' => $token,
-    ]));
-
-    return true;
-}
-
-/**
- * Event hook callback for AUTH_LOGIN_CHECK
- *
- * @param array $evdata
- * @return bool
- * @throws Exception
- */
-function auth_login_wrapper($evdata)
-{
-    return auth_login(
-        $evdata['user'],
-        $evdata['password'],
-        $evdata['sticky'],
-        $evdata['silent']
-    );
-}
-
-/**
- * This tries to login the user based on the sent auth credentials
- *
- * The authentication works like this: if a username was given
- * a new login is assumed and user/password are checked. If they
- * are correct the password is encrypted with blowfish and stored
- * together with the username in a cookie - the same info is stored
- * in the session, too. Additonally a browserID is stored in the
- * session.
- *
- * If no username was given the cookie is checked: if the username,
- * crypted password and browserID match between session and cookie
- * no further testing is done and the user is accepted
- *
- * If a cookie was found but no session info was availabe the
- * blowfish encrypted password from the cookie is decrypted and
- * together with username rechecked by calling this function again.
- *
- * On a successful login $_SERVER[REMOTE_USER] and $USERINFO
- * are set.
- *
- * @param string $user Username
- * @param string $pass Cleartext Password
- * @param bool $sticky Cookie should not expire
- * @param bool $silent Don't show error on bad auth
- * @return bool true on successful auth
- * @throws Exception
- *
- * @author  Andreas Gohr <andi@splitbrain.org>
- */
-function auth_login($user, $pass, $sticky = false, $silent = false)
-{
-    global $USERINFO;
-    global $conf;
-    global $lang;
-    /* @var AuthPlugin $auth */
-    global $auth;
-    /* @var Input $INPUT */
-    global $INPUT;
-
-    if (!$auth instanceof AuthPlugin) return false;
-
-    if (!empty($user)) {
-        //usual login
-        if (!empty($pass)) usleep(random_int(0, 250)); // add a random delay to prevent timing attacks #4491
-        if (!empty($pass) && $auth->checkPass($user, $pass)) {
-            // make logininfo globally available
-            $INPUT->server->set('REMOTE_USER', $user);
-            $secret                 = auth_cookiesalt(!$sticky, true); //bind non-sticky to session
-            auth_setCookie($user, auth_encrypt($pass, $secret), $sticky);
-            return true;
-        }
-        //invalid credentials - log off
-        if (!$silent) {
-            http_status(403, 'Login failed');
-            msg($lang['badlogin'], -1);
-        }
-        auth_logoff();
-        return false;
-    }
-    // read cookie information
-    [$user, $sticky, $pass] = auth_getCookie();
-    if ($user && $pass) {
-        // we got a cookie - see if we can trust it
-
-        // get session info
-        if (Session::getInstance()->has('auth')) {
-            $session = Session::getInstance()->get('auth');
-            if (
-                isset($session['user']) &&
-                isset($session['pass']) &&
-                $auth->useSessionCache($user) &&
-                ($session['time'] >= @filemtime($conf['cachedir'] . '/sessionpurge')) &&
-                ($session['time'] >= time() - $conf['auth_security_timeout']) &&
-                ($session['user'] === $user) &&
-                ($session['pass'] === sha1($pass)) && //still crypted
-                ($session['buid'] === auth_browseruid())
-            ) {
-                // he has session, cookie and browser right - let him in
-                $INPUT->server->set('REMOTE_USER', $user);
-                $USERINFO = $session['info']; //FIXME move all references to session
-                return true;
-            }
-        }
-        // no we don't trust it yet - recheck pass but silent
-        $secret = auth_cookiesalt(!$sticky, true); //bind non-sticky to session
-        $pass   = auth_decrypt($pass, $secret);
-        return auth_login($user, $pass, $sticky, true);
-    }
-    //just to be sure
-    auth_logoff(true);
-    return false;
 }
 
 /**
@@ -506,56 +229,6 @@ function auth_decrypt($ciphertext, $secret)
     } catch (BadDecryptionException $e) {
         ErrorHandler::logException($e);
         return null;
-    }
-}
-
-/**
- * Log out the current user
- *
- * This clears all authentication data and thus log the user
- * off. It also clears session data.
- *
- * @author  Andreas Gohr <andi@splitbrain.org>
- *
- * @param bool $keepbc - when true, the breadcrumb data is not cleared
- */
-function auth_logoff($keepbc = false)
-{
-    global $conf;
-    global $USERINFO;
-    /* @var AuthPlugin $auth */
-    global $auth;
-    /* @var Input $INPUT */
-    global $INPUT;
-
-    // logOff() methods of auth plugins write to $_SESSION and need an open session
-    $session = Session::getInstance();
-    $session->open();
-
-    $data = $session->get('auth');
-    if (is_array($data)) {
-        unset($data['user'], $data['pass'], $data['info']);
-        $session->set('auth', $data);
-    }
-    if (!$keepbc && $session->has('bc')) {
-        $session->set('bc', null);
-    }
-    $INPUT->server->remove('REMOTE_USER');
-    $USERINFO = null; //FIXME
-
-    if (isset($_COOKIE[DOKU_COOKIE])) {
-        $cookieDir = empty($conf['cookiedir']) ? DOKU_REL : $conf['cookiedir'];
-        setcookie(DOKU_COOKIE, '', [
-            'expires' => time() - 600000,
-            'path' => $cookieDir,
-            'secure' => ($conf['securecookie'] && Ip::isSsl()),
-            'httponly' => true,
-            'samesite' => $conf['samesitecookie'] ?: null, // null means browser default
-        ]);
-    }
-
-    if ($auth instanceof AuthPlugin) {
-        $auth->logOff();
     }
 }
 
@@ -1162,17 +835,6 @@ function updateprofile()
         return false;
     }
 
-    if (array_key_exists('pass', $changes) && $changes['pass']) {
-        // update cookie and session with the changed data
-        [/* user */, $sticky, /* pass */] = auth_getCookie();
-        $pass = auth_encrypt($changes['pass'], auth_cookiesalt(!$sticky, true));
-        auth_setCookie($INPUT->server->str('REMOTE_USER'), $pass, (bool) $sticky);
-    } else {
-        // invalidate session cache
-        $session = Session::getInstance();
-        $session->set('auth', array_merge($session->get('auth', []), ['time' => 0]));
-    }
-
     return true;
 }
 
@@ -1214,8 +876,7 @@ function auth_deleteprofile()
     $deleted = [];
     $deleted[] = $INPUT->server->str('REMOTE_USER');
     if ($auth->triggerUserMod('delete', [$deleted])) {
-        // force and immediate logout including removing the sticky cookie
-        auth_logoff();
+        AuthManager::getInstance()->logout();
         return true;
     }
 
@@ -1392,66 +1053,6 @@ function auth_verifyPassword($clear, $crypt)
 
     $pass = new PassHash();
     return $pass->verify_hash($clear, $crypt);
-}
-
-/**
- * Set the authentication cookie and add user identification data to the session
- *
- * @param string  $user       username
- * @param string  $pass       encrypted password
- * @param bool    $sticky     whether or not the cookie will last beyond the session
- * @return bool
- */
-function auth_setCookie($user, $pass, $sticky)
-{
-    global $conf;
-    /* @var AuthPlugin $auth */
-    global $auth;
-    global $USERINFO;
-
-    if (!$auth instanceof AuthPlugin) return false;
-    $USERINFO = User::load($user)?->getData() ?? false;
-
-    // set cookie
-    $cookie    = base64_encode($user) . '|' . ((int) $sticky) . '|' . base64_encode($pass);
-    $cookieDir = empty($conf['cookiedir']) ? DOKU_REL : $conf['cookiedir'];
-    $time      = $sticky ? (time() + 60 * 60 * 24 * 365) : 0; //one year
-    setcookie(DOKU_COOKIE, $cookie, [
-        'expires' => $time,
-        'path' => $cookieDir,
-        'secure' => ($conf['securecookie'] && Ip::isSsl()),
-        'httponly' => true,
-        'samesite' => $conf['samesitecookie'] ?: null, // null means browser default
-    ]);
-
-    // set session
-    $session = Session::getInstance();
-    $session->set('auth', array_merge($session->get('auth', []), [
-        'user' => $user,
-        'pass' => sha1($pass),
-        'buid' => auth_browseruid(),
-        'info' => $USERINFO,
-        'time' => time(),
-    ]));
-
-    return true;
-}
-
-/**
- * Returns the user, (encrypted) password and sticky bit from cookie
- *
- * @returns array
- */
-function auth_getCookie()
-{
-    if (!isset($_COOKIE[DOKU_COOKIE])) {
-        return [null, null, null];
-    }
-    [$user, $sticky, $pass] = sexplode('|', $_COOKIE[DOKU_COOKIE], 3, '');
-    $sticky = (bool) $sticky;
-    $pass   = base64_decode($pass);
-    $user   = base64_decode($user);
-    return [$user, $sticky, $pass];
 }
 
 //Setup VIM: ex: et ts=2 :
