@@ -22,6 +22,9 @@ class Token implements \JsonSerializable
     /** @var int seconds without use after which a non-sticky browser token expires */
     public const INACTIVE_LIMIT = 7 * 86400;
 
+    /** @var int seconds after which a sticky browser token expires */
+    public const STICKY_LIFETIME = 365 * 86400;
+
     /** @var int number of characters of the JWT that identify the token for the user */
     public const ENDING_LENGTH = 6;
 

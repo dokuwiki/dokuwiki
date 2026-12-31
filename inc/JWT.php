@@ -7,7 +7,7 @@ use dokuwiki\Auth\TokenStore;
 use dokuwiki\Debug\DebugHelper;
 
 /**
- * @deprecated 2026-12-25 use \dokuwiki\Auth\TokenStore::fromJWT() and check the type and the expiry of the token
+ * @deprecated 2026-12-25 use \dokuwiki\Auth\TokenStore::fromJWT() instead
  */
 class JWT
 {
@@ -18,9 +18,7 @@ class JWT
     {
         DebugHelper::dbgDeprecatedFunction(TokenStore::class . '::fromJWT()');
 
-        $token = (new TokenStore())->fromJWT((string)$token);
-        if ($token->getType() !== Token::TYPE_API) throw new \Exception('Unsupported JWT type');
-        if ($token->isExpired()) throw new \Exception('JWT expired');
-        return $token;
+        return (new TokenStore())->fromJWT((string)$token, Token::TYPE_API)
+            ?? throw new \Exception('JWT expired or revoked');
     }
 }

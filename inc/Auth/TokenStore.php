@@ -13,30 +13,32 @@ class TokenStore extends UserStore
     /** @var int minimum seconds between two updates of the last use */
     public const TOUCH_INTERVAL = 86400;
 
+    /** @var int maximum number of browser tokens of one user */
+    public const BROWSER_LIMIT = 20;
+
     // region token management
 
     /**
-     * Load the token of a JWT
-     *
-     * The signature must be correct, and the token file must exist. The method updates the last use of a token that
-     * has not expired. The caller must check the type and the expiry of the token.
+     * Load the valid token of a JWT and update its last use
      *
      * @param string $jwt the token as sent by the client
-     * @return Token
-     * @throws \Exception when the JWT is not valid or has no token file
+     * @param string $type the type that the caller accepts, one of the Token::TYPE_* constants
+     * @return Token|null null when the token has expired or was revoked, or when its token file is damaged
+     * @throws \Exception when the JWT is not valid or has another type
      */
-    public function fromJWT(string $jwt): Token
+    public function fromJWT(string $jwt, string $type): ?Token
     {
         $payload = JWT::decode($jwt)['payload'];
         $user = $payload['sub'] ?? '';
+        if ($user === '') throw new \Exception('JWT without a user');
         $id = $payload['jti'] ?? self::legacyId($jwt);
 
         $token = $this->load($user, $id);
-        if (!$token instanceof Token) {
-            throw new \Exception('JWT not found, maybe it was revoked?');
-        }
+        if (!$token instanceof Token) return null;
+        if ($token->getType() !== $type) throw new \Exception('Unsupported JWT type');
+        if ($token->isExpired()) return null;
 
-        if (!$token->isExpired() && $token->getLastUsed() < time() - self::TOUCH_INTERVAL) {
+        if ($token->getLastUsed() < time() - self::TOUCH_INTERVAL) {
             @touch($this->getTokenFile($user, $id));
         }
         return $token;
@@ -44,6 +46,8 @@ class TokenStore extends UserStore
 
     /**
      * Create a new token for a user
+     *
+     * A browser token beyond BROWSER_LIMIT replaces the browser token with the oldest last use.
      *
      * @param string $user the user name
      * @param string $type one of the Token::TYPE_* constants
@@ -55,6 +59,9 @@ class TokenStore extends UserStore
     {
         $data = ['type' => $type, 'created' => time()] + $data;
         $token = new Token(bin2hex(random_bytes(16)), $user, $data, time(), $this);
+        if ($type === Token::TYPE_BROWSER) {
+            $this->limitBrowserTokens($user);
+        }
         $this->writeTokenFile($token);
         return $token;
     }
@@ -83,19 +90,17 @@ class TokenStore extends UserStore
     }
 
     /**
-     * List the tokens of a user, the newest first
+     * List the valid tokens of a user, the newest first
      *
      * @param string $user the user name
-     * @param bool $includeExpired
      * @return Token[]
      */
-    public function listTokens(string $user, bool $includeExpired = false): array
+    public function listTokens(string $user): array
     {
         $tokens = [];
         foreach (glob($this->getUserDir($user) . '/tokens/*.token') ?: [] as $file) {
             $token = $this->load($user, basename($file, '.token'));
-            if (!$token instanceof Token) continue;
-            if (!$includeExpired && $token->isExpired()) continue;
+            if (!$token instanceof Token || $token->isExpired()) continue;
             $tokens[] = $token;
         }
         usort($tokens, static fn(Token $a, Token $b) => $b->getCreated() <=> $a->getCreated());
@@ -111,6 +116,51 @@ class TokenStore extends UserStore
     public function delete(Token $token): bool
     {
         return @unlink($this->getTokenFile($token->getUser(), $token->getId()));
+    }
+
+    /**
+     * Revoke the browser tokens of a user
+     *
+     * @param string $user the user name
+     * @param Token|null $keep a token that stays valid
+     * @return void
+     */
+    public function deleteBrowserTokens(string $user, ?Token $keep = null): void
+    {
+        foreach ($this->listBrowserTokens($user) as $token) {
+            if ($token->getId() !== $keep?->getId()) $this->delete($token);
+        }
+    }
+
+    /**
+     * Make room for a new browser token of a user
+     *
+     * Revokes the browser tokens with the oldest last use.
+     *
+     * @param string $user the user name
+     * @return void
+     */
+    protected function limitBrowserTokens(string $user): void
+    {
+        foreach (array_slice($this->listBrowserTokens($user), self::BROWSER_LIMIT - 1) as $token) {
+            $this->delete($token);
+        }
+    }
+
+    /**
+     * List the valid browser tokens of a user, the last used first
+     *
+     * @param string $user the user name
+     * @return Token[]
+     */
+    protected function listBrowserTokens(string $user): array
+    {
+        $tokens = array_filter(
+            $this->listTokens($user),
+            static fn(Token $token) => $token->getType() === Token::TYPE_BROWSER
+        );
+        usort($tokens, static fn(Token $a, Token $b) => $b->getLastUsed() <=> $a->getLastUsed());
+        return $tokens;
     }
 
     /**

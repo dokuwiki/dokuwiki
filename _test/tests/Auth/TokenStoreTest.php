@@ -27,7 +27,7 @@ class TokenStoreTest extends \DokuWikiTest
     public function testCreate()
     {
         $token = $this->store->create('testuser', Token::TYPE_API, ['label' => 'my client']);
-        $loaded = $this->store->fromJWT($token->toJWT());
+        $loaded = $this->store->fromJWT($token->toJWT(), Token::TYPE_API);
 
         $this->assertSame($token->getId(), $loaded->getId());
         $this->assertSame('my client', $loaded->getLabel());
@@ -39,8 +39,7 @@ class TokenStoreTest extends \DokuWikiTest
         $token = $this->store->create('testuser', Token::TYPE_API);
         file_put_contents($this->getTokenFile($token), '');
 
-        $this->expectExceptionMessage('JWT not found');
-        $this->store->fromJWT($token->toJWT());
+        $this->assertNull($this->store->fromJWT($token->toJWT(), Token::TYPE_API));
     }
 
     public function testRevoked()
@@ -48,8 +47,22 @@ class TokenStoreTest extends \DokuWikiTest
         $token = $this->store->create('testuser', Token::TYPE_API);
         $this->store->delete($token);
 
-        $this->expectExceptionMessage('JWT not found');
-        $this->store->fromJWT($token->toJWT());
+        $this->assertNull($this->store->fromJWT($token->toJWT(), Token::TYPE_API));
+    }
+
+    public function testExpired()
+    {
+        $token = $this->store->create('testuser', Token::TYPE_API, ['expires' => time() - 1]);
+
+        $this->assertNull($this->store->fromJWT($token->toJWT(), Token::TYPE_API));
+    }
+
+    public function testWrongType()
+    {
+        $token = $this->store->create('testuser', Token::TYPE_BROWSER);
+
+        $this->expectExceptionMessage('Unsupported JWT type');
+        $this->store->fromJWT($token->toJWT(), Token::TYPE_API);
     }
 
     /**
@@ -74,9 +87,25 @@ class TokenStoreTest extends \DokuWikiTest
         $lastUse = time() - $age;
         touch($file, $lastUse);
 
-        $this->store->fromJWT($token->toJWT());
+        $this->store->fromJWT($token->toJWT(), $type);
         clearstatcache();
         $this->assertSame($updated, filemtime($file) > $lastUse);
+    }
+
+    public function testBrowserTokenLimit()
+    {
+        for ($i = 0; $i < TokenStore::BROWSER_LIMIT; $i++) {
+            $token = $this->store->create('testuser', Token::TYPE_BROWSER);
+        }
+        touch($this->getTokenFile($token), time() - 3600);
+        $api = $this->store->create('testuser', Token::TYPE_API);
+        touch($this->getTokenFile($api), time() - 7200);
+
+        $this->store->create('testuser', Token::TYPE_BROWSER);
+        $ids = array_map(fn($token) => $token->getId(), $this->store->listTokens('testuser'));
+        $this->assertCount(TokenStore::BROWSER_LIMIT + 1, $ids);
+        $this->assertNotContains($token->getId(), $ids);
+        $this->assertContains($api->getId(), $ids);
     }
 
     public function testPluginData()
@@ -99,7 +128,7 @@ class TokenStoreTest extends \DokuWikiTest
         io_saveFile($conf['metadir'] . '/jwt/b/invalid.token', 'invalid');
 
         $this->assertTrue($this->store->importLegacyTokens());
-        $token = $this->store->fromJWT($jwt);
+        $token = $this->store->fromJWT($jwt, Token::TYPE_API);
         $this->assertSame(1000, $token->getCreated());
         $this->assertStringEndsWith($token->getEnding(), $jwt);
         $this->assertFalse($this->store->importLegacyTokens());

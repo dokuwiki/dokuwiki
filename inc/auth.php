@@ -230,9 +230,8 @@ function auth_tokenlogin()
 
     // check token
     try {
-        $authtoken = (new TokenStore())->fromJWT($token);
-        if ($authtoken->getType() !== Token::TYPE_API) throw new Exception('Unsupported JWT type');
-        if ($authtoken->isExpired()) throw new Exception('JWT expired');
+        $authtoken = (new TokenStore())->fromJWT($token, Token::TYPE_API)
+            ?? throw new Exception('JWT expired or revoked');
     } catch (Exception $e) {
         Logger::debug('Token login failed: ' . $e->getMessage(), null, $e->getFile(), $e->getLine());
         msg(hsc($e->getMessage()), -1);
