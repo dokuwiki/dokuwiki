@@ -105,7 +105,7 @@ class auth_plugin_authldap extends AuthPlugin
             return true;
         }
         // See if we can find the user
-        $info = $this->fetchUserData($user, true);
+        $info = $this->fetchUserData($user);
         if (empty($info['dn'])) {
             return false;
         }
@@ -135,7 +135,6 @@ class auth_plugin_authldap extends AuthPlugin
      *
      * dn     string  distinguished name (DN)
      * uid    string  Posix User ID
-     * inbind bool    for internal use - avoid loop in binding
      *
      * @param string $user
      * @param bool $requireGroups (optional) - ignored, groups are always supplied by this plugin
@@ -157,11 +156,12 @@ class auth_plugin_authldap extends AuthPlugin
     }
 
     /**
-     * @param string $user
-     * @param bool $inbind authldap specific, true if in bind phase
-     * @return  array containing user data or false
+     * Read the data of a user from the LDAP server
+     *
+     * @param string $user the user name
+     * @return array|false the user data, false or an empty array when the server returns no data for the user
      */
-    protected function fetchUserData($user, $inbind = false)
+    protected function fetchUserData($user)
     {
         global $conf;
         if (!$this->openLDAP()) return [];
@@ -174,15 +174,6 @@ class auth_plugin_authldap extends AuthPlugin
                 return [];
             }
             $this->bound = 2;
-        } elseif ($this->bound == 0 && !$inbind) {
-            // in some cases getUserData is called outside the authentication workflow
-            // eg. for sending email notification on subscribed pages. This data might not
-            // be accessible anonymously, so we try to rebind the current user here
-            [$loginuser, $loginsticky, $loginpass] = auth_getCookie();
-            if ($loginuser && $loginpass) {
-                $loginpass = auth_decrypt($loginpass, auth_cookiesalt(!$loginsticky, true));
-                $this->checkPass($loginuser, $loginpass);
-            }
         }
 
         $info = [];
@@ -322,6 +313,8 @@ class auth_plugin_authldap extends AuthPlugin
      */
     public function modifyUser($user, $changes)
     {
+        /* @var \dokuwiki\Input\Input $INPUT */
+        global $INPUT;
 
         // open the connection to the ldap
         if (!$this->openLDAP()) {
@@ -337,12 +330,9 @@ class auth_plugin_authldap extends AuthPlugin
         }
         $dn = $info['dn'];
 
-        // find the old password of the user
-        [$loginuser, $loginsticky, $loginpass] = auth_getCookie();
-        if ($loginuser !== null) { // the user is currently logged in
-            $secret = auth_cookiesalt(!$loginsticky, true);
-            $pass = auth_decrypt($loginpass, $secret);
-
+        // the profile form sends the current password of the user
+        $pass = $INPUT->post->str('oldpass');
+        if ($pass !== '') {
             // bind with the ldap
             if (!@ldap_bind($this->con, $dn, $pass)) {
                 $this->debug(
