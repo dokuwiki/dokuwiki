@@ -57,6 +57,9 @@ class UserTest extends \DokuWikiTest
     public function testLoadUnknownUser()
     {
         $this->assertNull(User::load('nobody'));
+
+        $this->auth->users['empty'] = [];
+        $this->assertNull(User::load('empty'));
     }
 
     public function testLoadWithoutAuthPlugin()
@@ -68,7 +71,7 @@ class UserTest extends \DokuWikiTest
 
     public function testMissingFields()
     {
-        $this->auth->users['bare'] = [];
+        $this->auth->users['bare'] = ['x' => 1];
         $user = User::load('bare');
         $this->assertSame('', $user->getFullName());
         $this->assertSame('', $user->getMail());
