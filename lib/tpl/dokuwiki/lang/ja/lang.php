@@ -3,9 +3,11 @@
 /**
  * @license    GPL 2 (http://www.gnu.org/licenses/gpl.html)
  *
+ * @author snake <admin@viasnake.com>
  * @author HokkaidoPerson <dosankomali@yahoo.co.jp>
  * @author Hideaki SAWADA <chuno@live.jp>
  */
+$lang['home']                  = 'ホーム';
 $lang['__background_site__']   = 'サイト全体の背景色（content box の背後）';
 $lang['__link__']              = '通常のリンク色';
 $lang['__existing__']          = '既存ページへのリンク色';
