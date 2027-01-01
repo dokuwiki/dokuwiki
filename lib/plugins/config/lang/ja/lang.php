@@ -3,6 +3,7 @@
 /**
  * @license    GPL 2 (http://www.gnu.org/licenses/gpl.html)
  *
+ * @author snake <admin@viasnake.com>
  * @author KAWASHIMA,Y <darknmatta@gmail.com>
  * @author HokkaidoPerson <dosankomali@yahoo.co.jp>
  * @author lempel <riverlempel@hotmail.com>
@@ -49,6 +50,11 @@ $lang['title']                 = 'Wikiタイトル（あなたのWikiの名前�
 $lang['start']                 = 'スタートページ名（各名前空間の始点として使われるページ名）';
 $lang['lang']                  = '使用言語';
 $lang['template']              = 'テンプレート（Wikiのデザイン）';
+$lang['syntax']                = 'Wiki 構文の種類';
+$lang['syntax_o_dw']           = 'DokuWiki のみ';
+$lang['syntax_o_md']           = 'Markdown のみ';
+$lang['syntax_o_dw+md']        = '両方（DokuWiki 優先）';
+$lang['syntax_o_md+dw']        = '両方（Markdown 優先）';
 $lang['tagline']               = 'キャッチフレーズ（テンプレートが対応している場合に有効）';
 $lang['sidebar']               = 'サイドバー用ページ名（テンプレートが対応している場合に有効。空欄でサイドバーを無効化します。）';
 $lang['license']               = '作成した内容をどのライセンスでリリースするか';
@@ -95,8 +101,10 @@ $lang['disableactions_other']  = 'その他の動作（カンマ区切り）';
 $lang['disableactions_rss']    = 'XML 配信（RSS）';
 $lang['auth_security_timeout'] = '認証タイムアウト設定（秒）';
 $lang['securecookie']          = 'クッキーをHTTPSにてセットする場合は、ブラウザよりHTTPS経由で送信された場合にみに制限する（ログインのみをSSLで行う場合は、この機能を無効にしてください。）';
+$lang['samesitecookie']        = '使用する SameSite Cookie 属性を指定します。空欄のままにすると、SameSite ポリシはブラウザ側で決定されます。';
 $lang['remote']                = 'リモートAPIを有効化（有効化するとXML-RPCまたは他の手段でwikiにアプリケーションがアクセスすることを許可します。）';
 $lang['remoteuser']            = 'リモートAPIへのアクセス許可（カンマ区切りで指定されたグループ、またはユーザーに対してのみ許可します。空白の場合は、すべてのユーザにアクセスを許可します。）';
+$lang['remotecors']            = 'リモートインターフェースのクロスオリジンリソース共有（CORS）を有効にします。アスタリスク（*）ですべてのオリジンを許可します。空のままにすると CORS を拒否します。';
 $lang['usewordblock']          = '単語リストに基づくスパムブロック';
 $lang['relnofollow']           = '外部リンクにrel="ugc nofollow"を付加';
 $lang['indexdelay']            = 'インデックスを許可（何秒後）';
@@ -124,6 +132,8 @@ $lang['mailfrom']              = 'メール自動送信時の送信元アドレ�
 $lang['mailreturnpath']        = '不届き通知を受け取るメールアドレス';
 $lang['mailprefix']            = '自動メールの題名に使用する接頭語（空欄の場合、Wikiタイトルが使用されます。）';
 $lang['htmlmail']              = 'メールをテキスト形式ではなく、HTML形式で送信する（見た目は良くなりますが、サイズは大きくなります。このオプションを無効にすると、プレーンテキストのみのメールを送信します。）';
+$lang['dontlog']               = 'これらの種類のログの記録を無効にします。';
+$lang['logretain']             = 'ログを保持する日数。';
 $lang['sitemap']               = 'Googleサイトマップ作成頻度（日数。0で無効化します。）';
 $lang['rss_type']              = 'XMLフィード形式';
 $lang['rss_linkto']            = 'XMLフィード内リンク先';
@@ -158,11 +168,13 @@ $lang['search_fragment_o_exact'] = '完全一致';
 $lang['search_fragment_o_starts_with'] = '前方一致';
 $lang['search_fragment_o_ends_with'] = '後方一致';
 $lang['search_fragment_o_contains'] = '部分一致';
-$lang['trustedproxy']          = '報告される真のクライアントIPに関して、ここで指定する正規表現に合う転送プロキシを信頼します。あらゆるプロキシを信頼する場合は、何も入力しないでおいて下さい。';
 $lang['_feature_flags']        = '機能フラグ';
 $lang['defer_js']              = 'ページのHTMLが解析されるまでJavascriptの実行を延期する（ページの読み込み速度が向上しますが、一部のプラグインが正常に動作しない可能性があります）';
+$lang['hidewarnings']          = 'PHP から発行される警告を表示しません。これにより PHP 8 以降への移行が容易になる場合があります。警告は引き続きエラーログに記録されるため、報告してください。';
 $lang['dnslookups']            = 'ページを編集しているユーザーのIPアドレスからホスト名を逆引きする（利用できるDNSサーバーがない、あるいはこの機能が不要な場合にはオフにします。）';
 $lang['jquerycdn']             = 'コンテンツ・デリバリー・ネットワーク (CDN) の選択（jQuery と jQuery UI スクリプトを CDN からロードさせる場合には、追加的な HTTP リクエストが発生しますが、ブラウザキャッシュが使用されるため、表示速度の向上が期待できます。）';
+$lang['trustedproxies']        = 'X-Forwarded-For ヘッダーを読み取る信頼済みプロキシサーバのカンマ区切りリストです。配列の各項目には、IPv4 または IPv6 アドレス、あるいは IPv4 または IPv6 の CIDR（例: 10.0.0.0/8）を指定できます。空のままにすると、どのプロキシも信頼しません。';
+$lang['client_ip_header']      = 'remote-ip の代わりにカスタムヘッダー（例: X_REAL_IP）を評価します。サーバーがこのヘッダーを書き込む場合のみ有効にしてください。そうでない場合、なりすましの恐れがあります。';
 $lang['jquerycdn_o_0']         = 'CDN を使用せず、ローカルデリバリーのみ使用する';
 $lang['jquerycdn_o_jquery']    = 'CDN: code.jquery.com を使用';
 $lang['jquerycdn_o_cdnjs']     = 'CDN: cdnjs.com を使用';

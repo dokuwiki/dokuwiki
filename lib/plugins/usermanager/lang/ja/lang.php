@@ -3,6 +3,7 @@
 /**
  * @license    GPL 2 (http://www.gnu.org/licenses/gpl.html)
  *
+ * @author snake <admin@viasnake.com>
  * @author HokkaidoPerson <dosankomali@yahoo.co.jp>
  * @author Yuji Takenaka <webmaster@davilin.com>
  * @author Chris Smith <chris@jalakai.co.uk>
@@ -43,6 +44,7 @@ $lang['summary']               = '見つかったユーザー %3$d件中 %1$d-%2
 $lang['nonefound']             = 'ユーザーが見つかりません。総ユーザー数 %d';
 $lang['delete_ok']             = '%d 件のユーザーが削除されました';
 $lang['delete_fail']           = '%d 件のユーザーの削除に失敗しました';
+$lang['delete_fail_self']      = '自分自身を削除することはできません';
 $lang['update_ok']             = 'ユーザーは正常に更新されました';
 $lang['update_fail']           = 'ユーザーの更新に失敗しました';
 $lang['update_exists']         = 'ユーザー名（%s）は既に存在するため、ユーザー名の変更に失敗しました（その他の項目は変更されます）。';

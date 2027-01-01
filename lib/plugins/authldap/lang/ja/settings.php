@@ -3,6 +3,7 @@
 /**
  * @license    GPL 2 (http://www.gnu.org/licenses/gpl.html)
  *
+ * @author snake <admin@viasnake.com>
  * @author HokkaidoPerson <dosankomali@yahoo.co.jp>
  * @author lempel <riverlempel@hotmail.com>
  * @author Satoshi Sahara <sahara.satoshi@gmail.com>
@@ -28,6 +29,7 @@ $lang['groupscope']            = 'グループ検索の範囲を限定させる'
 $lang['userkey']               = 'ユーザー名を示す属性（userfilter と一致している必要があります。）';
 $lang['groupkey']              = 'ユーザー属性をグループのメンバーシップから設定する（標準のADグループの代わり。例：部署や電話番号など）';
 $lang['modPass']               = 'DokuWiki から LDAP パスワードの変更が可能かどうか';
+$lang['modPassPlain']          = 'パスワード変更時、設定されたアルゴリズムでソルト化・ハッシュ化せず、平文のまま LDAP サーバに送信しますか？';
 $lang['debug']                 = 'エラーに関して追加のデバッグ情報を表示する';
 $lang['deref_o_0']             = 'LDAP_DEREF_NEVER';
 $lang['deref_o_1']             = 'LDAP_DEREF_SEARCHING';

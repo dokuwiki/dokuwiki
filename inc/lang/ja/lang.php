@@ -3,6 +3,7 @@
 /**
  * @license    GPL 2 (http://www.gnu.org/licenses/gpl.html)
  *
+ * @author snake <admin@viasnake.com>
  * @author KAWASHIMA,Y <darknmatta@gmail.com>
  * @author HokkaidoPerson <dosankomali@yahoo.co.jp>
  * @author lempel <riverlempel@hotmail.com>
@@ -118,6 +119,13 @@ $lang['js']['media_done_btn']  = '完了';
 $lang['js']['media_drop']      = 'ここにファイルをドロップするとアップロードします';
 $lang['js']['media_cancel']    = '削除';
 $lang['js']['media_overwrt']   = '既存のファイルを上書きする';
+$lang['js']['data_insecure']   = '警告: data ディレクトリが適切に保護されていないようです。<a href="[https://www.dokuwiki.org/security#web_access_security](https://www.dokuwiki.org/security#web_access_security)">DokuWiki の Web アクセスセキュリティ</a>をお読みください。';
+$lang['js']['size_larger']     = '入力欄を拡大';
+$lang['js']['size_smaller']    = '入力欄を縮小';
+$lang['js']['size_wrap']       = '折り返しを切り替え';
+$lang['js']['clipboard_button'] = 'コピー';
+$lang['js']['clipboard_success'] = 'コピーしました！';
+$lang['js']['clipboard_error'] = 'コピーに失敗しました';
 $lang['search_exact_match']    = '完全一致';
 $lang['search_starts_with']    = '前方一致';
 $lang['search_ends_with']      = '後方一致';
@@ -150,6 +158,9 @@ $lang['profdeleted']           = 'あなたのユーザーアカウントはこ�
 $lang['profconfdelete']        = 'このWikiから自分のアカウントを消去する場合はチェックボックスにチェックを入れて下さい。<br/> この操作は取消すことができません。';
 $lang['profconfdeletemissing'] = '確認のチェックボックスがチェックされていません。';
 $lang['proffail']              = 'ユーザー情報は更新されませんでした。';
+$lang['proftokenlegend']       = '認証トークン';
+$lang['proftokengenerate']     = 'トークンをリセット';
+$lang['proftokeninfo']         = '認証トークンを使用すると、サードパーティ製アプリケーションがあなたの代わりにログインして操作できるようになります。トークンをリセットすると、古いトークンは無効になり、以前のトークンを使用していたすべてのアプリケーションからログアウトされます。';
 $lang['pwdforget']             = 'パスワードをお忘れですか？';
 $lang['resendna']              = 'このWikiではパスワードの再発行は出来ません。';
 $lang['resendpwd']             = '新しいパスワードを設定';
@@ -166,6 +177,7 @@ $lang['txt_upload']            = 'アップロードするファイルを選ん�
 $lang['txt_filename']          = '名前を変更してアップロード（任意）:';
 $lang['txt_overwrt']           = '既存のファイルを上書き';
 $lang['maxuploadsize']         = 'アップロード上限サイズ：1ファイルにつき%s';
+$lang['allowedmime']           = '許可するファイル拡張子のリスト';
 $lang['lockedby']              = '文書をロックしているユーザー：';
 $lang['lockexpire']            = 'ロック期限：';
 $lang['rssfailed']             = 'フィードの取得中にエラーが発生しました：';
