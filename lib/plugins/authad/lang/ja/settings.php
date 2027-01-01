@@ -3,6 +3,7 @@
 /**
  * @license    GPL 2 (http://www.gnu.org/licenses/gpl.html)
  *
+ * @author snake <admin@viasnake.com>
  * @author HokkaidoPerson <dosankomali@yahoo.co.jp>
  * @author Satoshi Sahara <sahara.satoshi@gmail.com>
  * @author Hideaki SAWADA <chuno@live.jp>
@@ -23,4 +24,5 @@ $lang['expirywarn']            = '何日前からパスワードの有効期限�
 $lang['additional']            = 'ユーザデータから取得する追加AD属性のカンマ区切り一覧（一部プラグインが使用します。）';
 $lang['update_name']           = 'ユーザー自身にAD表示名の変更を許可する';
 $lang['update_mail']           = 'ユーザー自身にメールアドレスの変更を許可する';
+$lang['update_pass']           = 'ユーザーによるパスワードの更新を許可しますか？上記の SSL または TLS が必要です。';
 $lang['recursive_groups']      = 'それぞれのメンバーについて入れ子のグループを解決する（動作が遅くなります）';
