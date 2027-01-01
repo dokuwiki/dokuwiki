@@ -3,6 +3,7 @@
 /**
  * @license    GPL 2 (http://www.gnu.org/licenses/gpl.html)
  *
+ * @author snake <admin@viasnake.com>
  * @author HokkaidoPerson <dosankomali@yahoo.co.jp>
  * @author Hideaki SAWADA <chuno@live.jp>
  * @author PzF_X <jp_minecraft@yahoo.co.jp>
@@ -15,9 +16,6 @@ $lang['tab_templates']         = 'インストール済テンプレート';
 $lang['tab_search']            = '検索とインストール';
 $lang['tab_install']           = '手動インストール';
 $lang['notimplemented']        = 'この機能は未実装です。';
-$lang['notinstalled']          = 'この拡張機能はインストールされていません。';
-$lang['alreadyenabled']        = 'この拡張機能は有効です。';
-$lang['alreadydisabled']       = 'この拡張機能は無効です。';
 $lang['pluginlistsaveerror']   = 'プラグイン一覧の保存中にエラーが発生しました。';
 $lang['unknownauthor']         = '作者不明';
 $lang['unknownversion']        = 'バージョン不明';
@@ -33,6 +31,8 @@ $lang['js']['display_viewoptions'] = '表示オプション： ';
 $lang['js']['display_enabled'] = '有効';
 $lang['js']['display_disabled'] = '無効';
 $lang['js']['display_updatable'] = '更新可能';
+$lang['js']['close']           = 'クリックして閉じる';
+$lang['js']['filter']          = '更新可能な拡張機能のみ表示';
 $lang['search_for']            = '拡張機能の検索：';
 $lang['search']                = '検索';
 $lang['extensionby']           = '<strong>%s</strong> 作者： %s';
@@ -71,17 +71,18 @@ $lang['msg_enabled']           = '%s プラグインを有効化しました。'
 $lang['msg_disabled']          = '%s プラグインを無効化しました。';
 $lang['msg_delete_success']    = '拡張機能 %s をアンインストールしました。';
 $lang['msg_delete_failed']     = '拡張機能 %s のアンインストールに失敗しました。';
-$lang['msg_template_install_success'] = '%s テンプレートは正常にインストールされました。';
-$lang['msg_template_update_success'] = '%s テンプレートは正常に更新されました。';
-$lang['msg_plugin_install_success'] = '%s プラグインは正常にインストールされました。';
-$lang['msg_plugin_update_success'] = '%s プラグインは正常に更新されました。';
+$lang['msg_install_success']   = '拡張機能 %s をインストールしました';
+$lang['msg_update_success']    = '拡張機能 %s を更新しました';
 $lang['msg_upload_failed']     = 'ファイルのアップロードに失敗しました。';
 $lang['msg_nooverwrite']       = '拡張機能 %s は既に存在するため上書きされません。上書きするには、上書きオプションにチェックを入れて下さい。';
 $lang['missing_dependency']    = '依存関係が欠落または無効： %s';
+$lang['found_conflict']        = 'この拡張機能は、インストール済みの以下の拡張機能と競合するとマークされています: %s';
 $lang['security_issue']        = 'セキュリティ上の問題： %s';
 $lang['security_warning']      = 'セキュリティ警告： %s';
 $lang['wrong_folder']          = 'プラグインは正しくインストールされませんでした： プラグインのディレクトリを "%s" から "%s" へ変更して下さい。';
-$lang['url_change']            = "URL が変更されました： 最後にダウンロードした後、ダウンロード URL が変更されました。拡張機能のアップデート前に新 URL が正しいかを確認して下さい。\n新：%s\n旧：%s";
+$lang['url_change']            = 'URL が変更されました： 最後にダウンロードした後、ダウンロード URL が変更されました。拡張機能のアップデート前に新 URL が正しいかを確認して下さい。
+新：%s
+旧：%s';
 $lang['error_badurl']          = 'URLはhttpかhttpsで始まる必要があります。';
 $lang['error_dircreate']       = 'ダウンロード用の一時フォルダが作成できません。';
 $lang['error_download']        = 'ファイルをダウンロードできません：%s';
